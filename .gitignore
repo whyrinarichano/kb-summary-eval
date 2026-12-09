@@ -21,3 +21,6 @@ out/
 *.pdf
 examples/**/pdf/
 examples/**/raw_html/
+
+# 수동 실행 출력
+out_*.txt
