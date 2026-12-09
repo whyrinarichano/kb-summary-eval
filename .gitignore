@@ -24,3 +24,7 @@ examples/**/raw_html/
 
 # 수동 실행 출력
 out_*.txt
+
+# 분리 결과 중 원문 전문이 든 파일 (검수표 review.csv 와 통계 stats.json 은 올린다)
+examples/kb_dataset/**/dataset.json
+examples/kb_dataset/**/reports/

@@ -1,6 +1,7 @@
 """`kbsum` 진입점.
 
   kbsum crawl   --config examples/run_crawl.yaml    (모듈1)
+  kbsum split   --config examples/run_split_dev10.yaml (모듈1)
   kbsum eval    --config ...                        (모듈2, 예정)
   kbsum report  --config ...                        (모듈3, 예정)
 
@@ -26,6 +27,9 @@ def build_parser() -> argparse.ArgumentParser:
     crawl = sub.add_parser("crawl", help="연구보고서 수집 (모듈1)")
     crawl.add_argument("--config", type=Path, required=True, metavar="경로")
 
+    sp = sub.add_parser("split", help="요약/본문 분리·정제 (모듈1)")
+    sp.add_argument("--config", type=Path, required=True, metavar="경로")
+
     ev = sub.add_parser("eval", help="요약 평가 (모듈2, 예정)")
     ev.add_argument("--config", type=Path, required=True, metavar="경로")
 
@@ -43,6 +47,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     try:
         if args.command == "crawl":
             return _crawl(args.config)
+        if args.command == "split":
+            from kbsum.modules.m1_dataset.split.run import split_from_config
+            return split_from_config(args.config)
         print(f"`{args.command}` 는 아직 구현되지 않았습니다.", file=sys.stderr)
         return 2
     except ConfigError as e:

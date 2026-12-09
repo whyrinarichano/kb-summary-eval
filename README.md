@@ -6,8 +6,8 @@
 
 | 모듈 | 명령 | 상태 |
 |---|---|---|
-| 모듈1 데이터 구축 | `kbsum crawl` | 수집 구현 완료 (`feat/m1_crawl`) |
-| | `kbsum split` | 요약/본문 분리, 예정 |
+| 모듈1 데이터 구축 | `kbsum crawl` | 수집 구현 완료, 419건 수집 |
+| | `kbsum split` | 요약/본문 분리·정제 v0.1, 개발 10건 + 검증 30건 |
 | 모듈2 평가 | `kbsum eval` | 예정 |
 | 모듈3 결과 리포트 | `kbsum report` | 예정 |
 
@@ -40,6 +40,7 @@ kbsum/
   modules/
     m1_dataset/          모듈1 데이터 구축
       crawl/             site.py(주소) · parse.py(파싱) · config.py(설정) · run.py(실행)
+      split/             extract.py(PDF 줄) · clean.py(정제) · boundary.py(경계) · process.py · run.py
     m2_eval/             모듈2 평가
     m3_report/           모듈3 결과 리포트
 examples/                실행 설정(YAML)과 수집 결과
@@ -72,6 +73,22 @@ tests/                   테스트. fixtures 는 오프라인 HTML
 - 403이 3번 연달아 나오면 **멈춥니다**. 프록시 회전 같은 우회는 하지 않습니다.
 - 설정에서 간격을 1.0초 미만으로 주면 거부합니다.
 
+### 3-4. 분리·정제: 요약은 손대지 않는다
+
+요약은 평가 대상입니다. 그래서 **텍스트는 PDF 텍스트 레이어에서만** 가져오고 LLM으로 고쳐 쓰지 않습니다.
+경계(어디서부터 어디까지가 요약인가)만 규칙으로 찾습니다.
+
+- 요약은 표지(와 목차 쪽) 바로 뒤에서 시작하고 **쪽 경계에서 본문과 갈린다** — 확인한 보고서 전부에서 그랬습니다.
+- 줄마다 좌표·글자 크기·굵기를 받아, 본문보다 큰 번호 제목(`1.`, `Ⅰ.`)이나 큰 대괄호 제목(`[오피스]`)을 장 제목으로 봅니다.
+- 차트가 벡터라 축 숫자·범례가 텍스트로 쏟아집니다. 본문보다 작은 짧은 조각, 숫자·기호가 대부분인 줄은 차트로 보고 뺍니다.
+
+| 판정 | 규칙 | 예 |
+|---|---|---|
+| `heading` | p2~p5 의 요약 제목 줄. 두 쪽에 있으면 불릿이 많은 쪽 | `< 요 약 >`, `[Executive Summary]`, `부동산시장 동향 <Summary>`, `상업용부동산 시장 요약` |
+| `toc_repeat` | 표지 목차 항목이 요약에 한 번, 본문 장 제목으로 또 한 번 | 알파세대 (제목 없는 요약) |
+| `overview` | p2~p4 의 "~개요" 제목 | `주택시장 개요`, `상업용 부동산시장 개요` |
+| `none` | 위 셋 모두 아님 → `has_summary=false` | CEO MEMO, FOCUS ISSUE |
+
 ## 4. 상세 설명
 
 ### 4-1. 설치
@@ -89,6 +106,11 @@ kbsum crawl --config examples/run_crawl_smoke.yaml
 
 # 전체: 연구보고서 탭 전 페이지
 kbsum crawl --config examples/run_crawl.yaml
+
+# 분리·정제: 개발 표본 10건 → 검증 표본 30건 (개발 표본 제외 층화 추출)
+uv pip install -e ".[pdf]"
+kbsum split --config examples/run_split_dev10.yaml
+kbsum split --config examples/run_split_test30.yaml
 ```
 
 ### 4-3. 수집 순서
@@ -122,7 +144,25 @@ kbsum crawl --config examples/run_crawl.yaml
 | `pdf/` | 원문 PDF | **제외** |
 | `raw_html/` | 상세 HTML 원본 (재파싱용) | **제외** |
 
-### 4-5. 종료코드
+### 4-5. 분리·정제 산출물 (`examples/kb_dataset/{dev10,test30}/`)
+
+| 파일 | 내용 | 저장소 |
+|---|---|---|
+| `dataset.json` | 보고서 레코드 목록 (아래 필드) | 제외 (원문 전문) |
+| `reports/{report_id}.json` | 같은 레코드, 보고서별 파일 | 제외 (원문 전문) |
+| `review.csv` | 사람 검수표: 경계 쪽, 요약 첫·끝 80자, 본문 첫 80자, 플래그, 빈 검수 칸 | 포함 |
+| `stats.json` | 분리 방법·플래그·시리즈 분포, 요약 길이·압축률 | 포함 |
+
+레코드 필드: `report_id, title, category, series, pub_date, author, url, pdf_path, pdf_md5, n_pages, pdf_creator,
+body_font_size, web_toc, cover_text, toc_items, has_summary, summary_heading, summary_page_start/end, summary_text,
+summary_chars, body_page_start/end, body_text, body_chars, compression_ratio, captions, sources, footnotes,
+references_text, n_figures, n_tables, n_removed, split_method, split_version, quality_flags`
+
+정제 규칙: 머리글·바닥글·쪽 번호 제거(위아래 7.5% 띠, 반복 줄), 차트 내부 텍스트 제거, 캡션·출처·각주는 별도 필드,
+사설 영역 문자(Wingdings 불릿) 치환, 각주 위첨자 숫자 제거, 불릿·제목·큰 간격에서 문단을 나누고 나머지 줄은 잇기.
+글자수는 공백 제외.
+
+### 4-6. 종료코드
 
 | 코드 | 뜻 |
 |---|---|
@@ -130,13 +170,14 @@ kbsum crawl --config examples/run_crawl.yaml
 | 1 | 실행은 끝났으나 건수가 맞지 않음. `manifest.json` 의 `errors` 확인 |
 | 2 | 설정 오류 |
 
-### 4-6. 테스트
+### 4-7. 테스트
 
 ```bash
-pytest -q
+pytest -q        # 13개
 ```
 
-목록 파싱(9건, 마지막 쪽 5건), 총 건수 419, 마지막 페이지 47, `fileSn=1` 첨부, 2015년 구버전 상세 페이지를 확인합니다.
+- 수집 5개: 목록 파싱(9건, 마지막 쪽 5건), 총 건수 419, 마지막 페이지 47, `fileSn=1` 첨부, 2015년 상세 페이지
+- 분리 8개: 요약 제목 변형 7종, 사설 영역 문자·불릿, 차트 줄 판정, 한글 줄 잇기, 경계(제목형·제목 없는 요약·요약 없음), 시리즈 판정
 
 ## 5. 결과
 
@@ -150,26 +191,46 @@ pytest -q
 | 오류 | 0 |
 | 요청 수, 소요 시간 | 43회, 82초 |
 
-### 5-2. 전체 수집
+### 5-2. 전체 수집 (2026-12-09)
 
-[전체 수집 완료 후 manifest.json 기준으로 채움]
+| 항목 | 값 |
+|---|---|
+| 사이트 / 목록 / 상세 | 419 / 419 / 419 |
+| 첨부 | 434 / 434 수신 (PDF 424, xlsx 10) |
+| 첨부 여러 개 / 첨부 없음 | 15건 / 1건 (2000484) |
+| 요청 수, 소요 시간 | 905회, 28분 29초 |
+| 오류 | 0 |
+| PDF 용량 | 466MB (저장소 제외) |
+| 발간일 범위 | 2015-01-27 ~ 2026-11-16 |
+
+### 5-3. 분리·정제 (split v0.1)
+
+| 표본 | 건수 | 요약 있음 | 경계 맞음 | 요약 글자수 (중앙값) | 요약/본문 (중앙값) |
+|---|---|---|---|---|---|
+| 개발 dev10 | 10 | 6 | 9 | 986 | 0.149 |
+| 검증 test30 | 30 | 23 | 30 | 923 | 0.145 |
+
+- 경계 대조는 Claude Code 가 PDF 원본 쪽과 나란히 놓고 했습니다. 사람 검수는 `review.csv` 로 남아 있습니다.
+- 틀림·애매 1건, 새로 확인한 양식, 플래그 정의는 [`examples/kb_dataset/SPLIT_REVIEW.md`](examples/kb_dataset/SPLIT_REVIEW.md).
 
 ## 6. 추가 설명
 
 ### 6-1. 원문 데이터 취급
 
 KB 경영연구소 저작권 정책은 무단 복제·배포와 파일 직접 업로드를 금지합니다.
-그래서 이 저장소는 비공개이고, 원문 PDF와 HTML은 `.gitignore` 로 뺐습니다.
+그래서 이 저장소는 비공개이고, 원문 PDF·HTML과 원문 전문이 든 분리 결과(`dataset.json`, `reports/`)는 `.gitignore` 로 뺐습니다.
 원문은 `kbsum crawl` 로 다시 받고, 같은 파일인지 `manifest.json` 의 MD5로 확인합니다.
 
 ### 6-2. 알려진 한계
 
-- 상세 페이지에는 요약문이 없고 목차만 있습니다. 요약은 PDF 안에서 꺼내야 합니다(모듈1 `split`).
-- 사전조사 표본 8건 중 1건(2015년 CEO MEMO)은 요약 파트가 없었습니다. 과거 보고서일수록 요약이 없거나 양식이 다를 수 있습니다.
+- 상세 페이지에는 요약문이 없고 목차만 있습니다. 요약은 PDF 안에서 꺼냅니다.
+- 요약이 없는 형식(CEO MEMO, FOCUS ISSUE, 매뉴얼형)이 검증 표본의 7/30 입니다. 버리지 않고 `has_summary=false` 로 둡니다.
+- PowerPoint 출력 PDF는 띄어쓰기가 사라지고(`spacing_lost`), 제목 없는 요약 쪽을 규칙이 놓칠 수 있습니다(2000370).
+- 별도 요약본 PDF가 있는 보고서(2000186, 1003878)는 이번 판에서 본편 안의 요약만 씁니다.
 - 수집 중 새 글이 올라오면 페이지가 밀립니다. `reportId` 로 중복을 빼지만, 총 건수가 바뀌면 `manifest.json` 의 기대 건수와 다를 수 있습니다.
 
 ### 6-3. 다음 단계
 
-1. 모듈1 `split`: 요약/본문 분리 (제목 정규식 → 표지 목차 반복 → 쪽 경계, LLM은 경계 판정 보조)
+1. 모듈1 `split`: 419건 전체 분리, 플래그 건 전수 확인, PowerPoint 요약 쪽은 LLM에 쪽 번호만 묻기
 2. 모듈2 `eval`: 핵심 사실 채점, 이진 체크리스트, 숫자 대조, LLM judge와 사람 라벨의 일치도 검증
 3. 모듈3 `report`: 성적표, 실패 유형, 자동화 시사점

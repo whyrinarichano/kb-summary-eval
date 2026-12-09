@@ -1,0 +1,168 @@
+"""분리·정제 실행.
+
+  1) 수집 결과(list.jsonl, reports.jsonl, pdf/)에서 대상 보고서를 고른다.
+     ids 로 직접 주거나, sample 로 층화 추출한다(시리즈 × 시기, 칸마다 돌아가며 뽑음).
+  2) 보고서마다 process_pdf 로 요약/본문을 나눈다.
+  3) 저장: reports/{report_id}.json, dataset.json(전체 목록), review.csv(사람 검수표),
+     stats.json(분리 방법·플래그·길이 분포).
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import random
+import statistics
+from collections import Counter, defaultdict
+from pathlib import Path
+from typing import Any
+
+from tqdm import tqdm
+
+from kbsum.core.io.jsonl import read_jsonl, write_json
+from kbsum.core.logging import get_logger
+from kbsum.modules.m1_dataset.split.config import SplitConfig, split_config_from_file
+from kbsum.modules.m1_dataset.split.process import SPLIT_VERSION, process_pdf, series_of
+
+log = get_logger("m1.split")
+
+
+def era_of(date: str) -> str:
+    y = int((date or "0000")[:4] or 0)
+    if y <= 2018:
+        return "2015-2018"
+    if y <= 2022:
+        return "2019-2022"
+    if y <= 2024:
+        return "2023-2024"
+    return "2025-2026"
+
+
+def load_catalog(reports_dir: Path) -> dict[str, dict[str, Any]]:
+    """목록·상세·PDF 경로를 합친 보고서 카탈로그."""
+    cat: dict[str, dict[str, Any]] = {}
+    lp = reports_dir / "list.jsonl"
+    if lp.exists():
+        for d in read_jsonl(lp):
+            cat[d["report_id"]] = dict(d)
+    rp = reports_dir / "reports.jsonl"
+    if rp.exists():
+        for d in read_jsonl(rp):
+            cat.setdefault(d["report_id"], {}).update(d)
+    for rid, d in cat.items():
+        atts = [a for a in (d.get("attachments") or []) if (a.get("path") or "").lower().endswith(".pdf")]
+        # 본편: 이름에 '요약'이 없는 PDF 중 가장 큰 것. 별도 요약본 PDF는 따로 기록한다
+        main = sorted([a for a in atts if "요약" not in a.get("file_name", "")] or atts,
+                      key=lambda a: -(a.get("bytes") or 0))
+        summ = [a for a in atts if "요약" in a.get("file_name", "")]
+        if main:
+            d["pdf_abs"] = str(reports_dir / main[0]["path"])
+            d["pdf_rel"] = main[0]["path"]
+            d["file_name"] = main[0].get("file_name", "")
+        else:
+            pdfs = sorted((reports_dir / "pdf").glob(f"{rid}_*.pdf"))
+            d["pdf_abs"] = str(pdfs[0]) if pdfs else None
+            d["pdf_rel"] = f"pdf/{pdfs[0].name}" if pdfs else None
+            d["file_name"] = ""
+        d["n_pdf_attachments"] = len(atts)
+        d["separate_summary_pdf"] = summ[0]["path"] if (summ and main and summ[0] is not main[0]) else None
+        d["series"] = series_of(d.get("title", ""), d["file_name"])
+        d["era"] = era_of(d.get("date", ""))
+    return cat
+
+
+def stratified_sample(cat: dict[str, dict], n: int, seed: int, exclude: set[str]) -> list[str]:
+    """시리즈 × 시기 칸을 돌아가며 한 건씩 뽑는다. 드문 유형도 표본에 들어오게 하려는 것이다."""
+    rng = random.Random(seed)
+    groups: dict[tuple, list[str]] = defaultdict(list)
+    for rid, d in cat.items():
+        if rid in exclude or not d.get("pdf_abs"):
+            continue
+        groups[(d["series"], d["era"])].append(rid)
+    for g in groups.values():
+        rng.shuffle(g)
+    keys = sorted(groups)
+    rng.shuffle(keys)
+    out: list[str] = []
+    while len(out) < n and any(groups[k] for k in keys):
+        for k in keys:
+            if groups[k] and len(out) < n:
+                out.append(groups[k].pop())
+    return out
+
+
+def _review_row(r: dict) -> dict:
+    s = (r.get("summary_text") or "").replace("\n", " / ")
+    b = (r.get("body_text") or "").replace("\n", " / ")
+    return {
+        "report_id": r["report_id"], "pub_date": r.get("pub_date"), "series": r["series"],
+        "title": r.get("title"), "n_pages": r["n_pages"], "has_summary": r["has_summary"],
+        "split_method": r["split_method"], "summary_heading": r.get("summary_heading"),
+        "summary_pages": f'{r.get("summary_page_start")}-{r.get("summary_page_end")}' if r["has_summary"] else "",
+        "body_page_start": r.get("body_page_start"), "summary_chars": r["summary_chars"],
+        "body_chars": r["body_chars"], "compression_ratio": r.get("compression_ratio"),
+        "quality_flags": ";".join(r["quality_flags"]),
+        "summary_head": s[:80], "summary_tail": s[-80:], "body_head": b[:80],
+        # 사람이 채우는 칸
+        "boundary_correct": "", "text_ok": "", "note": "",
+    }
+
+
+def _stats(records: list[dict]) -> dict:
+    ss = [r for r in records if r["has_summary"]]
+    ratio = [r["compression_ratio"] for r in ss if r.get("compression_ratio")]
+    sc = [r["summary_chars"] for r in ss]
+    return {
+        "split_version": SPLIT_VERSION,
+        "n": len(records),
+        "has_summary": len(ss),
+        "split_method": dict(Counter(r["split_method"] for r in records)),
+        "quality_flags": dict(Counter(f for r in records for f in r["quality_flags"])),
+        "series": dict(Counter(r["series"] for r in records)),
+        "summary_chars": {"min": min(sc), "median": statistics.median(sc), "max": max(sc)} if sc else None,
+        "compression_ratio": {"min": min(ratio), "median": statistics.median(ratio), "max": max(ratio)} if ratio else None,
+    }
+
+
+def run_split(cfg: SplitConfig) -> int:
+    cat = load_catalog(cfg.reports_dir)
+    if cfg.ids:
+        ids = cfg.ids
+    else:
+        excl: set[str] = set()
+        for p in cfg.sample.exclude:
+            excl |= {r["report_id"] for r in json.loads(p.read_text(encoding="utf-8"))}
+        ids = stratified_sample(cat, cfg.sample.n, cfg.sample.seed, excl)
+    missing = [i for i in ids if not cat.get(i, {}).get("pdf_abs")]
+    if missing:
+        log.warning("PDF가 없는 보고서 %d건은 건너뜁니다: %s", len(missing), missing)
+    records, errors = [], []
+    for rid in tqdm([i for i in ids if i not in missing], desc="분리", unit="건"):
+        meta = cat[rid]
+        try:
+            rec = process_pdf(Path(meta["pdf_abs"]), meta)
+        except Exception as e:
+            log.warning("분리 실패 %s: %s", rid, e)
+            errors.append({"report_id": rid, "error": str(e)})
+            continue
+        records.append(rec)
+        if cfg.write_individual:
+            write_json(cfg.out / "reports" / f"{rid}.json", rec)
+    records.sort(key=lambda r: (r.get("pub_date") or "", r["report_id"]))
+    write_json(cfg.out / "dataset.json", records)
+    with (cfg.out / "review.csv").open("w", encoding="utf-8-sig", newline="") as f:
+        rows = [_review_row(r) for r in records]
+        if rows:
+            w = csv.DictWriter(f, fieldnames=list(rows[0]))
+            w.writeheader(); w.writerows(rows)
+    st = _stats(records)
+    st["errors"] = errors
+    st["missing_pdf"] = missing
+    write_json(cfg.out / "stats.json", st)
+    log.info("분리 완료: %d건 (요약 있음 %d), 방법 %s, 플래그 %s",
+             st["n"], st["has_summary"], st["split_method"], st["quality_flags"])
+    return 0 if not errors and not missing else 1
+
+
+def split_from_config(path: Path) -> int:
+    return run_split(split_config_from_file(path))

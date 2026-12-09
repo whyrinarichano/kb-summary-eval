@@ -1,0 +1,57 @@
+"""분리·정제 설정. examples/run_split_*.yaml 이 입력의 전부다."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Optional
+
+from kbsum.core.config_file import ConfigError, check_keys, load_yaml
+
+KEYS = {"reports_dir", "out", "ids", "sample", "write_individual"}
+SAMPLE_KEYS = {"n", "seed", "exclude"}
+
+
+@dataclass
+class SampleSpec:
+    n: int
+    seed: int = 42
+    exclude: list[Path] = field(default_factory=list)   # 이미 쓴 표본(dataset.json)의 보고서는 뺀다
+
+
+@dataclass
+class SplitConfig:
+    reports_dir: Path
+    out: Path
+    ids: Optional[list[str]] = None
+    sample: Optional[SampleSpec] = None
+    write_individual: bool = True
+
+
+def _abs(base: Path, p: str) -> Path:
+    q = Path(p)
+    return q if q.is_absolute() else (base / q).resolve()
+
+
+def split_config_from_file(path: Path) -> SplitConfig:
+    d = load_yaml(path)
+    check_keys(d, KEYS, str(path))
+    for k in ("reports_dir", "out"):
+        if k not in d:
+            raise ConfigError(f"{path}: {k} 가 필요합니다")
+    if bool(d.get("ids")) == bool(d.get("sample")):
+        raise ConfigError(f"{path}: ids 와 sample 중 하나만 주세요")
+    base = path.parent
+    sample = None
+    if d.get("sample"):
+        s = d["sample"]
+        check_keys(s, SAMPLE_KEYS, f"{path}: sample")
+        sample = SampleSpec(n=int(s["n"]), seed=int(s.get("seed", 42)),
+                            exclude=[_abs(base, x) for x in s.get("exclude", [])])
+    return SplitConfig(
+        reports_dir=_abs(base, d["reports_dir"]),
+        out=_abs(base, d["out"]),
+        ids=[str(x) for x in d["ids"]] if d.get("ids") else None,
+        sample=sample,
+        write_individual=bool(d.get("write_individual", True)),
+    )

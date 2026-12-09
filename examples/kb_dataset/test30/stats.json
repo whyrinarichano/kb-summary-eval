@@ -1,0 +1,38 @@
+{
+  "split_version": "0.1",
+  "n": 30,
+  "has_summary": 23,
+  "split_method": {
+    "none": 7,
+    "heading": 20,
+    "overview": 3
+  },
+  "quality_flags": {
+    "no_summary": 7,
+    "no_cover": 4,
+    "from_powerpoint": 2,
+    "spacing_lost": 2,
+    "heading_variant": 3,
+    "ratio_outlier": 2
+  },
+  "series": {
+    "CEO MEMO": 2,
+    "주택·부동산시장리뷰": 12,
+    "FOCUS ISSUE": 4,
+    "일반": 5,
+    "상업용부동산리뷰": 2,
+    "지식비타민": 5
+  },
+  "summary_chars": {
+    "min": 659,
+    "median": 923,
+    "max": 2048
+  },
+  "compression_ratio": {
+    "min": 0.0252,
+    "median": 0.1448,
+    "max": 0.5079
+  },
+  "errors": [],
+  "missing_pdf": []
+}
