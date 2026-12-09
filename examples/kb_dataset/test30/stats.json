@@ -25,12 +25,12 @@
   },
   "summary_chars": {
     "min": 659,
-    "median": 923,
+    "median": 888,
     "max": 2048
   },
   "compression_ratio": {
     "min": 0.0252,
-    "median": 0.1448,
+    "median": 0.1253,
     "max": 0.5079
   },
   "errors": [],

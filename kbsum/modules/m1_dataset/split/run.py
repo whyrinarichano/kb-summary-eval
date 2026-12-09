@@ -126,7 +126,9 @@ def _stats(records: list[dict]) -> dict:
 
 def run_split(cfg: SplitConfig) -> int:
     cat = load_catalog(cfg.reports_dir)
-    if cfg.ids:
+    if cfg.ids == ["all"]:
+        ids = sorted(cat)
+    elif cfg.ids:
         ids = cfg.ids
     else:
         excl: set[str] = set()

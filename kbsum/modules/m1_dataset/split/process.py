@@ -99,6 +99,10 @@ def process_pdf(path: Path, meta: dict[str, Any]) -> dict[str, Any]:
         summary_text = _drop_trailing_chart_titles(summary_text, s_cls)
     body_start = (b.body_start, b.body_start_y if b.body_start_y is not None else -1.0)
     body_lines = [L for L in _select(pages, body_start, ref) if L.page not in b.toc_pages]
+    if b.pre_body_start and b.summary_start and b.pre_body_start < b.summary_start:
+        pre = [L for L in _select(pages, (b.pre_body_start, -1.0), (b.summary_start, -1.0))
+               if L.page not in b.toc_pages]
+        body_lines = pre + body_lines
     body_text, b_cls, k = _section(body_lines, base, doc.height)
     n_pua += k
     references_text = None
@@ -117,6 +121,9 @@ def process_pdf(path: Path, meta: dict[str, Any]) -> dict[str, Any]:
         flags.append("spacing_lost")
     if n and _chars(body_text) / n < 150:
         flags.append("low_text")
+    # 구버전 PDF의 글꼴 매핑 오류로 한글이 다른 음절로 찍히는 경우 (예: 불거짂, 원활핚, 갂)
+    if len(re.findall(r"[짂핚갂읶굮젂앆겫룏쳒]", (summary_text or "") + body_text)) >= 5:
+        flags.append("broken_glyphs")
     if "PowerPoint" in doc.creator:
         flags.append("from_powerpoint")
     if (meta.get("n_pdf_attachments") or 0) > 1:
@@ -150,7 +157,7 @@ def process_pdf(path: Path, meta: dict[str, Any]) -> dict[str, Any]:
         "summary_page_end": b.summary_end,
         "summary_text": summary_text,
         "summary_chars": sc,
-        "body_page_start": b.body_start,
+        "body_page_start": b.pre_body_start or b.body_start,
         "body_page_end": (b.ref_start[0] if b.ref_start else n),
         "body_text": body_text,
         "body_chars": bc,

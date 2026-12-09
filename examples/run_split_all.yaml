@@ -1,0 +1,5 @@
+# 모듈1 ② 분리·정제 — 전수 (연구보고서 탭 419건).  kbsum split --config examples/run_split_all.yaml
+reports_dir: ./kb_reports
+out: ./kb_dataset/all
+ids: all
+write_individual: true

@@ -51,7 +51,7 @@ def split_config_from_file(path: Path) -> SplitConfig:
     return SplitConfig(
         reports_dir=_abs(base, d["reports_dir"]),
         out=_abs(base, d["out"]),
-        ids=[str(x) for x in d["ids"]] if d.get("ids") else None,
+        ids=(["all"] if d["ids"] == "all" else [str(x) for x in d["ids"]]) if d.get("ids") else None,
         sample=sample,
         write_individual=bool(d.get("write_individual", True)),
     )

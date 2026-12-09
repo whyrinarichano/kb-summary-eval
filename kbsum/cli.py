@@ -30,6 +30,9 @@ def build_parser() -> argparse.ArgumentParser:
     sp = sub.add_parser("split", help="요약/본문 분리·정제 (모듈1)")
     sp.add_argument("--config", type=Path, required=True, metavar="경로")
 
+    pf = sub.add_parser("profile", help="요약 특징·유형 프로파일 (모듈1)")
+    pf.add_argument("--config", type=Path, required=True, metavar="경로")
+
     ev = sub.add_parser("eval", help="요약 평가 (모듈2, 예정)")
     ev.add_argument("--config", type=Path, required=True, metavar="경로")
 
@@ -47,6 +50,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     try:
         if args.command == "crawl":
             return _crawl(args.config)
+        if args.command == "profile":
+            from kbsum.modules.m1_dataset.profile.run import profile_from_config
+            return profile_from_config(args.config)
         if args.command == "split":
             from kbsum.modules.m1_dataset.split.run import split_from_config
             return split_from_config(args.config)

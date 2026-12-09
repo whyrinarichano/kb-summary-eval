@@ -111,6 +111,10 @@ kbsum crawl --config examples/run_crawl.yaml
 uv pip install -e ".[pdf]"
 kbsum split --config examples/run_split_dev10.yaml
 kbsum split --config examples/run_split_test30.yaml
+
+# 전수 분리 → 요약 프로파일(특징·유형)
+kbsum split --config examples/run_split_all.yaml
+kbsum profile --config examples/run_profile_all.yaml
 ```
 
 ### 4-3. 수집 순서
@@ -144,7 +148,7 @@ kbsum split --config examples/run_split_test30.yaml
 | `pdf/` | 원문 PDF | **제외** |
 | `raw_html/` | 상세 HTML 원본 (재파싱용) | **제외** |
 
-### 4-5. 분리·정제 산출물 (`examples/kb_dataset/{dev10,test30}/`)
+### 4-5. 분리·정제 산출물 (`examples/kb_dataset/{dev10,test30,all}/`)
 
 | 파일 | 내용 | 저장소 |
 |---|---|---|
@@ -152,6 +156,9 @@ kbsum split --config examples/run_split_test30.yaml
 | `reports/{report_id}.json` | 같은 레코드, 보고서별 파일 | 제외 (원문 전문) |
 | `review.csv` | 사람 검수표: 경계 쪽, 요약 첫·끝 80자, 본문 첫 80자, 플래그, 빈 검수 칸 | 포함 |
 | `stats.json` | 분리 방법·플래그·시리즈 분포, 요약 길이·압축률 | 포함 |
+| `all/profile.csv` | 요약 1건 1행: 특징 25개(길이, 구조, 수치 밀도, 시사점 어휘, 발췌 비율 등) + 유형 | 포함 (원문 없음) |
+| `all/profile_stats.json` | 유형별 건수·시기 분포·특징 중앙값, 요약 없는 사유 분포 | 포함 |
+| `all/no_summary.csv` | 요약 없는 113건과 사유 | 포함 |
 
 레코드 필드: `report_id, title, category, series, pub_date, author, url, pdf_path, pdf_md5, n_pages, pdf_creator,
 body_font_size, web_toc, cover_text, toc_items, has_summary, summary_heading, summary_page_start/end, summary_text,
@@ -173,11 +180,12 @@ references_text, n_figures, n_tables, n_removed, split_method, split_version, qu
 ### 4-7. 테스트
 
 ```bash
-pytest -q        # 13개
+pytest -q        # 19개
 ```
 
 - 수집 5개: 목록 파싱(9건, 마지막 쪽 5건), 총 건수 419, 마지막 페이지 47, `fileSn=1` 첨부, 2015년 상세 페이지
 - 분리 8개: 요약 제목 변형 7종, 사설 영역 문자·불릿, 차트 줄 판정, 한글 줄 잇기, 경계(제목형·제목 없는 요약·요약 없음), 시리즈 판정
+- 프로파일 6개: 제목 계열, 발췌 비율(복사 vs 재서술), 정기 시황 판정, 제언형 vs 정리형, 측정 불가 처리, 요약 없는 사유
 
 ## 5. 결과
 
@@ -213,6 +221,29 @@ pytest -q        # 13개
 - 경계 대조는 Claude Code 가 PDF 원본 쪽과 나란히 놓고 했습니다. 사람 검수는 `review.csv` 로 남아 있습니다.
 - 틀림·애매 1건, 새로 확인한 양식, 플래그 정의는 [`examples/kb_dataset/SPLIT_REVIEW.md`](examples/kb_dataset/SPLIT_REVIEW.md).
 
+### 5-4. 전수 분리와 요약 유형 (2026-12-09)
+
+| 항목 | 값 |
+|---|---|
+| 분리 대상 | 418건 (PDF 없는 1건 제외) |
+| 요약 있음 / 없음 | **305 / 113** |
+| 분리 방법 | 요약 제목 285, 「~개요」 19, 표지 목차 반복 1, 없음 113 |
+| 요약 없는 사유 | 짧은 칼럼·메모 형식 82, 본문부터 시작 11, 가이드·행사 10, 목차만 6, 제목 없는 요약 상자 3, 별도 요약 PDF 1 |
+
+요약 유형은 2단계로 나눕니다. 1단계 보고서 성격은 메타데이터로, 2단계 요약의 기능은 텍스트 규칙으로 정합니다.
+
+| 요약 유형 | 건수 | 글자수 | 숫자/100자 | 시사점 어휘 | 형식 |
+|---|---|---|---|---|---|
+| periodic_brief 정기 시황 브리핑 | 124 | 838 | 4.4 | 0 | 라벨 개조식 85% |
+| issue_insight 이슈 제언형 | 139 | 978 | 0.6 | 3 | 무라벨 개조식 |
+| issue_digest 이슈 정리형 | 42 | 788 | 1.8 | 0 | 무라벨 개조식 |
+
+(글자수, 숫자/100자, 시사점 어휘는 중앙값입니다.)
+
+- 보조 축인 본문과의 관계는 발췌형 66, 혼합형 116, 재서술형 111, 측정 불가 12건입니다. 기준은 글자 10-gram이 본문에 그대로 있는 비율입니다.
+- 이슈 제언형은 2015-18 2건에서 2023-24 74건으로 늘었습니다. 최근 요약일수록 끝에 시사점을 답니다.
+- 텍스트만으로 시황을 가르려던 첫 시도가 실패한 이유, 검증 표본 40건, 평가 설계에 주는 함의는 [`examples/kb_dataset/SUMMARY_TYPES.md`](examples/kb_dataset/SUMMARY_TYPES.md)에 있습니다.
+
 ## 6. 추가 설명
 
 ### 6-1. 원문 데이터 취급
@@ -231,6 +262,6 @@ KB 경영연구소 저작권 정책은 무단 복제·배포와 파일 직접 �
 
 ### 6-3. 다음 단계
 
-1. 모듈1 `split`: 419건 전체 분리, 플래그 건 전수 확인, PowerPoint 요약 쪽은 LLM에 쪽 번호만 묻기
+1. 모듈1: 이슈 제언형/정리형 사람 라벨 20~30건과 규칙 일치도, 보류 4건(제목 없는 요약 상자 3, 별도 요약 PDF 1) 처리
 2. 모듈2 `eval`: 핵심 사실 채점, 이진 체크리스트, 숫자 대조, LLM judge와 사람 라벨의 일치도 검증
 3. 모듈3 `report`: 성적표, 실패 유형, 자동화 시사점

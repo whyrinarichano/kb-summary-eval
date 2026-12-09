@@ -27,7 +27,8 @@ from kbsum.modules.m1_dataset.split.extract import Line
 SUMMARY_HEAD_RE = re.compile(
     r"([<\[【(〈]\s*(요\s*약|Executive\s*Summary|Summary|핵심\s*요약|요\s*지)\s*[>\]】)〉])"
     r"|^\s*(요\s*약|Executive\s*Summary|Summary|핵심\s*요약|요\s*지)\s*$"
-    r"|^[^\s].{0,24}\s(요\s*약|Summary)\s*$", re.I)      # "상업용부동산 시장 요약"
+    r"|^[^\s].{0,24}\s(요\s*약|Summary)\s*$"
+    r"|^\s*(요\s*약|Executive\s*Summary|Summary)\s*[\]】>〉)]\s*$", re.I)   # 여는 괄호가 앞 줄로 떨어진 경우      # "상업용부동산 시장 요약"
 OVERVIEW_RE = re.compile(r"^.{0,25}개\s*요\s*$")
 TOC_TITLE_RE = re.compile(r"^\s*(목\s*차|Contents|CONTENTS)\s*$")
 LEADER_RE = re.compile(r"(…{2,}|\.{4,}|·{4,}|‥{2,}|-{4,})\s*\d{1,3}\s*$")
@@ -51,6 +52,7 @@ class Boundary:
     cover_items: list[str] = field(default_factory=list)
     ref_start: Optional[tuple[int, float]] = None
     has_cover: bool = True
+    pre_body_start: Optional[int] = None   # 요약 앞에 실린 기사(FOCUS ISSUE)의 시작 쪽. 본문에 넣는다
     flags: list[str] = field(default_factory=list)
 
 
@@ -109,7 +111,8 @@ def _matches_item(text: str, items: list[str]) -> bool:
 BRACKET_HEAD_RE = re.compile(r"^\s*[\[【<〈]\s*[^\]】>〉]{1,20}[\]】>〉]\s*\S")
 
 
-def _is_chapter(L: Line, base: float, items: list[str], seen: Optional[set] = None) -> bool:
+def _is_chapter(L: Line, base: float, items: list[str], seen: Optional[set] = None,
+                first_on_page: bool = False) -> bool:
     """본문 장 제목인가.
 
     - 번호 붙은 큰 제목(1. / Ⅰ. / 제1장)
@@ -117,10 +120,12 @@ def _is_chapter(L: Line, base: float, items: list[str], seen: Optional[set] = No
     - 목차 항목과 같은 큰 제목. 단 seen 을 주면, 요약에서 이미 한 번 나온 항목만 인정한다
       (제목 없는 요약은 목차 항목을 소제목으로 쓰기 때문에, 첫 번째 등장은 요약이다)
     """
+    if CHAPTER_RE.match(L.text) and L.size >= base + 1.0:
+        return True                      # 번호 제목은 1pt 만 커도 인정 (Ⅰ. 13pt / 본문 11.8pt)
     if L.size < base + 1.5:
         return False
-    if CHAPTER_RE.match(L.text):
-        return True
+    if first_on_page and L.bold and seen is None:
+        return True                      # 쪽 첫 줄의 굵은 큰 제목 (◼ 13.8pt bold)
     if L.size >= base + 3 and BRACKET_HEAD_RE.match(L.text):
         return True
     if _matches_item(L.text, items):
@@ -162,6 +167,10 @@ def find_boundary(pages: list[list[Line]], base: float) -> Boundary:
             continue
         for L in pages[p - 1][:12]:
             if len(L.text) <= 40 and SUMMARY_HEAD_RE.search(L.text):
+                short_items = sum(1 for x in pages[p - 1] if CHAPTER_RE.match(x.text) and len(x.text) <= 40)
+                long_lines = sum(1 for x in pages[p - 1] if len(x.text) > 40)
+                if short_items >= 4 and long_lines <= 2:
+                    break                        # 번호 항목이 줄줄이 있는 쪽은 목차다 ([Summary] 가 목차 항목)
                 n_bul = sum(1 for x in pages[p - 1] if re.match(r"^\s*[■□◼❑▪●○◦∙•◆◇▶]", x.text))
                 cands.append((p, L.text, n_bul))
                 break
@@ -170,6 +179,18 @@ def find_boundary(pages: list[list[Line]], base: float) -> Boundary:
         b.has_summary, b.method, b.summary_heading, b.summary_start = True, "heading", pick[1], pick[0]
         if pick is not cands[0]:
             b.flags.append("skipped_sparse_summary_page")
+
+    # R1b 늦은 요약: 앞에 FOCUS ISSUE 기사가 실린 월간 리뷰(2016)는 요약이 10쪽 뒤에 온다.
+    # 괄호가 붙은 명확한 제목만 본다
+    if not b.has_summary:
+        for p in range(6, n + 1):
+            hit = next((L for L in pages[p - 1][:6]
+                        if len(L.text) <= 40 and re.search(r"[<\[【]\s*(요\s*약|Executive\s*Summary|Summary)\s*[>\]】]", L.text, re.I)), None)
+            if hit:
+                b.has_summary, b.method, b.summary_heading, b.summary_start = True, "heading", hit.text, p
+                b.pre_body_start = first_content
+                b.flags.append("late_summary")
+                break
 
     # R2 toc_repeat: 목차 항목이 시작 쪽 근처와 그 뒤에 두 번
     if not b.has_summary and items:
@@ -186,13 +207,21 @@ def find_boundary(pages: list[list[Line]], base: float) -> Boundary:
     # R3 overview
     if not b.has_summary:
         for p in range(first_content, min(first_content + 1, n) + 1):
-            for L in pages[p - 1][:5]:
-                if OVERVIEW_RE.match(L.text) and L.size >= base:
+            for L in pages[p - 1][:1]:          # 쪽 첫 줄의 "~개요" 제목만 (번호·불릿 없는 것)
+                if (OVERVIEW_RE.match(L.text) and L.size >= base and not CHAPTER_RE.match(L.text)
+                        and not COVER_ITEM_RE.match(L.text) and not re.match(r"^\s*[■□◼❑▪●○◦·]", L.text)):
                     b.has_summary, b.method, b.summary_heading, b.summary_start = True, "overview", L.text, p
                     b.flags.append("heading_variant")
                     break
             if b.has_summary:
                 break
+
+    # 요약 제목만 있는 간지 쪽이면 다음 쪽부터 요약이다 (2016 월간 리뷰)
+    if b.has_summary and b.summary_start < n:
+        rest = sum(len(L.text) for L in pages[b.summary_start - 1] if L.text != b.summary_heading)
+        if rest < 10:
+            b.summary_start += 1
+            b.flags.append("heading_divider_page")
 
     # 끝 찾기
     if b.has_summary:
@@ -215,13 +244,16 @@ def find_boundary(pages: list[list[Line]], base: float) -> Boundary:
             # 요약에 나온 목차 항목을 모은다. 제목 없는 요약이면 두 번째 등장부터 본문이다
             seen = set() if b.method == "toc_repeat" else None
             for p in range(s, min(s + 5, n) + 1):
-                if p > s and any(_is_chapter(L, base, items, seen) for L in pages[p - 1]):
+                if p > s and any(_is_chapter(L, base, items, seen, first_on_page=(j == 0))
+                                 for j, L in enumerate(pages[p - 1])):
                     b.summary_end, b.body_start = p - 1, p
                     end_found = True
                     break
                 if seen is not None:
                     seen |= {norm(L.text) for L in pages[p - 1] if _matches_item(L.text, items)}
         if not end_found:
+            # 장 제목을 못 찾았다. 요약을 한 쪽으로 가정하고 사람 확인 대상으로 남긴다.
+            # (다음 쪽으로 늘리는 규칙을 시험했으나 본문 제목이 본문 크기인 양식에서 본문까지 삼켜서 버렸다)
             b.summary_end, b.body_start = s, min(s + 1, n)
             b.flags.append("end_guessed")
         if b.summary_end - b.summary_start + 1 > 4:

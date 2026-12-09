@@ -1,0 +1,51 @@
+{
+  "split_version": "0.1",
+  "n": 418,
+  "has_summary": 305,
+  "split_method": {
+    "none": 113,
+    "heading": 285,
+    "overview": 19,
+    "toc_repeat": 1
+  },
+  "quality_flags": {
+    "no_summary": 113,
+    "end_guessed": 22,
+    "no_cover": 40,
+    "late_summary": 3,
+    "heading_divider_page": 1,
+    "spacing_lost": 30,
+    "from_powerpoint": 18,
+    "multi_pdf_attachment": 5,
+    "ratio_outlier": 16,
+    "separate_summary_pdf": 2,
+    "skipped_sparse_summary_page": 2,
+    "broken_glyphs": 10,
+    "long_summary_pages": 1,
+    "heading_variant": 19,
+    "no_heading": 1
+  },
+  "series": {
+    "CEO MEMO": 4,
+    "주택·부동산시장리뷰": 122,
+    "일반": 157,
+    "FOCUS ISSUE": 57,
+    "KB경영메모": 3,
+    "지식비타민": 72,
+    "상업용부동산리뷰": 3
+  },
+  "summary_chars": {
+    "min": 309,
+    "median": 905,
+    "max": 4918
+  },
+  "compression_ratio": {
+    "min": 0.0235,
+    "median": 0.1284,
+    "max": 0.5873
+  },
+  "errors": [],
+  "missing_pdf": [
+    "2000484"
+  ]
+}
