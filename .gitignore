@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+build/
+dist/
+
+# 비밀값
+.env
+.env.*
+
+# 실행 산출물
+out/
+
+# 원문 PDF는 저장소에 넣지 않는다.
+# KB 경영연구소 저작권 정책: 무단 복제·배포 금지, 파일 직접 업로드 불가.
+# 원문은 `kbsum crawl` 로 다시 받는다. 받은 파일의 MD5는 manifest 에 남는다.
+*.pdf
+examples/**/pdf/
+examples/**/raw_html/

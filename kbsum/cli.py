@@ -1,0 +1,59 @@
+"""`kbsum` 진입점.
+
+  kbsum crawl   --config examples/run_crawl.yaml    (모듈1)
+  kbsum eval    --config ...                        (모듈2, 예정)
+  kbsum report  --config ...                        (모듈3, 예정)
+
+입력 오류는 종료코드 2, 실행 중 목표 미달은 1, 성공은 0.
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+from typing import Optional, Sequence
+
+from kbsum.core.config_file import ConfigError
+from kbsum.core.logging import DEFAULT_LEVEL, LEVELS, setup_logging
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="kbsum", description="임직원용 보고서 요약 AI 성능 평가")
+    p.add_argument("--log-level", choices=LEVELS, default=DEFAULT_LEVEL)
+    sub = p.add_subparsers(dest="command")
+
+    crawl = sub.add_parser("crawl", help="연구보고서 수집 (모듈1)")
+    crawl.add_argument("--config", type=Path, required=True, metavar="경로")
+
+    ev = sub.add_parser("eval", help="요약 평가 (모듈2, 예정)")
+    ev.add_argument("--config", type=Path, required=True, metavar="경로")
+
+    rp = sub.add_parser("report", help="결과 리포트 (모듈3, 예정)")
+    rp.add_argument("--config", type=Path, required=True, metavar="경로")
+    return p
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    args = build_parser().parse_args(argv)
+    if not args.command:
+        build_parser().print_help()
+        return 2
+    setup_logging(args.log_level)
+    try:
+        if args.command == "crawl":
+            return _crawl(args.config)
+        print(f"`{args.command}` 는 아직 구현되지 않았습니다.", file=sys.stderr)
+        return 2
+    except ConfigError as e:
+        print(f"설정 오류: {e}", file=sys.stderr)
+        return 2
+
+
+def _crawl(config: Path) -> int:
+    try:
+        from kbsum.modules.m1_dataset.crawl.run import crawl_from_config
+    except ImportError:
+        print("모듈1 crawl 이 아직 없습니다.", file=sys.stderr)
+        return 2
+    return crawl_from_config(config)

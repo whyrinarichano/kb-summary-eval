@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kbsum"
+dynamic = ["version"]
+description = "임직원용 보고서 요약 AI 성능 평가 (KB 경영연구소 연구보고서)"
+requires-python = ">=3.10"
+dependencies = [
+    "httpx>=0.24",
+    "beautifulsoup4>=4.12",
+    "pyyaml>=6",
+    "tqdm>=4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+# 모듈1 분리·정제 단계에서 PDF 텍스트와 레이아웃을 읽는다.
+pdf = ["pymupdf>=1.24"]
+
+[project.scripts]
+kbsum = "kbsum.cli:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "kbsum.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["kbsum*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
