@@ -8,7 +8,7 @@ from typing import Optional
 
 from kbsum.core.config_file import ConfigError, check_keys, load_yaml
 
-KEYS = {"reports_dir", "out", "ids", "sample", "write_individual"}
+KEYS = {"reports_dir", "out", "ids", "sample", "write_individual", "overrides", "figures", "figure_descriptions"}
 SAMPLE_KEYS = {"n", "seed", "exclude"}
 
 
@@ -26,6 +26,9 @@ class SplitConfig:
     ids: Optional[list[str]] = None
     sample: Optional[SampleSpec] = None
     write_individual: bool = True
+    overrides: Optional[Path] = None             # 경계 검수 결과 (review/boundary.json)
+    figures: Optional[Path] = None               # 표·그래프·이미지 상자 (review/figures.json)
+    figure_descriptions: Optional[Path] = None   # 상자 해석 결과 (kbsum figures 출력)
 
 
 def _abs(base: Path, p: str) -> Path:
@@ -54,4 +57,7 @@ def split_config_from_file(path: Path) -> SplitConfig:
         ids=(["all"] if d["ids"] == "all" else [str(x) for x in d["ids"]]) if d.get("ids") else None,
         sample=sample,
         write_individual=bool(d.get("write_individual", True)),
+        overrides=_abs(base, d["overrides"]) if d.get("overrides") else None,
+        figures=_abs(base, d["figures"]) if d.get("figures") else None,
+        figure_descriptions=_abs(base, d["figure_descriptions"]) if d.get("figure_descriptions") else None,
     )

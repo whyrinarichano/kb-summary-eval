@@ -118,14 +118,39 @@ def _stats(records: list[dict]) -> dict:
         "has_summary": len(ss),
         "split_method": dict(Counter(r["split_method"] for r in records)),
         "quality_flags": dict(Counter(f for r in records for f in r["quality_flags"])),
+        "manual_boundary": sum(1 for r in records if r["split_method"] == "manual"),
+        "figures": dict(Counter(f["type"] for r in records for f in r.get("figures", []))),
         "series": dict(Counter(r["series"] for r in records)),
         "summary_chars": {"min": min(sc), "median": statistics.median(sc), "max": max(sc)} if sc else None,
         "compression_ratio": {"min": min(ratio), "median": statistics.median(ratio), "max": max(ratio)} if ratio else None,
     }
 
 
+def _load_opt(p) -> dict:
+    return json.loads(p.read_text(encoding="utf-8")) if (p and p.exists()) else {}
+
+
+def attach_figures(rec: dict, figs: dict, desc: dict) -> None:
+    """사람이 표시한 상자와 해석 결과를 레코드에 붙인다. 쪽 번호로 요약/본문/기타를 가른다."""
+    out = []
+    for b in figs.get(rec["report_id"], {}).get("boxes", []):
+        pg = b["page"]
+        if rec["has_summary"] and rec["summary_page_start"] and rec["summary_page_start"] <= pg <= rec["summary_page_end"]:
+            part = "summary"
+        elif rec.get("body_page_start") and rec["body_page_start"] <= pg <= (rec.get("body_page_end") or rec["n_pages"]):
+            part = "body"
+        else:
+            part = "other"
+        out.append({**b, "part": part, "description": desc.get(b["fig_id"])})
+    rec["figures"] = out
+    rec["figures_reviewed_pages"] = figs.get(rec["report_id"], {}).get("reviewed_pages", [])
+
+
 def run_split(cfg: SplitConfig) -> int:
     cat = load_catalog(cfg.reports_dir)
+    overrides, figs, desc = _load_opt(cfg.overrides), _load_opt(cfg.figures), _load_opt(cfg.figure_descriptions)
+    if overrides:
+        log.info("경계 검수 결과 %d건을 덮어쓰기 규칙으로 적용합니다", sum(1 for v in overrides.values() if v.get("status") in ("확인", "수정")))
     if cfg.ids == ["all"]:
         ids = sorted(cat)
     elif cfg.ids:
@@ -142,7 +167,8 @@ def run_split(cfg: SplitConfig) -> int:
     for rid in tqdm([i for i in ids if i not in missing], desc="분리", unit="건"):
         meta = cat[rid]
         try:
-            rec = process_pdf(Path(meta["pdf_abs"]), meta)
+            rec = process_pdf(Path(meta["pdf_abs"]), meta, overrides.get(rid))
+            attach_figures(rec, figs, desc)
         except Exception as e:
             log.warning("분리 실패 %s: %s", rid, e)
             errors.append({"report_id": rid, "error": str(e)})

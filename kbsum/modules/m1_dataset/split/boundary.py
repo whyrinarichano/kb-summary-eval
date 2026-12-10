@@ -270,3 +270,26 @@ def find_boundary(pages: list[list[Line]], base: float) -> Boundary:
         if b.ref_start:
             break
     return b
+
+
+APPLY_STATUSES = ("확인", "수정")
+
+
+def apply_override(b: Boundary, o: dict, n_pages: int) -> Boundary:
+    """사람이 검수 화면에서 저장한 쪽 범위로 경계를 바꾼다. 표지·목차 판정은 자동값을 유지한다."""
+    has = bool(o.get("has_summary"))
+    body_start = int(o.get("body_start") or (o.get("summary_end") or 0) + 1 or 1)
+    body_end = int(o.get("body_end") or n_pages)
+    if b.ref_start and b.ref_start[0] <= body_end:
+        ref = b.ref_start
+    else:
+        ref = (body_end + 1, -1.0) if body_end < n_pages else None
+    nb = Boundary(has_summary=has, method="manual", toc_pages=b.toc_pages, toc_items=b.toc_items,
+                  cover_items=b.cover_items, has_cover=b.has_cover, ref_start=ref,
+                  body_start=body_start, body_start_y=None,
+                  flags=[f for f in b.flags if f not in ("end_guessed", "late_summary", "heading_divider_page",
+                                                         "skipped_sparse_summary_page", "long_summary_pages")] + ["manual_boundary"])
+    if has:
+        nb.summary_start, nb.summary_end = int(o["summary_start"]), int(o["summary_end"])
+        nb.summary_heading = b.summary_heading if b.summary_start == nb.summary_start else None
+    return nb

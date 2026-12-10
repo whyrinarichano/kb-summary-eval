@@ -116,6 +116,13 @@ kbsum split --config examples/run_split_test30.yaml
 kbsum split --config examples/run_split_all.yaml
 kbsum profile --config examples/run_profile_all.yaml
 
+# 사람 검수(모듈1): 브라우저에서 http://127.0.0.1:8765
+#   /boundary  왼쪽 PDF, 오른쪽 분리 결과. 요약·본문 쪽 범위를 고쳐 저장 → annotations/boundary.json, .csv
+#   /figures   쪽 이미지 위에 드래그로 표·그래프·이미지 상자 → annotations/figures.json, .csv (자동 저장)
+kbsum review --config examples/run_review.yaml
+kbsum figures --config examples/run_figures.yaml   # 상자를 잘라 LLM이 해석 → figures_described.json
+kbsum split --config examples/run_split_all.yaml   # 검수 경계(상태 확인·수정)를 덮어쓰고, 그림 해석을 records.figures 에 붙임
+
 # 평가(모듈2): 파일럿 3건 → 전수 305건. claude CLI 로그인 필요. 응답 캐시로 중단 후 이어서 실행
 kbsum eval --config examples/run_eval_pilot.yaml
 kbsum eval --config examples/run_eval_all.yaml
@@ -184,7 +191,7 @@ references_text, n_figures, n_tables, n_removed, split_method, split_version, qu
 ### 4-7. 테스트
 
 ```bash
-pytest -q        # 26개
+pytest -q        # 30개
 ```
 
 - 수집 5개: 목록 파싱(9건, 마지막 쪽 5건), 총 건수 419, 마지막 페이지 47, `fileSn=1` 첨부, 2015년 상세 페이지

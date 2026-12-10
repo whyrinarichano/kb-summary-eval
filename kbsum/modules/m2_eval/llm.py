@@ -31,8 +31,10 @@ class LLMError(RuntimeError):
 
 
 class ClaudeCLI:
-    def __init__(self, model: str, cache_dir: Path, timeout_s: int = 600, retries: int = 2, cli: str = "claude"):
+    def __init__(self, model: str, cache_dir: Path, timeout_s: int = 600, retries: int = 2, cli: str = "claude",
+                 read_dir: Path | None = None):
         self.model, self.cache_dir, self.timeout_s, self.retries, self.cli = model, cache_dir, timeout_s, retries, cli
+        self.read_dir = read_dir      # 주면 이 폴더의 파일(이미지)만 Read 도구로 읽게 한다
         cache_dir.mkdir(parents=True, exist_ok=True)
         self._cwd = tempfile.mkdtemp(prefix="kbsum_llm_")     # 프로젝트 CLAUDE.md 등을 읽지 않도록 빈 폴더에서 실행
 
@@ -46,7 +48,8 @@ class ClaudeCLI:
         if cp.exists():
             d = json.loads(cp.read_text(encoding="utf-8"))
             return LLMResult(d["data"], 0.0, d.get("model", self.model), True)
-        args = [self.cli, "-p", "--model", self.model, "--output-format", "json", "--tools", "",
+        tools = ["--tools", "Read", "--allowedTools", "Read", "--add-dir", str(self.read_dir)] if self.read_dir else ["--tools", ""]
+        args = [self.cli, "-p", "--model", self.model, "--output-format", "json", *tools,
                 "--no-session-persistence", "--strict-mcp-config", "--setting-sources", "",
                 "--system-prompt", system, "--json-schema", json.dumps(schema, ensure_ascii=False)]
         last = None

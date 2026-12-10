@@ -33,3 +33,6 @@ examples/kb_dataset/**/reports/
 examples/kb_eval/**/cache/
 examples/kb_eval/**/results.jsonl
 .DS_Store
+# 그림 잘라낸 이미지와 해석 결과(원문 파생)
+examples/kb_dataset/annotations/crops/
+examples/kb_dataset/annotations/figures_described.json

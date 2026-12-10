@@ -3,6 +3,8 @@
   kbsum crawl   --config examples/run_crawl.yaml    (모듈1)
   kbsum split   --config examples/run_split_dev10.yaml (모듈1)
   kbsum profile --config examples/run_profile_all.yaml (모듈1)
+  kbsum review  --config examples/run_review.yaml     (모듈1, 검수 서버)
+  kbsum figures --config examples/run_figures.yaml    (모듈1, 그림 해석)
   kbsum eval    --config examples/run_eval_all.yaml   (모듈2)
   kbsum report  --config ...                        (모듈3, 예정)
 
@@ -34,6 +36,12 @@ def build_parser() -> argparse.ArgumentParser:
     pf = sub.add_parser("profile", help="요약 특징·유형 프로파일 (모듈1)")
     pf.add_argument("--config", type=Path, required=True, metavar="경로")
 
+    rv = sub.add_parser("review", help="사람 검수 서버: 요약 경계, 표·그래프·이미지 상자 (모듈1)")
+    rv.add_argument("--config", type=Path, required=True, metavar="경로")
+
+    fg = sub.add_parser("figures", help="표시한 표·그래프·이미지를 LLM으로 해석 (모듈1)")
+    fg.add_argument("--config", type=Path, required=True, metavar="경로")
+
     ev = sub.add_parser("eval", help="요약 평가: 사실 정합성, 핵심 커버리지, 간결성, 정보 쏠림 (모듈2)")
     ev.add_argument("--config", type=Path, required=True, metavar="경로")
 
@@ -51,6 +59,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     try:
         if args.command == "crawl":
             return _crawl(args.config)
+        if args.command == "review":
+            from kbsum.modules.m1_dataset.review.server import review_from_config
+            return review_from_config(args.config)
+        if args.command == "figures":
+            from kbsum.modules.m1_dataset.figures.describe import figures_from_config
+            return figures_from_config(args.config)
         if args.command == "eval":
             from kbsum.modules.m2_eval.run import eval_from_config
             return eval_from_config(args.config)

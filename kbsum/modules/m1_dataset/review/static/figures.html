@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>표·그래프·이미지 표시</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:13px;color:#1a1a1a;height:100vh;display:flex;flex-direction:column}
+header{display:flex;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid #d0d7e2;background:#f7f9fc;flex-wrap:wrap}
+header select,header input{font-size:13px;padding:4px 6px} .sp{flex:1} .prog{color:#555}
+button{font-size:12px;padding:4px 9px;border:1px solid #b9c4d3;background:#fff;border-radius:4px;cursor:pointer} button:hover{background:#eef3f9}
+main{flex:1;display:flex;min-height:0}
+#stage{flex:1;overflow:auto;background:#e9edf2;display:flex;justify-content:center;align-items:flex-start;padding:14px}
+#wrap{position:relative;display:inline-block;box-shadow:0 1px 6px rgba(0,0,0,.18);background:#fff;user-select:none}
+#wrap img{display:block;max-height:calc(100vh - 90px);width:auto} #ov{position:absolute;inset:0;cursor:crosshair}
+.box{position:absolute;border:2px solid;background:rgba(255,255,255,.08)} .box span{position:absolute;left:-2px;top:-19px;color:#fff;font-size:11px;padding:1px 5px;border-radius:3px 3px 0 0;white-space:nowrap}
+.box.sel{outline:2px dashed #000;outline-offset:2px}
+.t-표{border-color:#1F5C99}.t-표 span{background:#1F5C99} .t-그래프{border-color:#1a7f37}.t-그래프 span{background:#1a7f37} .t-이미지{border-color:#b26b00}.t-이미지 span{background:#b26b00}
+#side{flex:0 0 340px;border-left:1px solid #d0d7e2;overflow:auto;padding:12px}
+.types label{display:inline-flex;align-items:center;gap:4px;margin-right:10px;font-weight:600} fieldset{border:1px solid #d0d7e2;border-radius:6px;padding:8px 10px;margin:0 0 10px} legend{color:#1F5C99;font-weight:700}
+.item{border:1px solid #e3e8ef;border-radius:5px;padding:6px;margin:5px 0} .item.sel{border-color:#000} .item .r{display:flex;gap:4px;align-items:center;margin:2px 0}
+.item input[type=text]{flex:1;font-size:12px;padding:2px 4px} .item select{font-size:12px}
+#msg{font-size:12px;margin-left:6px} .ok{color:#1a7f37}.err{color:#c01e2e} .hint{color:#666;font-size:12px;line-height:1.5}
+</style></head><body>
+<header>
+  <a href="/">◀ 처음</a>
+  <select id="filter"><option value="all">전체</option><option value="sum">요약 있음</option><option value="none">상자 없음</option><option value="some">상자 있음</option></select>
+  <select id="pick" style="max-width:420px"></select>
+  <button id="prevR">◀ 보고서</button><button id="nextR">보고서 ▶</button>
+  <button id="prevP">◀ 쪽</button><input id="pg" type="number" min="1" style="width:56px"><span id="np"></span><button id="nextP">쪽 ▶</button>
+  <span class="sp"></span><span class="prog" id="prog"></span><span id="msg"></span>
+</header>
+<main>
+  <div id="stage"><div id="wrap"><img id="img" draggable="false"><div id="ov"></div></div></div>
+  <div id="side">
+    <fieldset><legend>그릴 종류 (단축키 1·2·3)</legend><div class="types" id="types"></div></fieldset>
+    <fieldset><legend>이 쪽</legend>
+      <label><input type="checkbox" id="rev"> 이 쪽 검수 완료 (상자가 없어도 체크)</label>
+      <div class="hint">드래그로 상자를 그립니다. 상자를 클릭하면 선택, Delete 키로 삭제. 모든 변경은 자동 저장됩니다.</div></fieldset>
+    <fieldset><legend>이 보고서의 상자 <span id="cnt"></span></legend><div id="items"></div></fieldset>
+  </div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let LIST=[],VIEW=[],CUR=null,REC=null,PAGE=1,BOXES=[],REVIEWED=new Set(),TYPES=[],TYPE='표',PW=0,PH=0,SEL=-1,timer=null;
+async function api(u,o){const r=await fetch(u,o);const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);return j}
+function msg(t,c){$('msg').textContent=t;$('msg').className=c||''}
+async function init(){
+  TYPES=(await api('/api/meta')).fig_types;
+  $('types').innerHTML=TYPES.map((t,i)=>`<label><input type="radio" name="ty" value="${t}" ${i===0?'checked':''}> ${i+1} ${t}</label>`).join('');
+  document.querySelectorAll('[name=ty]').forEach(r=>r.onchange=()=>TYPE=r.value);
+  LIST=await api('/api/reports');applyFilter();const h=location.hash.slice(1).split('/');open_(h[0]&&LIST.find(x=>x.report_id===h[0])?h[0]:VIEW[0].report_id,+h[1]||1);
+}
+function applyFilter(){const f=$('filter').value;VIEW=LIST.filter(x=>f==='all'||(f==='sum'&&x.has_summary)||(f==='none'&&!x.n_boxes)||(f==='some'&&x.n_boxes));
+  $('pick').innerHTML=VIEW.map(x=>`<option value="${x.report_id}">${x.report_id} ${x.pub_date||''} ${x.title||''} (상자 ${x.n_boxes}, 검수 ${x.n_reviewed_pages}/${x.n_pages}쪽)</option>`).join('');if(CUR)$('pick').value=CUR;
+  const done=LIST.filter(x=>x.n_reviewed_pages>0).length;$('prog').textContent=`검수 시작 ${done}/${LIST.length} · 상자 ${LIST.reduce((a,x)=>a+x.n_boxes,0)}개`}
+async function open_(rid,page){CUR=rid;$('pick').value=rid;REC=await api('/api/report/'+rid);const s=REC.figures_saved||{};
+  BOXES=(s.boxes||[]).map(b=>({...b}));REVIEWED=new Set(s.reviewed_pages||[]);$('np').textContent='/ '+REC.n_pages;go(page||1)}
+async function go(p){PAGE=Math.min(Math.max(1,p),REC.n_pages);$('pg').value=PAGE;location.hash=CUR+'/'+PAGE;SEL=-1;
+  const info=await api(`/api/pageinfo/${CUR}/${PAGE}`);PW=info.width;PH=info.height;$('img').src=`/page/${CUR}/${PAGE}.png?dpi=110`;$('rev').checked=REVIEWED.has(PAGE)}
+$('img').onload=draw;
+function scale(){const r=$('img').getBoundingClientRect();return{w:r.width,h:r.height}}
+function draw(){const {w,h}=scale();const ov=$('ov');ov.innerHTML='';
+  BOXES.forEach((b,i)=>{if(b.page!==PAGE)return;const [x0,y0,x1,y1]=b.bbox;const d=document.createElement('div');
+    d.className=`box t-${b.type}`+(i===SEL?' sel':'');Object.assign(d.style,{left:x0/PW*w+'px',top:y0/PH*h+'px',width:(x1-x0)/PW*w+'px',height:(y1-y0)/PH*h+'px'});
+    d.innerHTML=`<span>${b.type}${b.label?' · '+esc(b.label):''}</span>`;d.onmousedown=e=>{e.stopPropagation();SEL=i;draw();list()};ov.appendChild(d)});list()}
+function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function list(){$('cnt').textContent=`(${BOXES.length})`;
+  $('items').innerHTML=BOXES.map((b,i)=>`<div class="item ${i===SEL?'sel':''}"><div class="r"><b>${b.page}쪽</b>
+    <select data-i="${i}" data-k="type">${TYPES.map(t=>`<option ${t===b.type?'selected':''}>${t}</option>`).join('')}</select>
+    <button data-go="${i}">보기</button><button data-del="${i}">삭제</button></div>
+    <div class="r"><input type="text" data-i="${i}" data-k="label" placeholder="제목 (예: [그림 3] 지역별 매매가격)" value="${esc(b.label)}"></div>
+    <div class="r"><input type="text" data-i="${i}" data-k="note" placeholder="메모" value="${esc(b.note)}"></div></div>`).join('')||'<div class="hint">아직 없음</div>';
+  document.querySelectorAll('#items [data-k]').forEach(el=>el.onchange=()=>{BOXES[+el.dataset.i][el.dataset.k]=el.value;draw();save()});
+  document.querySelectorAll('#items [data-del]').forEach(el=>el.onclick=()=>{BOXES.splice(+el.dataset.del,1);SEL=-1;draw();save()});
+  document.querySelectorAll('#items [data-go]').forEach(el=>el.onclick=()=>{const b=BOXES[+el.dataset.go];SEL=+el.dataset.go;b.page===PAGE?draw():go(b.page)})}
+let drag=null;
+$('ov').onmousedown=e=>{const r=$('ov').getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top,el:document.createElement('div')};
+  drag.el.className=`box t-${TYPE}`;$('ov').appendChild(drag.el)};
+window.onmousemove=e=>{if(!drag)return;const r=$('ov').getBoundingClientRect();const x=Math.min(Math.max(e.clientX-r.left,0),r.width),y=Math.min(Math.max(e.clientY-r.top,0),r.height);
+  Object.assign(drag.el.style,{left:Math.min(x,drag.x)+'px',top:Math.min(y,drag.y)+'px',width:Math.abs(x-drag.x)+'px',height:Math.abs(y-drag.y)+'px'});drag.x2=x;drag.y2=y};
+window.onmouseup=()=>{if(!drag)return;const d=drag;drag=null;d.el.remove();if(d.x2===undefined||Math.abs(d.x2-d.x)<8||Math.abs(d.y2-d.y)<8)return;
+  const {w,h}=scale();const bb=[Math.min(d.x,d.x2)/w*PW,Math.min(d.y,d.y2)/h*PH,Math.max(d.x,d.x2)/w*PW,Math.max(d.y,d.y2)/h*PH];
+  BOXES.push({page:PAGE,type:TYPE,bbox:bb,label:'',note:''});REVIEWED.add(PAGE);$('rev').checked=true;SEL=BOXES.length-1;draw();save()};
+$('rev').onchange=()=>{$('rev').checked?REVIEWED.add(PAGE):REVIEWED.delete(PAGE);save()};
+function save(){clearTimeout(timer);msg('저장 중…');timer=setTimeout(async()=>{try{const r=await api('/api/figures/'+CUR,{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({boxes:BOXES,reviewed_pages:[...REVIEWED]})});BOXES=r.boxes.map(b=>({...b}));msg('저장됨 '+r.updated_at.slice(11),'ok');
+  const it=LIST.find(x=>x.report_id===CUR);it.n_boxes=BOXES.length;it.n_reviewed_pages=REVIEWED.size;applyFilter();draw()}catch(e){msg('저장 실패: '+e.message,'err')}},300)}
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.target.type!=='radio'||e.target.tagName==='SELECT')return;
+  if(['1','2','3'].includes(e.key)){const t=TYPES[+e.key-1];if(t){TYPE=t;document.querySelector(`[name=ty][value="${t}"]`).checked=true}}
+  if((e.key==='Delete'||e.key==='Backspace')&&SEL>=0){BOXES.splice(SEL,1);SEL=-1;draw();save()}
+  if(e.key==='ArrowRight')go(PAGE+1); if(e.key==='ArrowLeft')go(PAGE-1)});
+function stepR(d){const i=VIEW.findIndex(x=>x.report_id===CUR);const t=VIEW[i+d];if(t)open_(t.report_id,1)}
+$('filter').onchange=applyFilter;$('pick').onchange=e=>open_(e.target.value,1);$('prevR').onclick=()=>stepR(-1);$('nextR').onclick=()=>stepR(1);
+$('prevP').onclick=()=>go(PAGE-1);$('nextP').onclick=()=>go(PAGE+1);$('pg').onchange=e=>go(+e.target.value);window.onresize=draw;
+init().catch(e=>msg('불러오기 실패: '+e.message,'err'));
+</script></body></html>

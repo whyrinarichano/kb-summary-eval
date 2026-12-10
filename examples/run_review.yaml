@@ -1,0 +1,5 @@
+# 모듈1 ④ 사람 검수 서버.  kbsum review --config examples/run_review.yaml  → http://127.0.0.1:8765
+dataset: ./kb_dataset/all/dataset.json
+pdf_root: ./kb_reports
+annotations: ./kb_dataset/annotations   # boundary.json/csv, figures.json/csv 저장 위치
+port: 8765

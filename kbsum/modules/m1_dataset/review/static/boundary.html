@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>요약 경계 검수</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:13px;color:#1a1a1a;height:100vh;display:flex;flex-direction:column}
+header{display:flex;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid #d0d7e2;background:#f7f9fc;flex-wrap:wrap}
+header select,header input{font-size:13px;padding:4px 6px} header .sp{flex:1} .prog{color:#555}
+main{flex:1;display:flex;min-height:0} #left{flex:0 0 55%;border-right:1px solid #d0d7e2} #left iframe{width:100%;height:100%;border:0}
+#right{flex:1;overflow:auto;padding:12px 16px}
+h2{font-size:15px;margin:0 0 4px} .meta{color:#555;margin-bottom:8px;line-height:1.5} .flag{display:inline-block;background:#fdecea;color:#a3271b;border-radius:3px;padding:0 5px;margin:1px 2px;font-size:11px}
+fieldset{border:1px solid #d0d7e2;border-radius:6px;padding:10px 12px;margin:0 0 10px} legend{color:#1F5C99;font-weight:700;padding:0 4px}
+.row{display:flex;align-items:center;gap:6px;margin:5px 0} .row label{width:84px;color:#333} .row input[type=number]{width:64px;padding:3px}
+.auto{color:#888;font-size:12px} button{font-size:12px;padding:4px 9px;border:1px solid #b9c4d3;background:#fff;border-radius:4px;cursor:pointer} button:hover{background:#eef3f9}
+button.primary{background:#1F5C99;color:#fff;border-color:#1F5C99} button.primary:hover{background:#174a7c}
+textarea{width:100%;height:46px;font-size:12px} .tabs button.on{background:#1F5C99;color:#fff} pre{white-space:pre-wrap;background:#fafbfd;border:1px solid #e3e8ef;border-radius:4px;padding:8px;max-height:46vh;overflow:auto;font-size:12px;line-height:1.5;margin:6px 0 0}
+#msg{margin-left:8px;font-size:12px} .ok{color:#1a7f37} .err{color:#c01e2e} .dirty{color:#b26b00}
+.st-미검수{color:#888}.st-확인{color:#1a7f37}.st-수정{color:#1F5C99}.st-보류{color:#b26b00}
+</style></head><body>
+<header>
+  <a href="/">◀ 처음</a>
+  <select id="filter"><option value="all">전체</option><option value="todo">미검수</option><option value="sum">요약 있음</option><option value="nosum">요약 없음</option><option value="flag">플래그 있음</option><option value="hold">보류</option></select>
+  <select id="pick" style="max-width:460px"></select>
+  <button id="prev">◀ 이전</button><button id="next">다음 ▶</button>
+  <input id="jump" placeholder="보고서 ID" size="9">
+  <span class="sp"></span><span class="prog" id="prog"></span>
+</header>
+<main>
+  <div id="left"><iframe id="pdf"></iframe></div>
+  <div id="right">
+    <h2 id="title"></h2><div class="meta" id="meta"></div>
+    <fieldset><legend>경계 (PDF 쪽 번호, 1부터)</legend>
+      <div class="row"><label><input type="checkbox" id="has"> 요약 있음</label></div>
+      <div class="row"><label>요약 시작</label><input type="number" id="ss" min="1"><button data-go="ss">보기</button>
+        <label style="width:auto">끝</label><input type="number" id="se" min="1"><button data-go="se">보기</button><span class="auto" id="a_s"></span></div>
+      <div class="row"><label>본문 시작</label><input type="number" id="bs" min="1"><button data-go="bs">보기</button>
+        <label style="width:auto">끝</label><input type="number" id="be" min="1"><button data-go="be">보기</button><span class="auto" id="a_b"></span></div>
+      <div class="row"><label>상태</label><select id="status"></select>
+        <button id="reset">자동값으로</button></div>
+      <textarea id="note" placeholder="메모 (예: 요약이 2쪽에 걸침, 표지 다음 간지 있음)"></textarea>
+      <div class="row"><button class="primary" id="save">저장 (⌘S)</button><button class="primary" id="saveNext">저장 후 다음 (⌘↵)</button><span id="msg"></span></div>
+    </fieldset>
+    <div class="tabs"><button data-tab="cur" class="on">현재 정제된 요약</button><button data-tab="raw">입력한 요약 쪽 원문</button><button data-tab="body">본문 앞·뒤</button><button data-tab="cap">캡션</button></div>
+    <pre id="view"></pre>
+  </div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let LIST=[], VIEW=[], CUR=null, REC=null, DIRTY=false, TAB='cur';
+async function api(u,opt){const r=await fetch(u,opt);const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);return j}
+function setMsg(t,c){$('msg').textContent=t;$('msg').className=c||''}
+function markDirty(){DIRTY=true;setMsg('저장 안 됨','dirty')}
+async function loadList(){
+  LIST=await api('/api/reports');
+  const s=await api('/api/meta'); $('status').innerHTML=s.statuses.map(x=>`<option>${x}</option>`).join('');
+  applyFilter(); const h=location.hash.slice(1); open_(h&&VIEW.find(x=>x.report_id===h)?h:(VIEW[0]||{}).report_id);
+}
+function applyFilter(){
+  const f=$('filter').value;
+  VIEW=LIST.filter(x=>f==='all'||(f==='todo'&&x.status==='미검수')||(f==='sum'&&x.has_summary)||(f==='nosum'&&!x.has_summary)||(f==='flag'&&x.flags.some(g=>g!=='no_summary'))||(f==='hold'&&x.status==='보류'));
+  $('pick').innerHTML=VIEW.map(x=>`<option value="${x.report_id}">[${x.status}] ${x.report_id} ${x.pub_date||''} ${x.title||''}</option>`).join('');
+  if(CUR)$('pick').value=CUR; progress();
+}
+function progress(){const done=LIST.filter(x=>x.status!=='미검수').length;$('prog').textContent=`검수 ${done}/${LIST.length} · 목록 ${VIEW.length}건`}
+function showPage(n){if(!n||!CUR)return;$('pdf').src=`/pdf/${CUR}?t=${Date.now()}#page=${n}&zoom=page-fit`}
+async function open_(rid){
+  if(!rid)return; if(DIRTY&&!confirm('저장하지 않은 수정이 있습니다. 버리고 이동할까요?')){$('pick').value=CUR;return}
+  CUR=rid; location.hash=rid; $('pick').value=rid; REC=await api('/api/report/'+rid); DIRTY=false; setMsg('');
+  $('title').textContent=REC.title||rid;
+  $('meta').innerHTML=`${rid} · ${REC.series||''} · ${REC.pub_date||''} · ${REC.n_pages}쪽 · 방법 <b>${REC.split_method}</b>${REC.summary_heading?` · 요약 제목 「${esc(REC.summary_heading)}」`:''}<br>요약 ${REC.summary_chars||0}자 · 본문 ${REC.body_chars||0}자 · 압축률 ${REC.compression_ratio??'-'} · <a href="${REC.url}" target="_blank">웹 페이지</a><br>`+(REC.quality_flags||[]).map(f=>`<span class="flag">${f}</span>`).join('');
+  const a=A(); $('a_s').textContent=`자동: ${a.ss??'-'}~${a.se??'-'}`; $('a_b').textContent=`자동: ${a.bs??'-'}~${REC.body_page_end??'-'}`;
+  const s=REC.boundary_saved; fill(s?{has:s.has_summary,ss:s.summary_start,se:s.summary_end,bs:s.body_start,be:s.body_end,status:s.status,note:s.note}:auto());
+  showPage(($('has').checked&&$('ss').value)||$('bs').value||1); render();
+}
+// 자동 분리값: 검수 결과를 반영해 다시 정제한 뒤에도 규칙이 낸 원래 값을 보여준다
+function A(){const a=REC.auto_boundary;return a?{has:a.method!=='none',ss:a.summary_start,se:a.summary_end,bs:a.body_start}:{has:REC.has_summary,ss:REC.summary_page_start,se:REC.summary_page_end,bs:REC.body_page_start}}
+function auto(){const a=A();return{has:a.has,ss:a.ss,se:a.se,bs:a.bs,be:REC.body_page_end,status:'미검수',note:''}}
+function fill(v){$('has').checked=!!v.has;$('ss').value=v.ss??'';$('se').value=v.se??'';$('bs').value=v.bs??'';$('be').value=v.be??'';$('status').value=v.status||'미검수';$('note').value=v.note||'';toggle()}
+function toggle(){['ss','se'].forEach(k=>$(k).disabled=!$('has').checked)}
+function esc(s){return (s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+async function render(){
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===TAB));
+  if(TAB==='cur')$('view').textContent=REC.summary_text||'(정제된 요약 없음)';
+  if(TAB==='body')$('view').textContent='[본문 앞 1500자]\n'+(REC.body_head||'')+'\n\n…\n\n[본문 끝 800자]\n'+(REC.body_tail||'');
+  if(TAB==='cap')$('view').textContent=(REC.captions||[]).join('\n')||'(캡션 없음)';
+  if(TAB==='raw'){const a=+$('ss').value,b=+$('se').value;if(!$('has').checked||!a){$('view').textContent='요약 쪽을 입력하세요';return}
+    $('view').textContent='불러오는 중…';const j=await api(`/api/pagetext/${CUR}?from=${a}&to=${b||a}`);$('view').textContent=j.text}
+}
+async function save(next){
+  const st=$('status').value==='미검수'?(same()?'확인':'수정'):$('status').value;
+  const body={status:st,has_summary:$('has').checked,summary_start:$('ss').value,summary_end:$('se').value,body_start:$('bs').value,body_end:$('be').value,note:$('note').value,
+    auto_summary_start:A().ss,auto_summary_end:A().se,auto_body_start:A().bs};
+  if(body.has_summary&&(!body.summary_start||!body.summary_end||+body.summary_end<+body.summary_start)){setMsg('요약 쪽 범위를 확인하세요','err');return}
+  if(!body.body_start){setMsg('본문 시작 쪽을 입력하세요','err');return}
+  try{const r=await api('/api/boundary/'+CUR,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    $('status').value=r.status;DIRTY=false;setMsg('저장됨 '+r.updated_at.slice(11),'ok');
+    const it=LIST.find(x=>x.report_id===CUR);it.status=r.status;applyFilter();
+    if(next){const i=VIEW.findIndex(x=>x.report_id===CUR);open_((VIEW[i+1]||VIEW[0]).report_id)}}
+  catch(e){setMsg('저장 실패: '+e.message,'err')}
+}
+function same(){const a=A();return $('has').checked===!!a.has&&(+$('ss').value||null)===(a.ss??null)&&(+$('se').value||null)===(a.se??null)&&(+$('bs').value||null)===(a.bs??null)&&(+$('be').value||null)===(REC.body_page_end??null)}
+function step(d){const i=VIEW.findIndex(x=>x.report_id===CUR);const t=VIEW[i+d];if(t)open_(t.report_id)}
+$('filter').onchange=applyFilter; $('pick').onchange=e=>open_(e.target.value); $('prev').onclick=()=>step(-1); $('next').onclick=()=>step(1);
+$('jump').onkeydown=e=>{if(e.key==='Enter'){const v=e.target.value.trim();if(LIST.find(x=>x.report_id===v)){$('filter').value='all';applyFilter();open_(v)}else setMsg('없는 ID','err')}};
+['ss','se','bs','be','status','note'].forEach(k=>$(k).addEventListener('input',()=>{markDirty();if(TAB==='raw'&&(k==='ss'||k==='se'))render()}));
+$('has').onchange=()=>{toggle();markDirty()};
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>showPage(+$(b.dataset.go).value));
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{TAB=b.dataset.tab;render()});
+$('reset').onclick=()=>{fill(auto());markDirty();render()}; $('save').onclick=()=>save(false); $('saveNext').onclick=()=>save(true);
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='s'){e.preventDefault();save(false)}if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();save(true)}});
+window.addEventListener('beforeunload',e=>{if(DIRTY){e.preventDefault();e.returnValue=''}});
+loadList().catch(e=>setMsg('불러오기 실패: '+e.message,'err'));
+</script></body></html>

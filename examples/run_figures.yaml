@@ -1,0 +1,10 @@
+# 모듈1 ⑤ 표·그래프·이미지 해석.  kbsum figures --config examples/run_figures.yaml
+# 검수 화면에서 그린 상자를 잘라 LLM이 읽고, 결과를 split 이 레코드의 figures 에 붙인다
+dataset: ./kb_dataset/all/dataset.json
+pdf_root: ./kb_reports
+figures: ./kb_dataset/annotations/figures.json
+out: ./kb_dataset/annotations/figures_described.json
+crops_dir: ./kb_dataset/annotations/crops
+model: sonnet
+concurrency: 4
+dpi: 200

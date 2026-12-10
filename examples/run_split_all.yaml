@@ -3,3 +3,7 @@ reports_dir: ./kb_reports
 out: ./kb_dataset/all
 ids: all
 write_individual: true
+# 사람 검수 결과 (없으면 무시). 상태가 '확인'·'수정'인 경계만 덮어쓴다
+overrides: ./kb_dataset/annotations/boundary.json
+figures: ./kb_dataset/annotations/figures.json
+figure_descriptions: ./kb_dataset/annotations/figures_described.json

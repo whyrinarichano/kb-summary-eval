@@ -1,0 +1,176 @@
+"""검수 서버. 127.0.0.1 에서만 연다(원문 PDF를 다루므로 외부에 열지 않는다)."""
+
+from __future__ import annotations
+
+import json
+import re
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any
+from urllib.parse import parse_qs, urlparse
+
+from kbsum.core.config_file import ConfigError, check_keys, load_yaml
+from kbsum.core.logging import get_logger
+from kbsum.modules.m1_dataset.review.store import FIG_TYPES, STATUSES, Store
+
+log = get_logger("m1.review")
+STATIC = Path(__file__).parent / "static"
+KEYS = {"dataset", "pdf_root", "annotations", "port"}
+
+
+class App:
+    def __init__(self, dataset: Path, pdf_root: Path, annotations: Path):
+        self.pdf_root = pdf_root
+        self.store = Store(annotations)
+        recs = json.loads(dataset.read_text(encoding="utf-8"))
+        self.recs = {r["report_id"]: r for r in recs}
+        self.order = [r["report_id"] for r in recs]
+        self._docs: dict[str, Any] = {}
+        self._lock = threading.Lock()
+
+    def doc(self, rid: str):
+        import pymupdf
+        with self._lock:
+            if rid not in self._docs:
+                if len(self._docs) > 20:
+                    self._docs.pop(next(iter(self._docs))).close()
+                self._docs[rid] = pymupdf.open(self.pdf_root / self.recs[rid]["pdf_path"])
+            return self._docs[rid]
+
+    def listing(self) -> list[dict]:
+        bnd, fig = self.store.boundaries(), self.store.figures()
+        out = []
+        for rid in self.order:
+            r = self.recs[rid]
+            out.append({"report_id": rid, "title": r.get("title"), "series": r.get("series"), "pub_date": r.get("pub_date"),
+                        "n_pages": r.get("n_pages"), "has_summary": r.get("has_summary"),
+                        "flags": r.get("quality_flags", []),
+                        "status": bnd.get(rid, {}).get("status", "미검수"),
+                        "n_boxes": len(fig.get(rid, {}).get("boxes", [])),
+                        "n_reviewed_pages": len(fig.get(rid, {}).get("reviewed_pages", []))})
+        return out
+
+    def report(self, rid: str) -> dict:
+        r = self.recs[rid]
+        keep = ["report_id", "title", "series", "pub_date", "url", "n_pages", "pdf_creator", "has_summary",
+                "summary_heading", "summary_page_start", "summary_page_end", "summary_text", "summary_chars",
+                "body_page_start", "body_page_end", "body_chars", "compression_ratio", "split_method",
+                "quality_flags", "toc_pages", "captions", "auto_boundary", "figures"]
+        out = {k: r.get(k) for k in keep}
+        out["body_head"] = (r.get("body_text") or "")[:1500]
+        out["body_tail"] = (r.get("body_text") or "")[-800:]
+        out["boundary_saved"] = self.store.boundaries().get(rid)
+        out["figures_saved"] = self.store.figures().get(rid)
+        return out
+
+    def page_text(self, rid: str, a: int, b: int) -> str:
+        d = self.doc(rid)
+        a, b = max(1, a), min(len(d), b)
+        return "\n\n".join(f"──── {i}쪽 ────\n{d[i - 1].get_text()}" for i in range(a, b + 1))
+
+    def page_png(self, rid: str, n: int, dpi: int) -> tuple[bytes, float, float]:
+        d = self.doc(rid)
+        pg = d[n - 1]
+        return pg.get_pixmap(dpi=dpi).tobytes("png"), pg.rect.width, pg.rect.height
+
+
+def make_handler(app: App):
+    class H(BaseHTTPRequestHandler):
+        def log_message(self, fmt, *a):
+            pass
+
+        def _send(self, code: int, body: bytes, ctype: str):
+            self.send_response(code)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+
+        def _json(self, obj, code=200):
+            self._send(code, json.dumps(obj, ensure_ascii=False).encode(), "application/json; charset=utf-8")
+
+        def _rid(self, rid):
+            if rid not in app.recs:
+                self._json({"error": f"없는 보고서 {rid}"}, 404)
+                self._done = True
+                return None
+            return rid
+
+        def do_GET(self):
+            u = urlparse(self.path)
+            q = {k: v[0] for k, v in parse_qs(u.query).items()}
+            p = u.path
+            try:
+                if p in ("/", "/index.html"):
+                    return self._send(200, (STATIC / "index.html").read_bytes(), "text/html; charset=utf-8")
+                if p in ("/boundary", "/figures"):
+                    return self._send(200, (STATIC / f"{p[1:]}.html").read_bytes(), "text/html; charset=utf-8")
+                if p == "/api/meta":
+                    return self._json({"statuses": STATUSES, "fig_types": FIG_TYPES})
+                if p == "/api/reports":
+                    return self._json(app.listing())
+                m = re.fullmatch(r"/api/report/(\w+)", p)
+                if m and self._rid(m.group(1)):
+                    return self._json(app.report(m.group(1)))
+                m = re.fullmatch(r"/api/pagetext/(\w+)", p)
+                if m and self._rid(m.group(1)):
+                    return self._json({"text": app.page_text(m.group(1), int(q.get("from", 1)), int(q.get("to", 1)))})
+                m = re.fullmatch(r"/pdf/(\w+)", p)
+                if m and self._rid(m.group(1)):
+                    return self._send(200, (app.pdf_root / app.recs[m.group(1)]["pdf_path"]).read_bytes(), "application/pdf")
+                m = re.fullmatch(r"/page/(\w+)/(\d+)\.png", p)
+                if m and self._rid(m.group(1)):
+                    png, w, h = app.page_png(m.group(1), int(m.group(2)), int(q.get("dpi", 110)))
+                    return self._send(200, png, "image/png")
+                m = re.fullmatch(r"/api/pageinfo/(\w+)/(\d+)", p)
+                if m and self._rid(m.group(1)):
+                    pg = app.doc(m.group(1))[int(m.group(2)) - 1]
+                    return self._json({"width": pg.rect.width, "height": pg.rect.height})
+                if not getattr(self, "_done", False):
+                    self._json({"error": "없는 경로"}, 404)
+            except Exception as e:                        # 검수 도구라 오류를 화면에 그대로 보여준다
+                log.exception("GET %s", p)
+                self._json({"error": str(e)}, 500)
+
+        def do_POST(self):
+            p = urlparse(self.path).path
+            try:
+                body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
+                m = re.fullmatch(r"/api/boundary/(\w+)", p)
+                if m and self._rid(m.group(1)):
+                    return self._json(app.store.save_boundary(m.group(1), body))
+                m = re.fullmatch(r"/api/figures/(\w+)", p)
+                if m and self._rid(m.group(1)):
+                    return self._json(app.store.save_figures(m.group(1), body))
+                if not getattr(self, "_done", False):
+                    self._json({"error": "없는 경로"}, 404)
+            except Exception as e:
+                log.exception("POST %s", p)
+                self._json({"error": str(e)}, 500)
+    return H
+
+
+def serve(dataset: Path, pdf_root: Path, annotations: Path, port: int) -> int:
+    app = App(dataset, pdf_root, annotations)
+    srv = ThreadingHTTPServer(("127.0.0.1", port), make_handler(app))
+    log.info("검수 서버: http://127.0.0.1:%d  (경계 /boundary, 그림 /figures)  저장 위치 %s", port, annotations)
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    return 0
+
+
+def review_from_config(path: Path) -> int:
+    d = load_yaml(path)
+    check_keys(d, KEYS, str(path))
+    for k in ("dataset", "pdf_root", "annotations"):
+        if k not in d:
+            raise ConfigError(f"{path}: {k} 가 필요합니다")
+    base = path.parent
+
+    def rp(x):
+        return Path(x) if Path(x).is_absolute() else (base / x).resolve()
+    return serve(rp(d["dataset"]), rp(d["pdf_root"]), rp(d["annotations"]), int(d.get("port", 8765)))

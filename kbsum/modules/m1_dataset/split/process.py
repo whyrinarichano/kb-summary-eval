@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 from typing import Any, Optional
 
-from kbsum.modules.m1_dataset.split.boundary import Boundary, find_boundary
+from kbsum.modules.m1_dataset.split.boundary import APPLY_STATUSES, SUMMARY_HEAD_RE, Boundary, apply_override, find_boundary
 from kbsum.modules.m1_dataset.split.clean import (
     Classified, body_font_size, classify, fix_pua, join_lines, strip_margins,
 )
@@ -76,12 +76,16 @@ def _spacing_lost(text: str) -> bool:
     return hangul > 200 and spaces / hangul < 0.08
 
 
-def process_pdf(path: Path, meta: dict[str, Any]) -> dict[str, Any]:
+def process_pdf(path: Path, meta: dict[str, Any], override: Optional[dict] = None) -> dict[str, Any]:
     doc = extract(path)
     pages, n_margin = strip_margins(doc)
     base = body_font_size([L for pg in pages[1:] for L in pg]) if len(pages) > 1 else 10.0
     b: Boundary = find_boundary(pages, base)
     n = doc.n_pages
+    auto = {"method": b.method, "summary_start": b.summary_start, "summary_end": b.summary_end,
+            "body_start": b.pre_body_start or b.body_start}
+    if override and override.get("status") in APPLY_STATUSES:
+        b = apply_override(b, override, n)
     END = (n + 1, 0.0)
     ref = b.ref_start or END
     flags = list(b.flags)
@@ -94,11 +98,15 @@ def process_pdf(path: Path, meta: dict[str, Any]) -> dict[str, Any]:
         s_start = (b.summary_start, -1.0)
         s_end = (b.summary_end, b.summary_end_y) if b.summary_end_y is not None else (b.summary_end + 1, -1.0)
         s_lines = [L for L in _select(pages, s_start, s_end) if L.text != b.summary_heading]
+        if b.method == "manual":       # 사람이 쪽만 지정한 경우, 첫머리의 요약 제목 줄을 뺀다
+            s_lines = [L for i, L in enumerate(s_lines) if not (i < 3 and len(L.text) <= 40 and SUMMARY_HEAD_RE.search(L.text))]
         summary_text, s_cls, k = _section(s_lines, base, doc.height)
         n_pua += k
         summary_text = _drop_trailing_chart_titles(summary_text, s_cls)
     body_start = (b.body_start, b.body_start_y if b.body_start_y is not None else -1.0)
     body_lines = [L for L in _select(pages, body_start, ref) if L.page not in b.toc_pages]
+    if b.method == "manual" and b.has_summary:   # 본문 범위가 요약 쪽과 겹치면 요약 쪽은 뺀다
+        body_lines = [L for L in body_lines if not (b.summary_start <= L.page <= b.summary_end)]
     if b.pre_body_start and b.summary_start and b.pre_body_start < b.summary_start:
         pre = [L for L in _select(pages, (b.pre_body_start, -1.0), (b.summary_start, -1.0))
                if L.page not in b.toc_pages]
@@ -158,7 +166,7 @@ def process_pdf(path: Path, meta: dict[str, Any]) -> dict[str, Any]:
         "summary_text": summary_text,
         "summary_chars": sc,
         "body_page_start": b.pre_body_start or b.body_start,
-        "body_page_end": (b.ref_start[0] if b.ref_start else n),
+        "body_page_end": ((b.ref_start[0] - 1 if b.method == "manual" else b.ref_start[0]) if b.ref_start else n),
         "body_text": body_text,
         "body_chars": bc,
         "compression_ratio": ratio,
@@ -171,6 +179,7 @@ def process_pdf(path: Path, meta: dict[str, Any]) -> dict[str, Any]:
         "n_removed": {"margin": n_margin, "chart_lines": len(b_cls.chart) + (len(s_cls.chart) if s_cls else 0),
                       "pua_replaced": n_pua},
         "split_method": b.method,
+        "auto_boundary": auto,
         "split_version": SPLIT_VERSION,
         "quality_flags": sorted(set(flags)),
     }
