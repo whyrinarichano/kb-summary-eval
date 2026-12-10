@@ -7,7 +7,7 @@ import re
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from typing import Any
+from typing import Any, Optional
 from urllib.parse import parse_qs, urlparse
 
 from kbsum.core.config_file import ConfigError, check_keys, load_yaml
@@ -28,6 +28,21 @@ class App:
         self.order = [r["report_id"] for r in recs]
         self._docs: dict[str, Any] = {}
         self._lock = threading.Lock()
+        mp = annotations / "rule_misses.json"
+        self.misses = json.loads(mp.read_text(encoding="utf-8")).get("misses", {}) if mp.exists() else {}
+
+    def miss_reasons(self, rid: str, saved: Optional[dict]) -> list[str]:
+        """규칙이 검수값과 달랐던 이력 + 지금 규칙(auto_boundary)이 저장된 검수값과 다른지."""
+        out = list(self.misses.get(rid, []))
+        a = self.recs[rid].get("auto_boundary")
+        if saved and saved.get("status") in ("확인", "수정") and a:
+            has = bool(saved.get("has_summary"))
+            gold = (has, saved.get("summary_start") if has else None, saved.get("summary_end") if has else None,
+                    saved.get("body_start"), saved.get("body_end"))
+            pred = (bool(a.get("has_summary")), a.get("summary_start"), a.get("summary_end"), a.get("body_start"), a.get("body_end"))
+            if gold != pred:
+                out.append("현재 규칙도 검수값과 다름")
+        return out
 
     def doc(self, rid: str):
         import pymupdf
@@ -47,6 +62,7 @@ class App:
                         "n_pages": r.get("n_pages"), "has_summary": r.get("has_summary"),
                         "flags": r.get("quality_flags", []),
                         "reasons": r.get("review_reasons", []),
+                        "misses": self.miss_reasons(rid, bnd.get(rid)),
                         "status": bnd.get(rid, {}).get("status", "미검수"),
                         "n_boxes": len(fig.get(rid, {}).get("boxes", [])),
                         "n_reviewed_pages": len(fig.get(rid, {}).get("reviewed_pages", []))})
@@ -63,6 +79,7 @@ class App:
         out["body_tail"] = (r.get("body_text") or "")[-800:]
         out["boundary_saved"] = self.store.boundaries().get(rid)
         out["figures_saved"] = self.store.figures().get(rid)
+        out["misses"] = self.miss_reasons(rid, out["boundary_saved"])
         return out
 
     def page_text(self, rid: str, a: int, b: int) -> str:
