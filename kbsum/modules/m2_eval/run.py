@@ -23,8 +23,8 @@ from kbsum.modules.m2_eval.llm import ClaudeCLI, LLMError
 from kbsum.modules.m2_eval.sections import render_body, split_sections
 
 log = get_logger("m2.eval")
-KEYS = {"dataset", "profile", "out", "model", "concurrency", "ids", "limit", "seed", "timeout_s"}
-METRICS = ["faithfulness", "coverage", "coverage_weighted", "coverage_strict", "conciseness", "compression_ratio",
+KEYS = {"dataset", "profile", "pdf_root", "out", "model", "concurrency", "ids", "limit", "seed", "timeout_s"}
+METRICS = ["faithfulness", "faithfulness_adj", "coverage", "coverage_weighted", "coverage_strict", "conciseness", "compression_ratio",
            "missing_section_ratio", "balance_entropy", "js_distance", "front_share", "last_section_coverage"]
 
 
@@ -37,7 +37,7 @@ def _n_keyfacts(body_chars: int) -> tuple[int, int]:
     return 12, 20
 
 
-async def eval_one(rec: dict[str, Any], llm: ClaudeCLI) -> dict[str, Any]:
+async def eval_one(rec: dict[str, Any], llm: ClaudeCLI, pdf_root: Path | None = None) -> dict[str, Any]:
     rid = rec["report_id"]
     secs, sec_mode = split_sections(rec["body_text"])
     body_r = render_body(secs)
@@ -54,6 +54,12 @@ async def eval_one(rec: dict[str, Any], llm: ClaudeCLI) -> dict[str, Any]:
     )
     facts, cover = r2.data["facts"], r3.data["keyfacts"]
     m = M.compute(keyfacts, facts, cover, units, [s.sid for s in secs], pos, rec.get("compression_ratio"))
+    n_chart = 0
+    if pdf_root is not None:
+        from kbsum.modules.m2_eval.chart_check import mark_chart_backed
+        n_chart = mark_chart_backed(facts, rec, pdf_root)
+    m["n_chart_backed"] = n_chart
+    m["faithfulness_adj"] = round((m["n_supported"] + n_chart) / m["n_summary_facts"], 4) if m["n_summary_facts"] else None
     return {
         "report_id": rid, "series": rec.get("series"), "pub_date": rec.get("pub_date"), "title": rec.get("title"),
         "section_mode": sec_mode, "sections": [{"sid": s.sid, "title": s.title, "pos": round(pos[s.sid], 3), "chars": len(s.text)} for s in secs],
@@ -81,7 +87,7 @@ def _summ(rows: list[dict], k: str) -> dict[str, Any]:
             "ci95_mean": _boot_ci(v)}
 
 
-async def _run(recs: list[dict], llm: ClaudeCLI, conc: int) -> tuple[list[dict], list[dict]]:
+async def _run(recs: list[dict], llm: ClaudeCLI, conc: int, pdf_root: Path | None = None) -> tuple[list[dict], list[dict]]:
     sem = asyncio.Semaphore(conc)
     done, fails = [], []
     t0 = time.time()
@@ -89,7 +95,7 @@ async def _run(recs: list[dict], llm: ClaudeCLI, conc: int) -> tuple[list[dict],
     async def one(r):
         async with sem:
             try:
-                res = await eval_one(r, llm)
+                res = await eval_one(r, llm, pdf_root)
                 done.append(res)
                 if len(done) % 10 == 0 or len(done) == len(recs):
                     log.info("진행 %d/%d (실패 %d), %.0f초", len(done), len(recs), len(fails), time.time() - t0)
@@ -101,7 +107,7 @@ async def _run(recs: list[dict], llm: ClaudeCLI, conc: int) -> tuple[list[dict],
 
 
 def run_eval(dataset: Path, profile: Path | None, out: Path, model: str, concurrency: int,
-             ids: list[str] | None, limit: int | None, seed: int, timeout_s: int) -> int:
+             ids: list[str] | None, limit: int | None, seed: int, timeout_s: int, pdf_root: Path | None = None) -> int:
     recs = [r for r in json.loads(dataset.read_text(encoding="utf-8")) if r.get("has_summary") and r.get("summary_text") and r.get("body_text")]
     prof = {}
     if profile and profile.exists():
@@ -116,7 +122,7 @@ def run_eval(dataset: Path, profile: Path | None, out: Path, model: str, concurr
     log.info("평가 대상 %d건, 모델 %s, 동시 %d", len(recs), model, concurrency)
     llm = ClaudeCLI(model=model, cache_dir=out / "cache", timeout_s=timeout_s)
     t0 = time.time()
-    done, fails = asyncio.run(_run(recs, llm, concurrency))
+    done, fails = asyncio.run(_run(recs, llm, concurrency, pdf_root))
     done.sort(key=lambda r: r["report_id"])
     for r in done:
         p = prof.get(r["report_id"], {})
@@ -125,7 +131,7 @@ def run_eval(dataset: Path, profile: Path | None, out: Path, model: str, concurr
     out.mkdir(parents=True, exist_ok=True)
     write_jsonl(out / "results.jsonl", done)
     cols = ["report_id", "pub_date", "series", "summary_type", "relation_type", "title", "section_mode", "n_sections",
-            "n_summary_units", "n_summary_facts", "n_supported", "n_keyfacts", "n_covered"] + METRICS + ["error_types", "judge_model", "cost_usd"]
+            "n_summary_units", "n_summary_facts", "n_supported", "n_chart_backed", "n_keyfacts", "n_covered"] + METRICS + ["error_types", "judge_model", "cost_usd"]
     with (out / "scores.csv").open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
@@ -146,6 +152,7 @@ def run_eval(dataset: Path, profile: Path | None, out: Path, model: str, concurr
         "overall": {k: _summ(done, k) for k in METRICS},
         "by_summary_type": {t: {"n": len(v), **{k: _summ(v, k) for k in METRICS}} for t, v in by_type.items()},
         "error_types_total": err_all,
+        "chart_backed_total": sum(r.get("n_chart_backed", 0) for r in done),
         "section_mode": {m: sum(1 for r in done if r["section_mode"] == m) for m in ("heading", "thirds")},
     }
     write_json(out / "eval_stats.json", stats)
@@ -165,4 +172,4 @@ def eval_from_config(path: Path) -> int:
         return None if x is None else (Path(x) if Path(x).is_absolute() else (base / x).resolve())
     return run_eval(rp(d["dataset"]), rp(d.get("profile")), rp(d["out"]), d.get("model", "sonnet"),
                     int(d.get("concurrency", 4)), d.get("ids"), d.get("limit"), int(d.get("seed", 42)),
-                    int(d.get("timeout_s", 600)))
+                    int(d.get("timeout_s", 600)), rp(d.get("pdf_root")))
