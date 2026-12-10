@@ -44,6 +44,7 @@ class Boundary:
     summary_heading: Optional[str] = None
     summary_start: Optional[int] = None   # PDF 쪽(1부터)
     summary_end: Optional[int] = None
+    summary_start_y: Optional[float] = None   # 같은 쪽에서 요약이 중간부터 시작하면 그 y (리드 박스)
     summary_end_y: Optional[float] = None  # 같은 쪽에서 본문이 시작하면 그 y
     body_start: Optional[int] = None
     body_start_y: Optional[float] = None
@@ -135,6 +136,35 @@ def _is_chapter(L: Line, base: float, items: list[str], seen: Optional[set] = No
     return False
 
 
+BULLET_LINE_RE = re.compile(r"^\s*[■□◼❑▪●○◦∙•◆◇▶]")
+SECTION_HEAD_RE = re.compile(r"^\s*[◼■]\s*\S")
+
+
+def find_lead_box(lines: list[Line], base: float) -> Optional[tuple[float, float]]:
+    """쪽 첫 장 제목(번호, 큰 글씨) 앞에 본문보다 작은 글씨의 불릿이 3개 이상이면 (요약 시작 y, 장 제목 y)."""
+    ch = next((L for L in lines if CHAPTER_RE.match(L.text) and L.size >= base + 1.0), None)
+    if ch is None:
+        return None
+    before = [L for L in lines if L.y0 < ch.y0]
+    bullets = [L for L in before if BULLET_LINE_RE.match(L.text)]
+    if len(bullets) < 3:
+        return None
+    box = [L for L in before if L.y0 >= bullets[0].y0]
+    if sum(L.size for L in box) / len(box) >= base - 0.3:
+        return None
+    return bullets[0].y0 - 0.1, ch.y0
+
+
+def _item_size(lines: list[Line], base: float, head_y: Optional[float]) -> Optional[float]:
+    """요약 쪽의 항목 제목 글자 크기. 본문보다 0.8pt 이상 크면 그 크기(요약이 여러 쪽에 걸친 양식의 표지)."""
+    for L in lines:
+        if head_y is not None and L.y0 <= head_y:
+            continue
+        if len(L.text) > 3:
+            return L.size if L.size >= base + 0.8 else None
+    return None
+
+
 def find_boundary(pages: list[list[Line]], base: float) -> Boundary:
     n = len(pages)
     toc_pages, toc_items = find_toc_pages(pages)
@@ -142,11 +172,22 @@ def find_boundary(pages: list[list[Line]], base: float) -> Boundary:
     items = toc_items or citems
     b = Boundary(False, "none", toc_pages=toc_pages, toc_items=toc_items, cover_items=citems)
     b.has_cover = is_cover(pages[0], base) if pages else False
+    # FOCUS ISSUE 는 1쪽 머리에 시리즈명·제목·필자가 있고 바로 본문이 시작한다. 표지가 아니다 (검수 11건)
+    if pages and "FOCUSISSUE" in norm(" ".join(L.text for L in pages[0][:4])).upper():
+        b.has_cover = False
     if not b.has_cover:
         # 표지 없이 1쪽부터 본문 (예: FOCUS ISSUE). 요약 파트가 없는 형식이다
         b.body_start = 1
         b.cover_items = []
         b.flags.append("no_cover")
+        lead = find_lead_box(pages[0], base) if pages else None
+        if lead:
+            # 1쪽 첫 장 제목 앞의 작은 글씨 불릿 묶음 = 제목 없는 요약 상자 (2016 FOCUS ISSUE, 검수 4건)
+            b.has_summary, b.method = True, "lead_box"
+            b.summary_start, b.summary_start_y = 1, lead[0]
+            b.summary_end, b.summary_end_y = 1, lead[1]
+            b.body_start, b.body_start_y = 1, lead[1]
+            b.flags.append("lead_box")
         for p in range(1, n + 1):
             for L in pages[p - 1]:
                 if REF_RE.match(L.text):
@@ -231,10 +272,19 @@ def find_boundary(pages: list[list[Line]], base: float) -> Boundary:
         head_y = None
         if b.summary_heading:
             head_y = next((L.y0 for L in pages[s - 1] if L.text == b.summary_heading), None)
+        prev_marks = []          # 요약 쪽에서 앞서 나온 (기호, 크기). 같은 모양의 제목은 요약 항목이다
         for L in pages[s - 1]:
-            if head_y is not None and L.y0 <= head_y:
+            # 요약 제목이 그림자 글자로 두 번 찍힌 PDF가 있다 (2000427)
+            if head_y is not None and (L.y0 <= head_y + 2 or norm(L.text) == norm(b.summary_heading)):
                 continue
-            if b.method != "toc_repeat" and _is_chapter(L, base, items) and CHAPTER_RE.match(L.text):
+            # ◼ 큰 제목은 요약 항목과 모양이 다를 때만 본문 시작이다 (2000104 는 요약 ❑ 11pt / 본문 ◼ 13.8pt,
+            # 2000028·2000427 은 요약 항목 자체가 ■ 13.8~14pt)
+            mark = L.text.strip()[:1]
+            big_section = (SECTION_HEAD_RE.match(L.text) and L.size >= base + 1.5 and bool(prev_marks)
+                           and not any(m == mark and abs(sz - L.size) < 0.5 for m, sz in prev_marks))
+            if len(L.text.strip()) > 3:
+                prev_marks.append((mark, L.size))
+            if b.method != "toc_repeat" and ((_is_chapter(L, base, items) and CHAPTER_RE.match(L.text)) or big_section):
                 b.summary_end, b.summary_end_y = s, L.y0
                 b.body_start, b.body_start_y = s, L.y0
                 b.flags.append("in_page_split")
@@ -251,6 +301,23 @@ def find_boundary(pages: list[list[Line]], base: float) -> Boundary:
                     break
                 if seen is not None:
                     seen |= {norm(L.text) for L in pages[p - 1] if _matches_item(L.text, items)}
+        if not end_found:
+            # 여러 쪽 요약: 요약 항목 제목이 본문보다 큰 양식이면, 다음 쪽 첫 줄이 같은 크기(또는 빈 쪽)인 동안 요약으로 본다.
+            # 장 제목이 나오는 쪽 앞에서 끝낸다. 못 찾으면 늘리지 않는다 (워킹맘 보고서, 검수 2건)
+            isz = _item_size(pages[s - 1], base, head_y)
+            if isz is not None:
+                for p in range(s + 1, min(s + 15, n) + 1):
+                    first = next((L for L in pages[p - 1] if len(L.text) > 3), None)
+                    if first is None:
+                        continue
+                    if any(_is_chapter(L, base, items, None, first_on_page=(j == 0)) for j, L in enumerate(pages[p - 1][:3])):
+                        b.summary_end, b.body_start = p - 1, p
+                        end_found = p - 1 > s
+                        if end_found:
+                            b.flags.append("multi_page_summary")
+                        break
+                    if abs(first.size - isz) > 0.3:
+                        break
         if not end_found:
             # 장 제목을 못 찾았다. 요약을 한 쪽으로 가정하고 사람 확인 대상으로 남긴다.
             # (다음 쪽으로 늘리는 규칙을 시험했으나 본문 제목이 본문 크기인 양식에서 본문까지 삼켜서 버렸다)

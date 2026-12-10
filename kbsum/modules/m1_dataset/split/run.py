@@ -130,6 +130,26 @@ def _load_opt(p) -> dict:
     return json.loads(p.read_text(encoding="utf-8")) if (p and p.exists()) else {}
 
 
+# 자동 규칙이 덜 확실한 경우. 검수 화면의 '우선 검수' 목록이 된다
+REVIEW_FLAGS = {
+    "end_guessed": "요약 끝을 추정", "heading_variant": "'개요' 제목으로 요약 판정",
+    "no_heading": "제목 없이 목차 반복으로 판정", "lead_box": "1쪽 상자 요약", "multi_page_summary": "여러 쪽 요약",
+    "in_page_split": "같은 쪽에서 요약·본문 분할", "skipped_sparse_summary_page": "요약 쪽 후보 건너뜀",
+    "long_summary_pages": "요약 5쪽 이상", "separate_summary_pdf": "요약이 별도 PDF", "multi_pdf_attachment": "PDF 여러 개",
+    "ratio_outlier": "요약/본문 비율 이상", "short_summary": "요약이 짧음",
+}
+SUMMARY_SERIES = ("일반", "주택·부동산시장리뷰", "지식비타민", "상업용부동산리뷰")
+
+
+def review_reasons(rec: dict) -> list[str]:
+    if "manual_boundary" in rec.get("quality_flags", []):
+        return []
+    out = [REVIEW_FLAGS[f] for f in rec.get("quality_flags", []) if f in REVIEW_FLAGS]
+    if not rec.get("has_summary") and rec.get("series") in SUMMARY_SERIES:
+        out.append("요약 없음 판정 (이 시리즈는 보통 요약 있음)")
+    return out
+
+
 def attach_figures(rec: dict, figs: dict, desc: dict) -> None:
     """사람이 표시한 상자와 해석 결과를 레코드에 붙인다. 쪽 번호로 요약/본문/기타를 가른다."""
     out = []
@@ -144,6 +164,25 @@ def attach_figures(rec: dict, figs: dict, desc: dict) -> None:
         out.append({**b, "part": part, "description": desc.get(b["fig_id"])})
     rec["figures"] = out
     rec["figures_reviewed_pages"] = figs.get(rec["report_id"], {}).get("reviewed_pages", [])
+
+
+def agreement(records: list[dict], overrides: dict) -> dict:
+    """사람이 검수한 보고서에서 자동 규칙의 쪽 단위 일치도. 규칙을 고칠 때마다 이 숫자로 확인한다."""
+    keys = [("has_summary", "has_summary"), ("summary_start", "summary_start"), ("summary_end", "summary_end"),
+            ("body_start", "body_start"), ("body_end", "body_end")]
+    rows, miss = [], []
+    for r in records:
+        o, a = overrides.get(r["report_id"]), r.get("auto_boundary")
+        if not o or o.get("status") not in ("확인", "수정") or not a:
+            continue
+        diff = [k for k, h in keys if (a.get(k) if k != "has_summary" else bool(a.get(k))) != (o.get(h) if h != "has_summary" else bool(o.get(h)))]
+        rows.append(diff)
+        if diff:
+            miss.append({"report_id": r["report_id"], "series": r["series"], "diff": diff,
+                         "auto": {k: a.get(k) for k, _ in keys}, "human": {k: o.get(h) for k, h in keys}})
+    n = len(rows)
+    return {"n_labeled": n, "exact": sum(1 for d in rows if not d), "exact_rate": round(sum(1 for d in rows if not d) / n, 4) if n else None,
+            "by_field": {k: sum(1 for d in rows if k not in d) for k, _ in keys}, "mismatches": miss}
 
 
 def run_split(cfg: SplitConfig) -> int:
@@ -173,6 +212,7 @@ def run_split(cfg: SplitConfig) -> int:
             log.warning("분리 실패 %s: %s", rid, e)
             errors.append({"report_id": rid, "error": str(e)})
             continue
+        rec["review_reasons"] = review_reasons(rec)
         records.append(rec)
         if cfg.write_individual:
             write_json(cfg.out / "reports" / f"{rid}.json", rec)
@@ -184,11 +224,16 @@ def run_split(cfg: SplitConfig) -> int:
             w = csv.DictWriter(f, fieldnames=list(rows[0]))
             w.writeheader(); w.writerows(rows)
     st = _stats(records)
+    st["auto_vs_human"] = agreement(records, overrides)
+    st["review_priority"] = sum(1 for r in records if r.get("review_reasons"))
     st["errors"] = errors
     st["missing_pdf"] = missing
     write_json(cfg.out / "stats.json", st)
     log.info("분리 완료: %d건 (요약 있음 %d), 방법 %s, 플래그 %s",
              st["n"], st["has_summary"], st["split_method"], st["quality_flags"])
+    ag = st["auto_vs_human"]
+    if ag["n_labeled"]:
+        log.info("사람 검수 %d건 대비 자동 규칙 완전 일치 %d건 (%.1f%%), 항목별 %s", ag["n_labeled"], ag["exact"], 100 * ag["exact_rate"], ag["by_field"])
     return 0 if not errors and not missing else 1
 
 

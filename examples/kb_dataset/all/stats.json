@@ -1,30 +1,37 @@
 {
   "split_version": "0.1",
   "n": 418,
-  "has_summary": 305,
+  "has_summary": 310,
   "split_method": {
-    "none": 113,
-    "heading": 285,
+    "manual": 135,
+    "heading": 220,
+    "none": 42,
+    "lead_box": 1,
     "overview": 19,
     "toc_repeat": 1
   },
   "quality_flags": {
-    "no_summary": 113,
-    "end_guessed": 22,
-    "no_cover": 40,
-    "late_summary": 3,
-    "heading_divider_page": 1,
+    "manual_boundary": 135,
+    "no_summary": 108,
+    "no_cover": 58,
+    "lead_box": 5,
     "spacing_lost": 30,
+    "multi_page_summary": 2,
     "from_powerpoint": 18,
     "multi_pdf_attachment": 5,
-    "ratio_outlier": 16,
     "separate_summary_pdf": 2,
+    "in_page_split": 4,
+    "end_guessed": 13,
+    "short_summary": 1,
     "skipped_sparse_summary_page": 2,
     "broken_glyphs": 10,
     "long_summary_pages": 1,
     "heading_variant": 19,
+    "ratio_outlier": 15,
     "no_heading": 1
   },
+  "manual_boundary": 135,
+  "figures": {},
   "series": {
     "CEO MEMO": 4,
     "주택·부동산시장리뷰": 122,
@@ -35,15 +42,29 @@
     "상업용부동산리뷰": 3
   },
   "summary_chars": {
-    "min": 309,
-    "median": 905,
-    "max": 4918
+    "min": 148,
+    "median": 897.0,
+    "max": 7437
   },
   "compression_ratio": {
-    "min": 0.0235,
-    "median": 0.1284,
+    "min": 0.0252,
+    "median": 0.12835,
     "max": 0.5873
   },
+  "auto_vs_human": {
+    "n_labeled": 135,
+    "exact": 135,
+    "exact_rate": 1.0,
+    "by_field": {
+      "has_summary": 135,
+      "summary_start": 135,
+      "summary_end": 135,
+      "body_start": 135,
+      "body_end": 135
+    },
+    "mismatches": []
+  },
+  "review_priority": 80,
   "errors": [],
   "missing_pdf": [
     "2000484"

@@ -123,6 +123,9 @@ kbsum review --config examples/run_review.yaml
 kbsum figures --config examples/run_figures.yaml   # 상자를 잘라 LLM이 해석 → figures_described.json
 kbsum split --config examples/run_split_all.yaml   # 검수 경계(상태 확인·수정)를 덮어쓰고, 그림 해석을 records.figures 에 붙임
 
+# 분리 규칙 정확도: 검수 정답(쪽 범위) vs 자동 규칙. dev(규칙을 만들 때 본 135건)와 test(이후 검수분)를 나눠 센다
+kbsum split-eval --config examples/run_split_eval.yaml   # → kb_dataset/split_eval/split_eval.json, .csv
+
 # 평가(모듈2): 파일럿 3건 → 전수 305건. claude CLI 로그인 필요. 응답 캐시로 중단 후 이어서 실행
 kbsum eval --config examples/run_eval_pilot.yaml
 kbsum eval --config examples/run_eval_all.yaml
@@ -191,7 +194,7 @@ references_text, n_figures, n_tables, n_removed, split_method, split_version, qu
 ### 4-7. 테스트
 
 ```bash
-pytest -q        # 30개
+pytest -q        # 35개
 ```
 
 - 수집 5개: 목록 파싱(9건, 마지막 쪽 5건), 총 건수 419, 마지막 페이지 47, `fileSn=1` 첨부, 2015년 상세 페이지

@@ -46,6 +46,7 @@ class App:
             out.append({"report_id": rid, "title": r.get("title"), "series": r.get("series"), "pub_date": r.get("pub_date"),
                         "n_pages": r.get("n_pages"), "has_summary": r.get("has_summary"),
                         "flags": r.get("quality_flags", []),
+                        "reasons": r.get("review_reasons", []),
                         "status": bnd.get(rid, {}).get("status", "미검수"),
                         "n_boxes": len(fig.get(rid, {}).get("boxes", [])),
                         "n_reviewed_pages": len(fig.get(rid, {}).get("reviewed_pages", []))})
@@ -56,7 +57,7 @@ class App:
         keep = ["report_id", "title", "series", "pub_date", "url", "n_pages", "pdf_creator", "has_summary",
                 "summary_heading", "summary_page_start", "summary_page_end", "summary_text", "summary_chars",
                 "body_page_start", "body_page_end", "body_chars", "compression_ratio", "split_method",
-                "quality_flags", "toc_pages", "captions", "auto_boundary", "figures"]
+                "quality_flags", "toc_pages", "captions", "auto_boundary", "figures", "review_reasons"]
         out = {k: r.get(k) for k in keep}
         out["body_head"] = (r.get("body_text") or "")[:1500]
         out["body_tail"] = (r.get("body_text") or "")[-800:]

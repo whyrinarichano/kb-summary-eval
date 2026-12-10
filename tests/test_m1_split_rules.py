@@ -85,3 +85,46 @@ def test_series_and_norm():
     assert series_of("KB주택시장 리뷰 - 2024년 3월호") == "주택·부동산시장리뷰"
     assert series_of("KB상업용부동산시장 리뷰 - 2023년 4분기") == "상업용부동산리뷰"
     assert norm("3 월 FOMC 의") == "3월FOMC의"
+
+
+# --- v0.2: 사람 검수 135건에서 나온 규칙 ---
+from kbsum.modules.m1_dataset.split.boundary import find_boundary as _fb
+
+
+def _body_pages(k, start=2):
+    return [[L(p, 100, "1. 장 제목", 16.0, True)] + [L(p, 130 + 20 * i, "■ 본문 내용이 이어지는 긴 문장입니다 " * 2, 11.8) for i in range(20)]
+            for p in range(start, start + k)]
+
+
+def test_focus_issue_first_page_is_body_not_cover():
+    p1 = [L(1, 90, "FOCUS ISSUE", 14.0, True), L(1, 92, "최근 전세시장 동향과 리스크 점검", 16.0, True),
+          L(1, 137, "KB경영연구소 연구위원 홍길동"), L(1, 171, "1. 최근 전세시장 동향", 16.0, True)] + \
+         [L(1, 200 + 20 * i, "■ 본문 문장 " * 6, 11.8) for i in range(5)]
+    b = _fb([p1] + _body_pages(3), 11.8)
+    assert not b.has_summary and b.body_start == 1
+
+
+def test_lead_box_on_first_page():
+    p1 = [L(1, 90, "FOCUS ISSUE", 14.0, True), L(1, 92, "임대주택 주거비 부담", 16.0)] + \
+         [L(1, 190 + 30 * i, f"• 요약 문장 {i} 입니다", 11.0) for i in range(4)] + \
+         [L(1, 582, "1. 임대주택 주거비 부담의 문제점", 16.0), L(1, 624, "■ 본문 시작", 11.8, True)]
+    b = _fb([p1] + _body_pages(3), 11.8)
+    assert b.method == "lead_box" and b.summary_start == b.summary_end == b.body_start == 1
+    assert b.summary_start_y < 190 and b.body_start_y == 582
+
+
+def test_section_head_with_different_shape_splits_page():
+    p1 = [L(1, 100, "표지 제목", 20.0)]
+    p2 = [L(2, 83, "< 요   약 >", 13.0)] + [L(2, 105 + 30 * i, f"❑ 요약 항목 {i} 문장입니다", 11.0) for i in range(5)] + \
+         [L(2, 357, "◼ 북한의 코로나19 대응상황", 13.8), L(2, 391, "∙ 본문 문장", 12.0)]
+    b = _fb([p1, p2] + _body_pages(2, 3), 12.0)
+    assert (b.summary_end, b.body_start, b.body_start_y) == (2, 2, 357)
+
+
+def test_same_shape_items_stay_in_summary():
+    p1 = [L(1, 100, "표지 제목", 20.0)]
+    p2 = [L(2, 82, "< 요   약 >", 13.0), L(2, 82.4, "< 요   약 >", 12.0)] + \
+         [x for i in range(4) for x in (L(2, 120 + 100 * i, f"■ 요약 항목 {i}", 14.0), L(2, 150 + 100 * i, "• 요약 문장입니다", 12.0))]
+    p3 = [L(3, 82, "■ 첫 본문 절", 14.0, True)] + [L(3, 120 + 20 * i, "• 본문 " * 8, 12.0) for i in range(10)]
+    b = _fb([p1, p2, p3], 12.0)
+    assert b.summary_end == 2 and b.body_start == 3

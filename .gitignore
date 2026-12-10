@@ -36,3 +36,9 @@ examples/kb_eval/**/results.jsonl
 # 그림 잘라낸 이미지와 해석 결과(원문 파생)
 examples/kb_dataset/annotations/crops/
 examples/kb_dataset/annotations/figures_described.json
+# 검수 메모에 원문 일부가 들어 있어 커밋하지 않는다 (쪽 번호 결과는 split_eval/에 남김)
+examples/kb_dataset/annotations/boundary.json
+examples/kb_dataset/annotations/boundary.csv
+examples/kb_dataset/annotations/figures.json
+examples/kb_dataset/annotations/figures.csv
+examples/kb_reports/.DS_Store

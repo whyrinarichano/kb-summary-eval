@@ -1,69 +1,73 @@
 ﻿report_id,pub_date,year,series,category,title,heading_family,summary_pages,summary_chars,body_chars,compression_ratio,n_paras,n_top_items,n_sub_items,depth,label_ratio,num_per_100c,impl_in_tail,forecast_terms,n_body_headings,section_align_ratio,extractive_ratio,noun_end_ratio,sentence_end_ratio,quality_flags,report_type,summary_type,relation_type,format_type
-1002941,2015-02-11,2015,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2015.02월호,summary_en,1,742,5498,0.135,25,6,19,2,1.0,5.39,0,2,11,0.833,0.1134,0.5,0.045,,periodic,periodic_brief,abstractive,labeled
-1002956,2015-03-11,2015,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2015.03월호,summary_en,1,791,10749,0.0736,25,6,19,2,1.0,6.19,0,0,13,0.833,0.1559,0.375,0.042,,periodic,periodic_brief,abstractive,labeled
-1002980,2015-04-14,2015,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2015.04월호,summary_en,1,794,10999,0.0722,26,6,20,2,1.0,6.17,0,0,16,0.833,0.1479,0.36,0.0,,periodic,periodic_brief,abstractive,labeled
-1003003,2015-05-13,2015,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2015.05월호,summary_en,1,717,9589,0.0748,23,6,17,2,1.0,7.11,0,2,13,0.833,0.1494,0.409,0.0,,periodic,periodic_brief,abstractive,labeled
-1003019,2015-06-11,2015,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2015.06월호,summary_en,1,703,9888,0.0711,23,6,17,2,1.0,6.4,0,1,15,0.833,0.1907,0.571,0.0,,periodic,periodic_brief,abstractive,labeled
-1003037,2015-07-10,2015,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2015.07월호,summary_en,1,704,10269,0.0686,23,6,17,2,1.0,5.97,0,2,14,0.833,0.1083,0.476,0.0,,periodic,periodic_brief,abstractive,labeled
-1003055,2015-08-13,2015,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2015.08월호,summary_en,1,757,11079,0.0683,25,6,19,2,1.0,6.21,0,1,13,0.833,0.1626,0.609,0.0,,periodic,periodic_brief,abstractive,labeled
-1003059,2015-08-17,2015,일반,고객/디지털,[2015년 2분기] KB SOHO 분기보고서,executive_summary,1,460,5332,0.0863,8,2,6,2,0.0,4.35,0,0,5,1.0,0.3768,0.625,0.0,,issue,issue_digest,mixed,bullet
-1003063,2015-08-24,2015,CEO MEMO,거시/경제,국제 금융시장 불안 현황과 4가지 답변,executive_summary,1,672,4603,0.146,15,11,4,2,0.545,1.79,1,7,9,0.0,0.2378,0.417,0.0,,issue,issue_insight,abstractive,labeled
-1003157,2015-10-13,2015,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2015.10월호,summary_en,1,745,10590,0.0703,19,7,12,2,1.0,6.31,0,0,16,0.714,0.1504,0.684,0.0,end_guessed,periodic,periodic_brief,abstractive,labeled
-1003168,2015-11-05,2015,일반,고객/디지털,[2015년 3분기] KB SOHO 분기보고서,executive_summary,1,477,4191,0.1138,9,2,7,2,0.0,2.73,0,0,5,1.0,0.2727,0.667,0.0,,issue,issue_digest,mixed,bullet
-1003176,2015-11-12,2015,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2015.11월호,summary_en,1,781,9101,0.0858,20,7,13,2,1.0,6.4,0,3,15,0.714,0.0798,0.55,0.0,end_guessed,periodic,periodic_brief,abstractive,labeled
-1003195,2015-12-14,2015,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2015.12월호,summary_en,1,771,11203,0.0688,21,7,14,2,1.0,5.32,0,1,15,0.714,0.1072,0.667,0.0,end_guessed,periodic,periodic_brief,abstractive,labeled
-1003211,2016-01-12,2016,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2016.1월호,market_summary_box,1,812,10248,0.0792,21,7,14,2,1.0,6.65,0,0,14,0.857,0.1528,0.619,0.0,end_guessed;late_summary,periodic,periodic_brief,abstractive,labeled
-1003223,2016-02-04,2016,일반,고객/디지털,[2015년 4분기] KB SOHO 분기보고서,executive_summary,1,481,4196,0.1146,9,2,7,2,0.0,3.12,0,0,5,1.0,0.3333,0.778,0.0,,issue,issue_digest,mixed,bullet
-1003227,2016-02-15,2016,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2016.2월호,market_summary_box,1,893,9544,0.0936,23,7,16,2,1.0,5.71,0,5,11,0.857,0.1521,0.783,0.0,end_guessed;heading_divider_page;late_summary,periodic,periodic_brief,abstractive,labeled
-1003243,2016-03-11,2016,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2016.3월호,market_summary_box,1,763,11075,0.0689,22,7,15,2,1.0,5.24,1,1,15,0.857,0.185,0.636,0.0,end_guessed;late_summary,periodic,periodic_brief,abstractive,labeled
-1003261,2016-04-14,2016,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2016.4월호,market_summary_box,1,705,8110,0.0869,21,7,14,2,1.0,6.81,0,3,16,0.857,0.2143,0.667,0.0,,periodic,periodic_brief,abstractive,labeled
-1003285,2016-05-11,2016,일반,고객/디지털,[2016년 1분기] KB SOHO 분기보고서,executive_summary,1,644,4548,0.1416,10,2,8,2,0.0,3.26,0,0,5,1.0,0.2842,0.7,0.0,,issue,issue_digest,mixed,bullet
-1003287,2016-05-12,2016,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2016.5월호,market_summary_box,1,716,10391,0.0689,21,7,14,2,1.0,6.28,0,7,17,0.857,0.1978,0.762,0.0,,periodic,periodic_brief,abstractive,labeled
-1003303,2016-06-14,2016,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2016.6월호,market_summary_box,1,769,10599,0.0726,20,7,13,2,1.0,6.11,1,1,16,0.857,0.1259,0.7,0.0,,periodic,periodic_brief,abstractive,labeled
-1003319,2016-07-12,2016,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2016.7월호,market_summary_box,1,824,13165,0.0626,20,7,13,2,1.0,4.0,0,5,13,0.857,0.1952,0.75,0.0,,periodic,periodic_brief,abstractive,labeled
-1003336,2016-08-12,2016,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2016.8월호,market_summary_box,1,855,9598,0.0891,21,7,14,2,1.0,4.44,0,3,15,0.857,0.3161,0.762,0.0,,periodic,periodic_brief,mixed,labeled
-1003340,2016-08-23,2016,일반,고객/디지털,[2016년 2분기] KB SOHO 분기보고서,executive_summary,1,693,4925,0.1407,11,2,9,2,0.0,2.89,0,0,5,1.0,0.293,0.636,0.0,,issue,issue_digest,mixed,bullet
-1003428,2017-06-13,2017,일반,산업일반,폐기물 산업 현황 및 주요 업체 점검,executive_summary,1,704,8333,0.0845,14,4,10,2,0.0,0.57,0,2,6,0.25,0.2715,0.214,0.0,,issue,issue_digest,mixed,bullet
-1003649,2018-04-18,2018,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2018-04호,market_summary_box,1,928,11323,0.082,22,7,15,2,1.0,5.93,0,1,17,1.0,0.1123,0.682,0.0,,periodic,periodic_brief,abstractive,labeled
-1003658,2018-05-15,2018,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2018-05호,market_summary_box,1,878,10450,0.084,21,7,14,2,1.0,4.9,0,3,16,1.0,0.1105,0.762,0.0,,periodic,periodic_brief,abstractive,labeled
-1003666,2018-06-15,2018,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2018-06호,market_summary_box,1,938,10047,0.0934,21,7,14,2,1.0,4.48,0,4,16,1.0,0.1906,0.571,0.0,,periodic,periodic_brief,abstractive,labeled
-1003674,2018-07-10,2018,일반,부동산,전월세 전환율의 의미와 활용,executive_summary,1,619,8803,0.0703,13,12,1,2,0.333,0.48,2,2,4,0.333,0.2081,0.385,0.0,,issue,issue_insight,abstractive,bullet
-1003679,2018-07-16,2018,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2018-07호,market_summary_box,1,830,10253,0.081,22,7,15,2,1.0,4.46,1,2,18,1.0,0.1166,0.682,0.0,,periodic,periodic_brief,abstractive,labeled
-1003690,2018-08-14,2018,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2018-08호,market_summary_box,1,919,10187,0.0902,21,7,14,2,1.0,5.55,0,2,17,1.0,0.0878,0.619,0.0,,periodic,periodic_brief,abstractive,labeled
-1003699,2018-09-20,2018,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2018-09호,market_summary_box,1,771,7779,0.0991,25,10,15,2,1.0,6.1,0,4,17,1.0,0.2485,0.84,0.0,,periodic,periodic_brief,abstractive,labeled
-1003701,2018-10-08,2018,일반,고객/디지털,2018 한국의 워킹맘 보고서,yoyak,1,608,20174,0.0301,2,2,0,1,0.0,2.14,0,1,0,0.0,0.1306,0.0,1.0,end_guessed,issue,issue_digest,abstractive,prose
-1003704,2018-10-17,2018,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2018-10호,market_summary_box,1,801,14322,0.0559,24,3,21,2,1.0,3.75,0,1,23,0.0,0.2767,0.81,0.0,,periodic,periodic_brief,mixed,labeled
-1003717,2018-11-14,2018,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2018-11호,market_summary_box,1,849,10618,0.08,20,2,18,2,1.0,5.54,0,5,19,0.0,0.1216,0.5,0.0,,periodic,periodic_brief,abstractive,labeled
-1003726,2018-12-18,2018,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2018-12호,market_summary_box,1,847,12669,0.0669,21,2,19,2,1.0,3.66,0,13,19,0.0,0.0897,0.789,0.0,,periodic,periodic_brief,abstractive,labeled
-1003739,2019-01-15,2019,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2019-1호,market_summary_box,1,866,11097,0.078,22,2,20,2,1.0,4.5,0,10,19,0.0,0.101,0.75,0.0,,periodic,periodic_brief,abstractive,labeled
-1003750,2019-02-15,2019,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2019-2호,market_summary_box,1,839,12000,0.0699,22,2,20,2,1.0,3.93,0,4,21,0.0,0.1257,0.45,0.0,,periodic,periodic_brief,abstractive,labeled
-1003762,2019-03-04,2019,일반,부동산,서울 외지인 주택거래 및 소유권 변동 현황 분석,executive_summary,1,775,5424,0.1429,12,12,0,1,0.0,1.55,1,0,6,0.0,0.101,0.167,0.0,,issue,issue_insight,abstractive,bullet
-1003767,2019-03-13,2019,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2019-3호,market_summary_box,1,836,7580,0.1103,22,2,20,2,1.0,3.59,0,7,16,0.0,0.359,0.7,0.0,,periodic,periodic_brief,mixed,labeled
-2000026,2019-03-15,2019,일반,산업일반,석유화학 경기 하락과 시사점,executive_summary,1,849,10088,0.0842,14,14,0,1,0.0,1.18,2,12,5,0.0,0.034,0.571,0.071,,issue,issue_insight,abstractive,bullet
-1003774,2019-04-12,2019,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2019-4호,market_summary_box,1,781,12039,0.0649,23,2,21,2,1.0,4.23,0,5,18,0.0,0.3552,0.81,0.0,,periodic,periodic_brief,mixed,labeled
-1003788,2019-05-17,2019,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2019-5호,market_summary_box,1,733,11415,0.0642,23,2,21,2,1.0,3.27,0,8,19,0.0,0.3535,0.857,0.0,,periodic,periodic_brief,mixed,labeled
-1003803,2019-06-03,2019,일반,고객/디지털,KB 자영업 분석 보고서-치킨집 현황 및 시장여건 분석,executive_summary,1,742,6352,0.1168,10,10,0,1,0.0,2.83,0,1,7,0.2,0.1206,0.4,0.0,,issue,issue_digest,abstractive,bullet
-1003807,2019-06-13,2019,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2019-6호,market_summary_box,1,790,11491,0.0687,23,2,21,2,1.0,3.29,0,5,20,0.0,0.3975,0.81,0.0,,periodic,periodic_brief,mixed,labeled
-2000025,2019-06-14,2019,일반,산업일반,국내 화장품시장 전망과 주요 이슈 분석,executive_summary,1,704,9043,0.0779,12,11,1,2,0.0,3.98,0,4,3,0.0,0.1222,0.75,0.0,,issue,issue_digest,abstractive,bullet
-1003816,2019-07-15,2019,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2019-7호,market_summary_box,1,755,12832,0.0588,22,2,20,2,1.0,2.78,0,2,19,0.0,0.4132,0.6,0.0,,periodic,periodic_brief,mixed,labeled
-1003832,2019-07-29,2019,일반,고객/디지털,KB자영업 분석 보고서_노래방 현황 및 시장여건 분석,executive_summary,1,767,9173,0.0836,13,13,0,1,0.0,2.09,1,1,7,0.0,0.2306,0.308,0.0,,issue,issue_insight,abstractive,bullet
-2000028,2019-07-31,2019,일반,산업일반,현대상선 디얼라이언스 가입 그 이후를 생각해보다,executive_summary,1,776,9351,0.083,13,3,10,2,0.0,2.19,1,3,1,0.333,0.0997,0.308,0.0,,issue,issue_insight,abstractive,bullet
-1003839,2019-08-14,2019,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2019-8호,market_summary_box,1,761,12192,0.0624,22,2,20,2,1.0,3.42,0,4,18,0.0,0.3079,0.5,0.0,,periodic,periodic_brief,mixed,labeled
-1003847,2019-09-09,2019,일반,고객/디지털,하나이면서도 둘인 음식문화 : 이북음식과 북한음식,executive_summary,1,687,5866,0.1171,12,12,0,1,0.0,0.58,2,0,0,0.0,0.023,0.833,0.0,,issue,issue_insight,abstractive,bullet
-1003850,2019-09-11,2019,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2019-9호,market_summary_box,1,798,12110,0.0659,22,2,20,2,1.0,3.26,0,6,20,0.5,0.4157,0.75,0.0,,periodic,periodic_brief,mixed,labeled
-1003864,2019-10-16,2019,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2019-10호,market_summary_box,1,820,10399,0.0789,22,2,20,2,1.0,4.27,0,5,19,0.0,0.273,0.6,0.0,,periodic,periodic_brief,mixed,labeled
-2000027,2019-10-16,2019,일반,산업일반,엄격해지고 있는 선박배기가스 규제와 선전하고 있는 국내조선사,executive_summary,1,938,13064,0.0718,12,12,0,1,0.0,3.41,0,1,4,0.083,0.0731,0.5,0.0,,issue,issue_digest,abstractive,bullet
-1003869,2019-11-06,2019,일반,고객/디지털,KB 자영업 분석 보고서-커피전문점 현황 및 시장여건 분석,executive_summary,1,750,7288,0.1029,12,12,0,1,0.0,2.8,2,0,5,0.167,0.156,0.167,0.083,,issue,issue_insight,abstractive,bullet
-1003872,2019-11-14,2019,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2019-11호,market_summary_box,1,762,7725,0.0986,22,2,20,2,1.0,3.67,0,3,17,0.0,0.2456,0.75,0.0,,periodic,periodic_brief,abstractive,labeled
-2000029,2019-11-29,2019,일반,산업일반,현대중공업 대우조선해양 인수와 초대형 조선사 설립의 나비효과,executive_summary,1,944,10228,0.0923,14,13,1,2,0.0,1.8,0,7,3,0.0,0.2144,0.357,0.0,,issue,issue_digest,abstractive,bullet
-1003878,2019-12-09,2019,일반,고객/디지털,2019 한국 워킹맘보고서,summary_en,1,635,26990,0.0235,7,1,6,2,0.0,4.57,0,0,4,1.0,0.1866,0.0,0.75,end_guessed;multi_pdf_attachment;ratio_outlier;separate_summary_pdf,issue,issue_digest,abstractive,prose
-2000022,2019-12-13,2019,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2019-12호,market_summary_box,1,785,11017,0.0713,22,2,20,2,1.0,4.08,0,2,19,0.0,0.3219,0.85,0.0,,periodic,periodic_brief,mixed,labeled
-2000023,2020-01-21,2020,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2020-1호,market_summary_box,1,808,7550,0.107,22,2,20,2,1.0,3.59,0,4,15,0.0,0.3237,0.8,0.0,,periodic,periodic_brief,mixed,labeled
-2000030,2020-02-14,2020,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2020-2호,market_summary_box,1,767,11768,0.0652,22,2,20,2,1.0,4.56,0,7,18,0.0,0.4913,0.7,0.0,,periodic,periodic_brief,mixed,labeled
-2000032,2020-02-18,2020,일반,글로벌,인도 2020~21 회계연도 연방예산안의 경제 및 금융업 영향,executive_summary,1,613,6594,0.093,10,10,0,1,0.7,0.33,0,11,3,0.2,0.6239,0.2,0.0,,issue,issue_digest,extractive,labeled
-2000077,2020-03-13,2020,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2020-3호,market_summary_box,1,801,7219,0.111,21,2,19,2,1.0,4.87,0,5,16,0.0,0.3045,0.684,0.0,,periodic,periodic_brief,mixed,labeled
-2000104,2020-03-31,2020,일반,거시/경제,북한의 코로나19 동향과 남북보건협력 전망,yoyak,4,2609,5980,0.4363,46,5,41,3,0.0,4.56,0,2,3,0.2,0.0201,0.419,0.023,,issue,issue_digest,abstractive,bullet
-2000120,2020-04-01,2020,일반,산업일반,스마트 모빌리티 선구자 다임러(벤츠) 파이낸셜의 변신,executive_summary,1,770,5589,0.1378,16,14,2,2,0.0,0.52,8,3,5,0.0,0.5584,0.438,0.062,,issue,issue_insight,extractive,bullet
+1002941,2015-02-11,2015,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2015.02월호,summary_en,1,742,5498,0.135,25,6,19,2,1.0,5.39,0,2,11,0.833,0.1134,0.5,0.045,manual_boundary,periodic,periodic_brief,abstractive,labeled
+1002956,2015-03-11,2015,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2015.03월호,summary_en,1,791,10749,0.0736,25,6,19,2,1.0,6.19,0,0,13,0.833,0.1559,0.375,0.042,manual_boundary,periodic,periodic_brief,abstractive,labeled
+1002980,2015-04-14,2015,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2015.04월호,summary_en,1,794,10999,0.0722,26,6,20,2,1.0,6.17,0,0,16,0.833,0.1479,0.36,0.0,manual_boundary,periodic,periodic_brief,abstractive,labeled
+1003003,2015-05-13,2015,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2015.05월호,summary_en,1,717,9589,0.0748,23,6,17,2,1.0,7.11,0,2,13,0.833,0.1494,0.409,0.0,manual_boundary,periodic,periodic_brief,abstractive,labeled
+1003019,2015-06-11,2015,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2015.06월호,summary_en,1,703,9888,0.0711,23,6,17,2,1.0,6.4,0,1,15,0.833,0.1907,0.571,0.0,manual_boundary,periodic,periodic_brief,abstractive,labeled
+1003037,2015-07-10,2015,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2015.07월호,summary_en,1,704,10269,0.0686,23,6,17,2,1.0,5.97,0,2,14,0.833,0.1083,0.476,0.0,manual_boundary,periodic,periodic_brief,abstractive,labeled
+1003055,2015-08-13,2015,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2015.08월호,summary_en,1,757,11079,0.0683,25,6,19,2,1.0,6.21,0,1,13,0.833,0.1626,0.609,0.0,manual_boundary,periodic,periodic_brief,abstractive,labeled
+1003059,2015-08-17,2015,일반,고객/디지털,[2015년 2분기] KB SOHO 분기보고서,executive_summary,1,460,5332,0.0863,8,2,6,2,0.0,4.35,0,0,5,1.0,0.3768,0.625,0.0,manual_boundary,issue,issue_digest,mixed,bullet
+1003063,2015-08-24,2015,CEO MEMO,거시/경제,국제 금융시장 불안 현황과 4가지 답변,executive_summary,1,672,4603,0.146,15,11,4,2,0.545,1.79,1,7,9,0.0,0.2378,0.417,0.0,manual_boundary,issue,issue_insight,abstractive,labeled
+1003157,2015-10-13,2015,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2015.10월호,summary_en,1,745,10590,0.0703,19,7,12,2,1.0,6.31,0,0,16,0.714,0.1504,0.684,0.0,manual_boundary,periodic,periodic_brief,abstractive,labeled
+1003168,2015-11-05,2015,일반,고객/디지털,[2015년 3분기] KB SOHO 분기보고서,executive_summary,1,477,4191,0.1138,9,2,7,2,0.0,2.73,0,0,5,1.0,0.2727,0.667,0.0,manual_boundary,issue,issue_digest,mixed,bullet
+1003176,2015-11-12,2015,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2015.11월호,summary_en,1,781,9101,0.0858,20,7,13,2,1.0,6.4,0,3,15,0.714,0.0798,0.55,0.0,manual_boundary,periodic,periodic_brief,abstractive,labeled
+1003195,2015-12-14,2015,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2015.12월호,summary_en,1,771,11203,0.0688,21,7,14,2,1.0,5.32,0,1,15,0.714,0.1072,0.667,0.0,manual_boundary,periodic,periodic_brief,abstractive,labeled
+1003211,2016-01-12,2016,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2016.1월호,market_summary_box,1,812,10248,0.0792,21,7,14,2,1.0,6.65,0,0,14,0.857,0.1528,0.619,0.0,manual_boundary,periodic,periodic_brief,abstractive,labeled
+1003223,2016-02-04,2016,일반,고객/디지털,[2015년 4분기] KB SOHO 분기보고서,executive_summary,1,481,4196,0.1146,9,2,7,2,0.0,3.12,0,0,5,1.0,0.3333,0.778,0.0,manual_boundary,issue,issue_digest,mixed,bullet
+1003227,2016-02-15,2016,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2016.2월호,market_summary_box,1,893,9544,0.0936,23,7,16,2,1.0,5.71,0,5,11,0.857,0.1521,0.783,0.0,manual_boundary,periodic,periodic_brief,abstractive,labeled
+1003243,2016-03-11,2016,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2016.3월호,market_summary_box,1,763,11075,0.0689,22,7,15,2,1.0,5.24,1,1,15,0.857,0.185,0.636,0.0,manual_boundary,periodic,periodic_brief,abstractive,labeled
+1003261,2016-04-14,2016,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2016.4월호,market_summary_box,1,705,8110,0.0869,21,7,14,2,1.0,6.81,0,3,16,0.857,0.2143,0.667,0.0,manual_boundary,periodic,periodic_brief,abstractive,labeled
+1003262,2016-04-14,2016,FOCUS ISSUE,부동산,"임대주택 주거비 부담, 어떻게 줄여야 하나",no_heading,1,788,2548,0.3093,17,3,14,2,0.0,2.28,1,1,5,0.333,0.0358,0.438,0.125,lead_box;manual_boundary;no_cover,issue,issue_insight,abstractive,bullet
+1003285,2016-05-11,2016,일반,고객/디지털,[2016년 1분기] KB SOHO 분기보고서,executive_summary,1,644,4548,0.1416,10,2,8,2,0.0,3.26,0,0,5,1.0,0.2842,0.7,0.0,manual_boundary,issue,issue_digest,mixed,bullet
+1003287,2016-05-12,2016,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2016.5월호,market_summary_box,1,716,10391,0.0689,21,7,14,2,1.0,6.28,0,7,17,0.857,0.1978,0.762,0.0,manual_boundary,periodic,periodic_brief,abstractive,labeled
+1003288,2016-05-12,2016,FOCUS ISSUE,부동산,최근 주택경매시장 동향 및 주요 특징 분석,no_heading,1,807,4867,0.1658,16,3,13,2,0.0,2.97,0,3,6,0.333,0.0597,0.615,0.154,lead_box;manual_boundary;no_cover,issue,issue_digest,abstractive,bullet
+1003303,2016-06-14,2016,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2016.6월호,market_summary_box,1,769,10599,0.0726,20,7,13,2,1.0,6.11,1,1,16,0.857,0.1259,0.7,0.0,manual_boundary,periodic,periodic_brief,abstractive,labeled
+1003304,2016-06-14,2016,FOCUS ISSUE,부동산,종합부동산서비스 개념 및 발전 방향 점검,no_heading,1,781,4709,0.1659,19,3,16,2,0.0,0.38,4,3,5,0.333,0.1247,0.235,0.059,lead_box;manual_boundary;no_cover,issue,issue_insight,abstractive,bullet
+1003319,2016-07-12,2016,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2016.7월호,market_summary_box,1,824,13165,0.0626,20,7,13,2,1.0,4.0,0,5,13,0.857,0.1952,0.75,0.0,manual_boundary,periodic,periodic_brief,abstractive,labeled
+1003320,2016-07-12,2016,FOCUS ISSUE,부동산,오피스 시장 동향과 하반기 전망,no_heading,1,748,7435,0.1006,18,3,15,2,0.0,0.8,0,4,2,0.0,0.0763,0.429,0.071,lead_box;manual_boundary;no_cover,issue,issue_digest,abstractive,bullet
+1003336,2016-08-12,2016,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2016.8월호,market_summary_box,1,855,9598,0.0891,21,7,14,2,1.0,4.44,0,3,15,0.857,0.3161,0.762,0.0,manual_boundary,periodic,periodic_brief,mixed,labeled
+1003340,2016-08-23,2016,일반,고객/디지털,[2016년 2분기] KB SOHO 분기보고서,executive_summary,1,693,4925,0.1407,11,2,9,2,0.0,2.89,0,0,5,1.0,0.293,0.636,0.0,manual_boundary,issue,issue_digest,mixed,bullet
+1003428,2017-06-13,2017,일반,산업일반,폐기물 산업 현황 및 주요 업체 점검,executive_summary,1,704,8333,0.0845,14,4,10,2,0.0,0.57,0,2,6,0.25,0.2715,0.214,0.0,manual_boundary,issue,issue_digest,mixed,bullet
+1003649,2018-04-18,2018,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2018-04호,market_summary_box,1,928,11323,0.082,22,7,15,2,1.0,5.93,0,1,17,1.0,0.1123,0.682,0.0,manual_boundary,periodic,periodic_brief,abstractive,labeled
+1003658,2018-05-15,2018,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2018-05호,market_summary_box,1,878,10450,0.084,21,7,14,2,1.0,4.9,0,3,16,1.0,0.1105,0.762,0.0,manual_boundary,periodic,periodic_brief,abstractive,labeled
+1003666,2018-06-15,2018,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2018-06호,market_summary_box,1,938,10047,0.0934,21,7,14,2,1.0,4.48,0,4,16,1.0,0.1906,0.571,0.0,manual_boundary,periodic,periodic_brief,abstractive,labeled
+1003674,2018-07-10,2018,일반,부동산,전월세 전환율의 의미와 활용,executive_summary,1,619,8803,0.0703,13,12,1,2,0.333,0.48,2,2,4,0.333,0.2081,0.385,0.0,manual_boundary,issue,issue_insight,abstractive,bullet
+1003679,2018-07-16,2018,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2018-07호,market_summary_box,1,830,10253,0.081,22,7,15,2,1.0,4.46,1,2,18,1.0,0.1166,0.682,0.0,manual_boundary,periodic,periodic_brief,abstractive,labeled
+1003690,2018-08-14,2018,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2018-08호,market_summary_box,1,919,10187,0.0902,21,7,14,2,1.0,5.55,0,2,17,1.0,0.0878,0.619,0.0,manual_boundary,periodic,periodic_brief,abstractive,labeled
+1003699,2018-09-20,2018,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2018-09호,market_summary_box,1,771,7779,0.0991,25,10,15,2,1.0,6.1,0,4,17,1.0,0.2485,0.84,0.0,manual_boundary,periodic,periodic_brief,abstractive,labeled
+1003701,2018-10-08,2018,일반,고객/디지털,2018 한국의 워킹맘 보고서,yoyak,7,3781,17001,0.2224,8,7,1,2,0.0,1.93,0,4,0,0.0,0.1367,0.0,0.875,manual_boundary;multi_page_summary,issue,issue_digest,abstractive,prose
+1003704,2018-10-17,2018,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2018-10호,market_summary_box,1,801,14322,0.0559,24,3,21,2,1.0,3.75,0,1,23,0.0,0.2767,0.81,0.0,manual_boundary,periodic,periodic_brief,mixed,labeled
+1003717,2018-11-14,2018,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2018-11호,market_summary_box,1,849,10618,0.08,20,2,18,2,1.0,5.54,0,5,19,0.0,0.1216,0.5,0.0,manual_boundary,periodic,periodic_brief,abstractive,labeled
+1003726,2018-12-18,2018,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2018-12호,market_summary_box,1,847,12669,0.0669,21,2,19,2,1.0,3.66,0,13,19,0.0,0.0897,0.789,0.0,manual_boundary,periodic,periodic_brief,abstractive,labeled
+1003739,2019-01-15,2019,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2019-1호,market_summary_box,1,866,11097,0.078,22,2,20,2,1.0,4.5,0,10,19,0.0,0.101,0.75,0.0,manual_boundary,periodic,periodic_brief,abstractive,labeled
+1003750,2019-02-15,2019,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2019-2호,market_summary_box,1,839,12000,0.0699,22,2,20,2,1.0,3.93,0,4,21,0.0,0.1257,0.45,0.0,manual_boundary,periodic,periodic_brief,abstractive,labeled
+1003762,2019-03-04,2019,일반,부동산,서울 외지인 주택거래 및 소유권 변동 현황 분석,executive_summary,1,775,5424,0.1429,12,12,0,1,0.0,1.55,1,0,6,0.0,0.101,0.167,0.0,manual_boundary,issue,issue_insight,abstractive,bullet
+1003767,2019-03-13,2019,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2019-3호,market_summary_box,1,836,7580,0.1103,22,2,20,2,1.0,3.59,0,7,16,0.0,0.359,0.7,0.0,manual_boundary,periodic,periodic_brief,mixed,labeled
+2000026,2019-03-15,2019,일반,산업일반,석유화학 경기 하락과 시사점,executive_summary,1,849,10088,0.0842,14,14,0,1,0.0,1.18,2,12,5,0.0,0.034,0.571,0.071,manual_boundary,issue,issue_insight,abstractive,bullet
+1003774,2019-04-12,2019,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2019-4호,market_summary_box,1,781,12039,0.0649,23,2,21,2,1.0,4.23,0,5,18,0.0,0.3552,0.81,0.0,manual_boundary,periodic,periodic_brief,mixed,labeled
+1003788,2019-05-17,2019,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2019-5호,market_summary_box,1,733,11415,0.0642,23,2,21,2,1.0,3.27,0,8,19,0.0,0.3535,0.857,0.0,manual_boundary,periodic,periodic_brief,mixed,labeled
+1003803,2019-06-03,2019,일반,고객/디지털,KB 자영업 분석 보고서-치킨집 현황 및 시장여건 분석,executive_summary,1,742,6352,0.1168,10,10,0,1,0.0,2.83,0,1,7,0.2,0.1206,0.4,0.0,manual_boundary,issue,issue_digest,abstractive,bullet
+1003807,2019-06-13,2019,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2019-6호,market_summary_box,1,790,11491,0.0687,23,2,21,2,1.0,3.29,0,5,20,0.0,0.3975,0.81,0.0,manual_boundary,periodic,periodic_brief,mixed,labeled
+2000025,2019-06-14,2019,일반,산업일반,국내 화장품시장 전망과 주요 이슈 분석,executive_summary,1,704,9043,0.0779,12,11,1,2,0.0,3.98,0,4,3,0.0,0.1222,0.75,0.0,manual_boundary,issue,issue_digest,abstractive,bullet
+1003816,2019-07-15,2019,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2019-7호,market_summary_box,1,755,12832,0.0588,22,2,20,2,1.0,2.78,0,2,19,0.0,0.4132,0.6,0.0,manual_boundary,periodic,periodic_brief,mixed,labeled
+1003832,2019-07-29,2019,일반,고객/디지털,KB자영업 분석 보고서_노래방 현황 및 시장여건 분석,executive_summary,1,767,9173,0.0836,13,13,0,1,0.0,2.09,1,1,7,0.0,0.2306,0.308,0.0,manual_boundary,issue,issue_insight,abstractive,bullet
+2000028,2019-07-31,2019,일반,산업일반,현대상선 디얼라이언스 가입 그 이후를 생각해보다,executive_summary,1,776,9351,0.083,13,3,10,2,0.0,2.19,1,3,1,0.333,0.0997,0.308,0.0,manual_boundary,issue,issue_insight,abstractive,bullet
+1003839,2019-08-14,2019,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2019-8호,market_summary_box,1,761,12192,0.0624,22,2,20,2,1.0,3.42,0,4,18,0.0,0.3079,0.5,0.0,manual_boundary,periodic,periodic_brief,mixed,labeled
+1003847,2019-09-09,2019,일반,고객/디지털,하나이면서도 둘인 음식문화 : 이북음식과 북한음식,executive_summary,1,687,5866,0.1171,12,12,0,1,0.0,0.58,2,0,0,0.0,0.023,0.833,0.0,manual_boundary,issue,issue_insight,abstractive,bullet
+1003850,2019-09-11,2019,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2019-9호,market_summary_box,1,798,12110,0.0659,22,2,20,2,1.0,3.26,0,6,20,0.5,0.4157,0.75,0.0,manual_boundary,periodic,periodic_brief,mixed,labeled
+1003864,2019-10-16,2019,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2019-10호,market_summary_box,1,820,10399,0.0789,22,2,20,2,1.0,4.27,0,5,19,0.0,0.273,0.6,0.0,manual_boundary,periodic,periodic_brief,mixed,labeled
+2000027,2019-10-16,2019,일반,산업일반,엄격해지고 있는 선박배기가스 규제와 선전하고 있는 국내조선사,executive_summary,1,938,13064,0.0718,12,12,0,1,0.0,3.41,0,1,4,0.083,0.0731,0.5,0.0,manual_boundary,issue,issue_digest,abstractive,bullet
+1003869,2019-11-06,2019,일반,고객/디지털,KB 자영업 분석 보고서-커피전문점 현황 및 시장여건 분석,executive_summary,1,750,7288,0.1029,12,12,0,1,0.0,2.8,2,0,5,0.167,0.156,0.167,0.083,manual_boundary,issue,issue_insight,abstractive,bullet
+1003872,2019-11-14,2019,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2019-11호,market_summary_box,1,762,7725,0.0986,22,2,20,2,1.0,3.67,0,3,17,0.0,0.2456,0.75,0.0,manual_boundary,periodic,periodic_brief,abstractive,labeled
+2000029,2019-11-29,2019,일반,산업일반,현대중공업 대우조선해양 인수와 초대형 조선사 설립의 나비효과,executive_summary,1,944,10228,0.0923,14,13,1,2,0.0,1.8,0,7,3,0.0,0.2144,0.357,0.0,manual_boundary,issue,issue_digest,abstractive,bullet
+1003878,2019-12-09,2019,일반,고객/디지털,2019 한국 워킹맘보고서,summary_en,11,7437,20188,0.3684,37,1,36,2,0.0,2.15,2,0,4,1.0,0.2902,0.097,0.258,manual_boundary;multi_page_summary;multi_pdf_attachment;separate_summary_pdf,issue,issue_insight,mixed,bullet
+2000022,2019-12-13,2019,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2019-12호,market_summary_box,1,785,11017,0.0713,22,2,20,2,1.0,4.08,0,2,19,0.0,0.3219,0.85,0.0,manual_boundary,periodic,periodic_brief,mixed,labeled
+2000023,2020-01-21,2020,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2020-1호,market_summary_box,1,808,7550,0.107,22,2,20,2,1.0,3.59,0,4,15,0.0,0.3237,0.8,0.0,manual_boundary,periodic,periodic_brief,mixed,labeled
+2000030,2020-02-14,2020,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2020-2호,market_summary_box,1,767,11768,0.0652,22,2,20,2,1.0,4.56,0,7,18,0.0,0.4913,0.7,0.0,manual_boundary,periodic,periodic_brief,mixed,labeled
+2000032,2020-02-18,2020,일반,글로벌,인도 2020~21 회계연도 연방예산안의 경제 및 금융업 영향,executive_summary,1,613,6594,0.093,10,10,0,1,0.7,0.33,0,11,3,0.2,0.6239,0.2,0.0,manual_boundary,issue,issue_digest,extractive,labeled
+2000077,2020-03-13,2020,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2020-3호,market_summary_box,1,801,7219,0.111,21,2,19,2,1.0,4.87,0,5,16,0.0,0.3045,0.684,0.0,manual_boundary,periodic,periodic_brief,mixed,labeled
+2000104,2020-03-31,2020,일반,거시/경제,북한의 코로나19 동향과 남북보건협력 전망,yoyak,1,683,7724,0.0884,14,5,9,3,0.0,3.07,0,1,3,0.2,0.0095,0.308,0.0,in_page_split;manual_boundary,issue,issue_digest,abstractive,bullet
+2000120,2020-04-01,2020,일반,산업일반,스마트 모빌리티 선구자 다임러(벤츠) 파이낸셜의 변신,executive_summary,1,770,5589,0.1378,16,14,2,2,0.0,0.52,8,3,5,0.0,0.5584,0.438,0.062,manual_boundary,issue,issue_insight,extractive,bullet
 2000102,2020-04-14,2020,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2020-4호,market_summary_box,1,832,3906,0.213,26,2,24,2,1.0,4.45,0,7,12,0.0,0.4609,0.708,0.0,,periodic,periodic_brief,mixed,labeled
 2000105,2020-05-15,2020,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2020-5호,market_summary_box,1,800,3822,0.2093,27,2,25,2,1.0,3.62,0,5,12,0.0,0.4687,0.72,0.0,,periodic,periodic_brief,mixed,labeled
 2000106,2020-06-11,2020,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2020-6호,market_summary_box,1,867,7415,0.1169,27,2,25,2,1.0,3.46,0,5,15,0.0,0.2604,0.84,0.0,,periodic,periodic_brief,mixed,labeled
@@ -71,13 +75,14 @@
 2000108,2020-08-03,2020,일반,거시/경제,주간 경제/금융/산업 동향,summary_en,1,309,2406,0.1284,7,1,6,2,0.0,2.59,0,3,0,0.0,0.5127,0.429,0.0,end_guessed;from_powerpoint;spacing_lost,issue,issue_digest,unmeasured,bullet
 2000111,2020-08-13,2020,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2020-8호,market_summary_box,1,798,4298,0.1857,26,2,24,2,1.0,3.01,0,5,13,0.0,0.5075,0.667,0.0,,periodic,periodic_brief,extractive,labeled
 2000123,2020-09-11,2020,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2020-9호,market_summary_box,1,846,7746,0.1092,25,2,23,2,1.0,2.72,0,6,16,0.0,0.3286,0.696,0.0,,periodic,periodic_brief,mixed,labeled
+2000124,2020-09-11,2020,FOCUS ISSUE,부동산,최근 주택경매시장 동향 분석,no_heading,1,148,3305,0.0448,4,4,0,1,0.0,2.03,0,0,3,0.0,0.0,0.0,0.0,lead_box;no_cover;short_summary,issue,issue_digest,abstractive,bullet
 2000125,2020-10-11,2020,일반,고객/디지털,KB자영업 분석 보고서_피트니스 센터 현황 및 시장여건 분석,executive_summary,1,677,4290,0.1578,12,12,0,1,0.0,2.66,0,1,4,0.083,0.3058,0.167,0.0,,issue,issue_digest,mixed,bullet
 2000112,2020-10-14,2020,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2020-10호,market_summary_box,1,781,4186,0.1866,25,2,23,2,1.0,2.18,0,3,13,0.5,0.3436,0.739,0.0,,periodic,periodic_brief,mixed,labeled
 2000113,2020-10-19,2020,일반,부동산,KB자영업 분석 보고서_국내 베이커리 시장 동향과 소비트랜드 변화,executive_summary,1,725,3768,0.1924,12,12,0,1,0.0,2.76,2,1,4,0.167,0.1915,0.417,0.0,,issue,issue_insight,abstractive,bullet
 2000115,2020-11-13,2020,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2020-11호,market_summary_box,1,806,9728,0.0829,25,2,23,2,1.0,2.85,0,4,19,0.0,0.5102,0.826,0.0,,periodic,periodic_brief,extractive,labeled
-2000127,2020-11-27,2020,일반,거시/경제,북한주민의 전화돈 활용사례 연구,yoyak,1,796,12565,0.0634,12,6,6,3,0.0,1.88,0,2,0,0.0,0.0159,0.75,0.0,end_guessed,issue,issue_digest,abstractive,bullet
+2000127,2020-11-27,2020,일반,거시/경제,북한주민의 전화돈 활용사례 연구,yoyak,1,515,12846,0.0401,7,6,1,2,0.0,0.39,0,2,0,0.0,0.0184,0.857,0.0,in_page_split,issue,issue_digest,abstractive,bullet
 2000117,2020-11-29,2020,일반,산업일반,KB자영업 분석 보고서_미용실 현황 및 시장여건 분석,executive_summary,1,605,3160,0.1915,10,10,0,1,0.0,3.14,0,1,4,0.0,0.578,0.2,0.0,,issue,issue_digest,extractive,bullet
-2000128,2020-12-04,2020,일반,거시/경제,미국 바이든 행정부의 출범과 대북정책 방향 점검,yoyak,3,2039,7211,0.2828,46,7,39,3,0.0,1.81,4,7,0,0.0,0.0043,0.385,0.0,,issue,issue_insight,abstractive,bullet
+2000128,2020-12-04,2020,일반,거시/경제,미국 바이든 행정부의 출범과 대북정책 방향 점검,yoyak,1,626,8668,0.0722,7,7,0,1,0.0,1.76,1,5,0,0.0,0.0489,0.857,0.0,in_page_split,issue,issue_insight,abstractive,bullet
 2000129,2020-12-11,2020,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2020-12호,market_summary_box,1,764,3813,0.2004,26,2,24,2,1.0,3.66,0,0,11,0.0,0.5202,0.75,0.0,,periodic,periodic_brief,extractive,labeled
 2000130,2021-01-14,2021,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2021-1호,market_summary_box,1,788,7022,0.1122,26,2,24,2,1.0,4.57,0,3,17,0.0,0.5014,0.75,0.0,,periodic,periodic_brief,extractive,labeled
 2000140,2021-02-10,2021,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2021-2호,market_summary_box,1,821,8391,0.0978,26,2,24,2,1.0,3.29,0,5,16,0.0,0.6005,0.75,0.0,,periodic,periodic_brief,extractive,labeled
@@ -216,7 +221,7 @@
 2000456,2024-06-04,2024,상업용부동산리뷰,부동산,KB상업용부동산시장 리뷰 - 2024년 상반기,executive_summary,1,799,3020,0.2646,10,2,8,3,0.0,2.25,0,11,7,0.5,0.379,0.625,0.0,from_powerpoint;spacing_lost,periodic,periodic_brief,unmeasured,bullet
 2000480,2024-06-13,2024,주택·부동산시장리뷰,부동산,KB주택시장 리뷰 - 2024년 6월호,overview,1,1021,2968,0.344,19,5,14,3,0.0,5.78,0,6,7,0.6,0.2901,0.474,0.0,heading_variant,periodic,periodic_brief,mixed,bullet
 2000481,2024-06-18,2024,지식비타민,고객/디지털,"[KB지식비타민] '중간은 없다' 양면적 소비자, 앰비슈머(Ambisumer)의 소비 행태",yoyak,1,1020,4160,0.2452,19,14,5,3,0.0,0.0,5,2,0,0.0,0.5682,0.222,0.111,,issue,issue_insight,extractive,bullet
-2000457,2024-07-08,2024,지식비타민,거시/경제,"[KB지식비타민] 윤리, 지속가능한 성장을 위한 든든한 주춧돌",yoyak,2,2210,11282,0.1959,21,12,9,3,0.25,0.54,2,0,0,0.0,0.0602,0.143,0.095,,issue,issue_insight,abstractive,bullet
+2000457,2024-07-08,2024,지식비타민,거시/경제,"[KB지식비타민] 윤리, 지속가능한 성장을 위한 든든한 주춧돌",yoyak,1,933,12559,0.0743,8,8,0,1,0.375,0.0,4,0,0,0.0,0.1674,0.125,0.25,in_page_split,issue,issue_insight,abstractive,bullet
 2000458,2024-07-11,2024,주택·부동산시장리뷰,부동산,KB주택시장 리뷰 - 2024년 7월호,overview,1,964,2008,0.4801,19,5,14,3,0.0,4.36,0,6,6,0.2,0.147,0.368,0.0,heading_variant,periodic,periodic_brief,abstractive,bullet
 2000482,2024-07-22,2024,지식비타민,고객/디지털,"[KB지식비타민] 120세 시대, 장수혁명이 가져올 미래",yoyak,1,972,7759,0.1253,14,14,0,1,0.214,1.44,6,8,0,0.0,0.195,0.429,0.357,,issue,issue_insight,abstractive,bullet
 2000483,2024-07-30,2024,지식비타민,거시/경제,[KB지식비타민] 유럽에 흐르는 우경화 물결,executive_summary,1,1273,9734,0.1308,19,3,16,2,0.0,1.73,5,4,6,1.0,0.5664,0.556,0.0,,issue,issue_insight,extractive,bullet

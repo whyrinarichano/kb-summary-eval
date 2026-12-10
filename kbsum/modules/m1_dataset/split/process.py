@@ -82,8 +82,9 @@ def process_pdf(path: Path, meta: dict[str, Any], override: Optional[dict] = Non
     base = body_font_size([L for pg in pages[1:] for L in pg]) if len(pages) > 1 else 10.0
     b: Boundary = find_boundary(pages, base)
     n = doc.n_pages
-    auto = {"method": b.method, "summary_start": b.summary_start, "summary_end": b.summary_end,
-            "body_start": b.pre_body_start or b.body_start}
+    auto = {"method": b.method, "has_summary": b.has_summary, "summary_start": b.summary_start, "summary_end": b.summary_end,
+            "body_start": b.pre_body_start or b.body_start,
+            "body_end": (b.ref_start[0] if b.ref_start else n)}
     if override and override.get("status") in APPLY_STATUSES:
         b = apply_override(b, override, n)
     END = (n + 1, 0.0)
@@ -95,7 +96,7 @@ def process_pdf(path: Path, meta: dict[str, Any], override: Optional[dict] = Non
     s_cls = None
     n_pua = 0
     if b.has_summary:
-        s_start = (b.summary_start, -1.0)
+        s_start = (b.summary_start, b.summary_start_y if b.summary_start_y is not None else -1.0)
         s_end = (b.summary_end, b.summary_end_y) if b.summary_end_y is not None else (b.summary_end + 1, -1.0)
         s_lines = [L for L in _select(pages, s_start, s_end) if L.text != b.summary_heading]
         if b.method == "manual":       # 사람이 쪽만 지정한 경우, 첫머리의 요약 제목 줄을 뺀다
@@ -166,7 +167,7 @@ def process_pdf(path: Path, meta: dict[str, Any], override: Optional[dict] = Non
         "summary_text": summary_text,
         "summary_chars": sc,
         "body_page_start": b.pre_body_start or b.body_start,
-        "body_page_end": ((b.ref_start[0] - 1 if b.method == "manual" else b.ref_start[0]) if b.ref_start else n),
+        "body_page_end": ((b.ref_start[0] - 1 if b.ref_start[1] < 0 else b.ref_start[0]) if b.ref_start else n),
         "body_text": body_text,
         "body_chars": bc,
         "compression_ratio": ratio,

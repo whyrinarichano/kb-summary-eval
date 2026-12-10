@@ -33,3 +33,18 @@ def test_apply_override():
     assert "end_guessed" not in b.flags and "manual_boundary" in b.flags
     nb = apply_override(auto, {"status": "확인", "has_summary": False, "body_start": 1}, 12)
     assert not nb.has_summary and nb.summary_start is None and nb.ref_start is None
+
+
+def test_split_eval_metrics():
+    from kbsum.modules.m1_dataset.split.evaluate import line_prf, wilson, summarize
+    assert line_prf("가나다\n라마바", "가나다\n라마바")["f1"] == 1.0
+    m = line_prf("가나다\n라마바", "가나다")
+    assert m["p"] == 1.0 and m["r"] == 0.5
+    lo, hi = wilson(135, 135)
+    assert hi == 1.0 and 0.97 < lo < 0.98
+    rows = [{"exact": True, "diff": [], "series": "a", "same_page": True, "summary_line": {"f1": 0.5},
+             "summary_char_sim": 0.5, "body_line": {"f1": 0.5}},
+            {"exact": False, "diff": ["body_end"], "series": "a", "same_page": False, "summary_line": {"f1": 1.0},
+             "summary_char_sim": 1.0, "body_line": {"f1": 1.0}}]
+    s = summarize(rows)
+    assert s["exact"] == 1 and s["by_field"]["body_end"] == 0.5 and s["summary_line_f1"] == 1.0 and s["text_excluded_same_page"] == 1

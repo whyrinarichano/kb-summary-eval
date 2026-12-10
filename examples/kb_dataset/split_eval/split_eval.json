@@ -1,0 +1,53 @@
+{
+ "dev": {
+  "n": 135,
+  "exact": 135,
+  "exact_rate": 1.0,
+  "exact_ci95": [
+   0.9723,
+   1.0
+  ],
+  "by_field": {
+   "has_summary": 1.0,
+   "summary_start": 1.0,
+   "summary_end": 1.0,
+   "body_start": 1.0,
+   "body_end": 1.0
+  },
+  "text_n": 130,
+  "text_excluded_same_page": 5,
+  "summary_line_f1": 1.0,
+  "summary_char_sim": 1.0,
+  "body_line_f1": 1.0,
+  "by_series": {
+   "CEO MEMO": {
+    "n": 3,
+    "exact": 3,
+    "exact_ci95": [
+     0.4385,
+     1.0
+    ]
+   },
+   "일반": {
+    "n": 90,
+    "exact": 90,
+    "exact_ci95": [
+     0.9591,
+     1.0
+    ]
+   },
+   "주택·부동산시장리뷰": {
+    "n": 42,
+    "exact": 42,
+    "exact_ci95": [
+     0.9162,
+     1.0
+    ]
+   }
+  }
+ },
+ "test": {
+  "n": 0
+ },
+ "mismatches": []
+}
