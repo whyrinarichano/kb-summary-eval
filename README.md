@@ -194,7 +194,7 @@ references_text, n_figures, n_tables, n_removed, split_method, split_version, qu
 ### 4-7. 테스트
 
 ```bash
-pytest -q        # 35개
+pytest -q        # 39개
 ```
 
 - 수집 5개: 목록 파싱(9건, 마지막 쪽 5건), 총 건수 419, 마지막 페이지 47, `fileSn=1` 첨부, 2015년 상세 페이지

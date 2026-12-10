@@ -1,26 +1,25 @@
 {
   "n_reports": 418,
-  "has_summary": 310,
-  "no_summary": 108,
+  "has_summary": 313,
+  "no_summary": 105,
   "no_summary_by_series": {
     "CEO MEMO": 3,
-    "일반": 50,
-    "FOCUS ISSUE": 52,
+    "일반": 46,
+    "FOCUS ISSUE": 53,
     "주택·부동산시장리뷰": 1,
     "KB경영메모": 2
   },
   "no_summary_reason": {
-    "short_format": 77,
+    "short_format": 78,
     "contents_only": 6,
-    "body_first": 11,
+    "body_first": 10,
     "guide_or_event": 10,
-    "separate_pdf": 1,
-    "unheaded_lead": 3
+    "separate_pdf": 1
   },
   "summary_type": {
     "periodic_brief": 124,
     "issue_digest": 44,
-    "issue_insight": 142
+    "issue_insight": 145
   },
   "summary_type_by_era": {
     "periodic_brief": {
@@ -31,14 +30,14 @@
     },
     "issue_digest": {
       "2015-2018": 9,
-      "2019-2022": 15,
-      "2023-2024": 17,
+      "2019-2022": 13,
+      "2023-2024": 19,
       "2025-2026": 3
     },
     "issue_insight": {
       "2015-2018": 4,
-      "2019-2022": 21,
-      "2023-2024": 74,
+      "2019-2022": 22,
+      "2023-2024": 76,
       "2025-2026": 43
     }
   },
@@ -56,10 +55,10 @@
       "unmeasured": 5
     },
     "issue_insight": {
-      "abstractive": 46,
+      "abstractive": 48,
       "mixed": 42,
       "extractive": 48,
-      "unmeasured": 6
+      "unmeasured": 7
     }
   },
   "format_type": {
@@ -73,8 +72,8 @@
       "labeled": 4
     },
     "issue_insight": {
-      "labeled": 20,
-      "bullet": 121,
+      "labeled": 21,
+      "bullet": 123,
       "prose": 1
     }
   },
@@ -93,43 +92,43 @@
       "noun_end_ratio": 0.667
     },
     "issue_digest": {
-      "summary_chars": 775.5,
+      "summary_chars": 801.5,
       "summary_pages": 1.0,
-      "compression_ratio": 0.136,
-      "n_top_items": 7.0,
+      "compression_ratio": 0.141,
+      "n_top_items": 7.5,
       "label_ratio": 0.0,
-      "num_per_100c": 1.53,
+      "num_per_100c": 1.88,
       "impl_in_tail": 0.0,
-      "forecast_terms": 3.0,
+      "forecast_terms": 4.0,
       "section_align_ratio": 0.042,
-      "extractive_ratio": 0.243,
-      "noun_end_ratio": 0.387
+      "extractive_ratio": 0.251,
+      "noun_end_ratio": 0.414
     },
     "issue_insight": {
-      "summary_chars": 971.0,
-      "summary_pages": 1.0,
+      "summary_chars": 973,
+      "summary_pages": 1,
       "compression_ratio": 0.127,
-      "n_top_items": 8.5,
+      "n_top_items": 9,
       "label_ratio": 0.0,
       "num_per_100c": 0.6,
-      "impl_in_tail": 3.0,
-      "forecast_terms": 2.0,
+      "impl_in_tail": 3,
+      "forecast_terms": 2,
       "section_align_ratio": 0.0,
-      "extractive_ratio": 0.361,
+      "extractive_ratio": 0.352,
       "noun_end_ratio": 0.333
     }
   },
   "median_all": {
-    "summary_chars": 897.0,
-    "summary_pages": 1.0,
-    "compression_ratio": 0.128,
-    "n_top_items": 6.0,
-    "label_ratio": 0.121,
-    "num_per_100c": 2.06,
-    "impl_in_tail": 0.0,
-    "forecast_terms": 3.0,
+    "summary_chars": 897,
+    "summary_pages": 1,
+    "compression_ratio": 0.129,
+    "n_top_items": 6,
+    "label_ratio": 0.143,
+    "num_per_100c": 2.13,
+    "impl_in_tail": 0,
+    "forecast_terms": 3,
     "section_align_ratio": 0.077,
-    "extractive_ratio": 0.293,
+    "extractive_ratio": 0.292,
     "noun_end_ratio": 0.476
   }
 }

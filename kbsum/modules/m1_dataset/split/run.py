@@ -137,6 +137,7 @@ REVIEW_FLAGS = {
     "in_page_split": "같은 쪽에서 요약·본문 분할", "skipped_sparse_summary_page": "요약 쪽 후보 건너뜀",
     "long_summary_pages": "요약 5쪽 이상", "separate_summary_pdf": "요약이 별도 PDF", "multi_pdf_attachment": "PDF 여러 개",
     "ratio_outlier": "요약/본문 비율 이상", "short_summary": "요약이 짧음",
+    "unheaded_lead": "제목 없는 첫 쪽 불릿을 요약으로 판정", "summary_continued": "요약이 다음 쪽으로 이어짐",
 }
 SUMMARY_SERIES = ("일반", "주택·부동산시장리뷰", "지식비타민", "상업용부동산리뷰")
 

@@ -47,7 +47,132 @@
   }
  },
  "test": {
-  "n": 0
+  "n": 105,
+  "exact": 103,
+  "exact_rate": 0.981,
+  "exact_ci95": [
+   0.9332,
+   0.9948
+  ],
+  "by_field": {
+   "has_summary": 0.981,
+   "summary_start": 0.981,
+   "summary_end": 0.981,
+   "body_start": 0.981,
+   "body_end": 1.0
+  },
+  "text_n": 95,
+  "text_excluded_same_page": 10,
+  "summary_line_f1": 0.9789,
+  "summary_char_sim": 0.9789,
+  "body_line_f1": 0.9992,
+  "by_series": {
+   "상업용부동산리뷰": {
+    "n": 3,
+    "exact": 3,
+    "exact_ci95": [
+     0.4385,
+     1.0
+    ]
+   },
+   "일반": {
+    "n": 63,
+    "exact": 61,
+    "exact_ci95": [
+     0.8914,
+     0.9913
+    ]
+   },
+   "주택·부동산시장리뷰": {
+    "n": 31,
+    "exact": 31,
+    "exact_ci95": [
+     0.8897,
+     1.0
+    ]
+   },
+   "지식비타민": {
+    "n": 8,
+    "exact": 8,
+    "exact_ci95": [
+     0.6756,
+     1.0
+    ]
+   }
+  }
  },
- "mismatches": []
+ "mismatches": [
+  {
+   "report_id": "2000370",
+   "split": "test",
+   "series": "일반",
+   "method": "none",
+   "diff": [
+    "has_summary",
+    "summary_start",
+    "summary_end",
+    "body_start"
+   ],
+   "gold": {
+    "has_summary": true,
+    "summary_start": 3,
+    "summary_end": 3,
+    "body_start": 4,
+    "body_end": 67
+   },
+   "pred": {
+    "has_summary": false,
+    "summary_start": null,
+    "summary_end": null,
+    "body_start": 2,
+    "body_end": 67
+   },
+   "summary_line": {
+    "p": 0.0,
+    "r": 0.0,
+    "f1": 0.0
+   },
+   "body_line": {
+    "p": 0.9666,
+    "r": 1.0,
+    "f1": 0.983
+   }
+  },
+  {
+   "report_id": "2000428",
+   "split": "test",
+   "series": "일반",
+   "method": "none",
+   "diff": [
+    "has_summary",
+    "summary_start",
+    "summary_end",
+    "body_start"
+   ],
+   "gold": {
+    "has_summary": true,
+    "summary_start": 2,
+    "summary_end": 2,
+    "body_start": 3,
+    "body_end": 13
+   },
+   "pred": {
+    "has_summary": false,
+    "summary_start": null,
+    "summary_end": null,
+    "body_start": 2,
+    "body_end": 13
+   },
+   "summary_line": {
+    "p": 0.0,
+    "r": 0.0,
+    "f1": 0.0
+   },
+   "body_line": {
+    "p": 0.8889,
+    "r": 1.0,
+    "f1": 0.9412
+   }
+  }
+ ]
 }

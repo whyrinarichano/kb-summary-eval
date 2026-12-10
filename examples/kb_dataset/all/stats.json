@@ -1,36 +1,30 @@
 {
   "split_version": "0.1",
   "n": 418,
-  "has_summary": 310,
+  "has_summary": 313,
   "split_method": {
-    "manual": 135,
-    "heading": 220,
-    "none": 42,
-    "lead_box": 1,
-    "overview": 19,
-    "toc_repeat": 1
+    "manual": 240,
+    "heading": 178
   },
   "quality_flags": {
-    "manual_boundary": 135,
-    "no_summary": 108,
+    "manual_boundary": 240,
+    "no_summary": 105,
     "no_cover": 58,
-    "lead_box": 5,
+    "lead_box": 4,
     "spacing_lost": 30,
-    "multi_page_summary": 2,
+    "multi_page_summary": 3,
     "from_powerpoint": 18,
     "multi_pdf_attachment": 5,
     "separate_summary_pdf": 2,
-    "in_page_split": 4,
-    "end_guessed": 13,
-    "short_summary": 1,
-    "skipped_sparse_summary_page": 2,
+    "in_page_split": 11,
     "broken_glyphs": 10,
-    "long_summary_pages": 1,
+    "summary_continued": 17,
+    "unheaded_lead": 2,
+    "ratio_outlier": 16,
     "heading_variant": 19,
-    "ratio_outlier": 15,
     "no_heading": 1
   },
-  "manual_boundary": 135,
+  "manual_boundary": 240,
   "figures": {},
   "series": {
     "CEO MEMO": 4,
@@ -42,29 +36,78 @@
     "상업용부동산리뷰": 3
   },
   "summary_chars": {
-    "min": 148,
-    "median": 897.0,
+    "min": 309,
+    "median": 897,
     "max": 7437
   },
   "compression_ratio": {
     "min": 0.0252,
-    "median": 0.12835,
+    "median": 0.1285,
     "max": 0.5873
   },
   "auto_vs_human": {
-    "n_labeled": 135,
-    "exact": 135,
-    "exact_rate": 1.0,
+    "n_labeled": 240,
+    "exact": 238,
+    "exact_rate": 0.9917,
     "by_field": {
-      "has_summary": 135,
-      "summary_start": 135,
-      "summary_end": 135,
-      "body_start": 135,
-      "body_end": 135
+      "has_summary": 238,
+      "summary_start": 238,
+      "summary_end": 238,
+      "body_start": 238,
+      "body_end": 240
     },
-    "mismatches": []
+    "mismatches": [
+      {
+        "report_id": "2000370",
+        "series": "일반",
+        "diff": [
+          "has_summary",
+          "summary_start",
+          "summary_end",
+          "body_start"
+        ],
+        "auto": {
+          "has_summary": false,
+          "summary_start": null,
+          "summary_end": null,
+          "body_start": 2,
+          "body_end": 67
+        },
+        "human": {
+          "has_summary": true,
+          "summary_start": 3,
+          "summary_end": 3,
+          "body_start": 4,
+          "body_end": 67
+        }
+      },
+      {
+        "report_id": "2000428",
+        "series": "일반",
+        "diff": [
+          "has_summary",
+          "summary_start",
+          "summary_end",
+          "body_start"
+        ],
+        "auto": {
+          "has_summary": false,
+          "summary_start": null,
+          "summary_end": null,
+          "body_start": 2,
+          "body_end": 13
+        },
+        "human": {
+          "has_summary": true,
+          "summary_start": 2,
+          "summary_end": 2,
+          "body_start": 3,
+          "body_end": 13
+        }
+      }
+    ]
   },
-  "review_priority": 80,
+  "review_priority": 15,
   "errors": [],
   "missing_pdf": [
     "2000484"

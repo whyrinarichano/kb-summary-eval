@@ -128,3 +128,38 @@ def test_same_shape_items_stay_in_summary():
     p3 = [L(3, 82, "■ 첫 본문 절", 14.0, True)] + [L(3, 120 + 20 * i, "• 본문 " * 8, 12.0) for i in range(10)]
     b = _fb([p1, p2, p3], 12.0)
     assert b.summary_end == 2 and b.body_start == 3
+
+
+# --- v0.3: test 검수 105건에서 나온 규칙 ---
+def _cover():
+    return [L(1, 100, "표지 제목", 20.0)]
+
+
+def test_summary_continues_to_next_page_and_splits_there():
+    p2 = [L(2, 88, "[Executive Summary]", 10.0, True)] + [L(2, 120 + 30 * i, f"• 요약 문장 {i}", 12.0) for i in range(5)]
+    p3 = [L(3, 107, "• 이어지는 요약 문장", 12.0), L(3, 153, "• 요약 마지막 문장", 12.0),
+          L(3, 258, "■ 미국의 기술규제 강화", 13.0), L(3, 290, "• 본문", 12.0)]
+    b = _fb([_cover(), p2, p3] + _body_pages(2, 4), 12.0)
+    assert (b.summary_start, b.summary_end, b.body_start, b.body_start_y) == (2, 3, 3, 258)
+
+
+def test_no_extension_when_body_uses_same_shapes():
+    p2 = [L(2, 97, "[Executive Summary]", 10.0, True)] + \
+         [x for i in range(3) for x in (L(2, 123 + 120 * i, f"■ 요약 항목 {i}", 13.0), L(2, 168 + 120 * i, "• 요약 문장", 12.0))]
+    p3 = [L(3, 97, "■ [정의] 본문 항목", 13.0), L(3, 150, "• 본문 문장", 12.0)]
+    p4 = [L(4, 97, "- 본문 세부", 10.0), L(4, 116, "본문 이어짐", 12.0)]
+    b = _fb([_cover(), p2, p3, p4], 12.0)
+    assert b.summary_end == 2 and b.body_start == 3
+
+
+def test_unheaded_lead_summary():
+    p2 = [L(2, 107 + 43 * i, f"• 제목 없는 요약 문장 {i}", 12.0) for i in range(5)] + [L(2, 377, "■ 1분기 GDP 4.5% 기록", 13.0)]
+    b = _fb([_cover(), p2] + _body_pages(2, 3), 12.0)
+    assert b.method == "unheaded_lead" and b.summary_start == 2 and b.body_start_y == 377
+
+
+def test_glossary_box_is_not_lead_summary():
+    p1 = [L(1, 90, "FOCUS ISSUE", 14.0), L(1, 92, "최근 주택경매시장 동향", 18.0, True), L(1, 189, "[경매용어 정리]", 12.0)] + \
+         [L(1, 209 + 21 * i, f"• 용어 {i}: 정의", 11.0) for i in range(4)] + [L(1, 339, "1. 국내 주택경매시장 동향", 16.0, True)]
+    b = _fb([p1] + _body_pages(3), 11.5)
+    assert not b.has_summary and b.body_start == 1
