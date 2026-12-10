@@ -1,0 +1,4 @@
+﻿report_id,pub_date,series,summary_type,relation_type,title,section_mode,n_sections,n_summary_units,n_summary_facts,n_supported,n_keyfacts,n_covered,faithfulness,coverage,coverage_weighted,coverage_strict,conciseness,compression_ratio,missing_section_ratio,balance_entropy,js_distance,front_share,last_section_coverage,error_types,judge_model,cost_usd
+2000197,2022-03-11,주택·부동산시장리뷰,periodic_brief,mixed,KB부동산시장 리뷰 2022-3호,heading,8,27,46,45,15,11,0.9783,0.7333,0.7632,0.2667,0.5652,0.156,0.1667,0.9416,0.2179,0.4889,1.0,"{""본문에 없음"": 1}",claude-sonnet-5-5,0.06774
+2000399,2023-08-14,일반,issue_digest,mixed,캄보디아 주요 이슈 점검 및 전망,heading,4,14,39,38,15,10,0.9744,0.6667,0.6923,0.4,0.7143,0.1534,0.0,0.9065,0.0684,0.4737,0.6667,"{""왜곡·과장"": 1}",claude-sonnet-5-5,0.07192
+2000446,2023-12-11,지식비타민,issue_insight,extractive,[KB지식비타민] 산업 혁신을 향한 디지털 트윈의 진화,heading,4,14,26,26,9,6,1.0,0.6667,0.6818,0.6667,0.5,0.2611,0.0,0.9543,0.2747,0.3846,0.5,{},claude-sonnet-5-5,0.05234

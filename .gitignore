@@ -28,3 +28,7 @@ out_*.txt
 # 분리 결과 중 원문 전문이 든 파일 (검수표 review.csv 와 통계 stats.json 은 올린다)
 examples/kb_dataset/**/dataset.json
 examples/kb_dataset/**/reports/
+
+# 평가 결과 중 원문 파생 텍스트(핵심 사실, 근거 인용)가 든 파일
+examples/kb_eval/**/cache/
+examples/kb_eval/**/results.jsonl

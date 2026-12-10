@@ -2,7 +2,8 @@
 
   kbsum crawl   --config examples/run_crawl.yaml    (모듈1)
   kbsum split   --config examples/run_split_dev10.yaml (모듈1)
-  kbsum eval    --config ...                        (모듈2, 예정)
+  kbsum profile --config examples/run_profile_all.yaml (모듈1)
+  kbsum eval    --config examples/run_eval_all.yaml   (모듈2)
   kbsum report  --config ...                        (모듈3, 예정)
 
 입력 오류는 종료코드 2, 실행 중 목표 미달은 1, 성공은 0.
@@ -33,7 +34,7 @@ def build_parser() -> argparse.ArgumentParser:
     pf = sub.add_parser("profile", help="요약 특징·유형 프로파일 (모듈1)")
     pf.add_argument("--config", type=Path, required=True, metavar="경로")
 
-    ev = sub.add_parser("eval", help="요약 평가 (모듈2, 예정)")
+    ev = sub.add_parser("eval", help="요약 평가: 사실 정합성, 핵심 커버리지, 간결성, 정보 쏠림 (모듈2)")
     ev.add_argument("--config", type=Path, required=True, metavar="경로")
 
     rp = sub.add_parser("report", help="결과 리포트 (모듈3, 예정)")
@@ -50,6 +51,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     try:
         if args.command == "crawl":
             return _crawl(args.config)
+        if args.command == "eval":
+            from kbsum.modules.m2_eval.run import eval_from_config
+            return eval_from_config(args.config)
         if args.command == "profile":
             from kbsum.modules.m1_dataset.profile.run import profile_from_config
             return profile_from_config(args.config)
