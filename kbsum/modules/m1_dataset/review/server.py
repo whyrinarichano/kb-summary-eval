@@ -108,7 +108,8 @@ class App:
                         "compression_ratio": r.get("compression_ratio"), "reasons": why,
                         "summary_text": r.get("summary_text") or "", "body_head": (r.get("body_text") or "")[:2500],
                         "body_tail": (r.get("body_text") or "")[-1200:],
-                        "ok": q.get("ok"), "note": q.get("note", "")})
+                        "ok": q.get("ok"), "note": q.get("note", ""), "problem": q.get("problem", []),
+                        "summary_fix": q.get("summary_fix", ""), "summary_auto": r.get("summary_text_auto")})
         return out
 
     def miss_reasons(self, rid: str, saved: Optional[dict]) -> list[str]:
@@ -212,6 +213,11 @@ def make_handler(app: App):
                     return self._json({"statuses": STATUSES, "fig_types": FIG_TYPES})
                 if p == "/api/forms":
                     return self._json({"forms": FORMS, "reports": app.form_listing()})
+                m = re.fullmatch(r"/api/qcdetail/(\w+)", p)
+                if m and self._rid(m.group(1)):
+                    from kbsum.modules.m1_dataset.split.qc import page_breakdown
+                    r = app.recs[m.group(1)]
+                    return self._json(page_breakdown(app.pdf_root / r["pdf_path"], r))
                 if p == "/api/qc":
                     return self._json(app.qc_listing())
                 if p == "/api/types":

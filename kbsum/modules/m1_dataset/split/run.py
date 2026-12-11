@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import random
 import statistics
 from collections import Counter, defaultdict
@@ -186,9 +187,25 @@ def agreement(records: list[dict], overrides: dict) -> dict:
             "by_field": {k: sum(1 for d in rows if k not in d) for k, _ in keys}, "mismatches": miss}
 
 
+def apply_summary_fix(rec: dict, q: dict | None) -> None:
+    """정제 확인(/qc)에서 사람이 넣은 요약 정정본으로 요약 텍스트를 바꾼다. 앞의 '[요약]' 표시는 뗀다."""
+    fix = re.sub(r"^\s*\[요약\]\s*", "", (q or {}).get("summary_fix") or "").strip()
+    if not fix or not rec.get("has_summary"):
+        return
+    rec["summary_text_auto"] = rec.get("summary_text")
+    rec["summary_text"] = fix
+    rec["summary_chars"] = len(re.sub(r"\s", "", fix))
+    bc = rec.get("body_chars") or 0
+    rec["compression_ratio"] = round(rec["summary_chars"] / bc, 4) if bc else None
+    rec.setdefault("quality_flags", []).append("manual_summary_text")
+
+
 def run_split(cfg: SplitConfig) -> int:
     cat = load_catalog(cfg.reports_dir)
     overrides, figs, desc = _load_opt(cfg.overrides), _load_opt(cfg.figures), _load_opt(cfg.figure_descriptions)
+    qc = _load_opt(cfg.overrides.parent / "qc.json") if cfg.overrides else {}
+    if any(v.get("summary_fix") for v in qc.values()):
+        log.info("요약 정정본 %d건을 적용합니다 (qc.json)", sum(1 for v in qc.values() if v.get("summary_fix")))
     if overrides:
         log.info("경계 검수 결과 %d건을 덮어쓰기 규칙으로 적용합니다", sum(1 for v in overrides.values() if v.get("status") in ("확인", "수정")))
     if cfg.ids == ["all"]:
@@ -209,6 +226,7 @@ def run_split(cfg: SplitConfig) -> int:
         try:
             rec = process_pdf(Path(meta["pdf_abs"]), meta, overrides.get(rid))
             attach_figures(rec, figs, desc)
+            apply_summary_fix(rec, qc.get(rid))
         except Exception as e:
             log.warning("분리 실패 %s: %s", rid, e)
             errors.append({"report_id": rid, "error": str(e)})

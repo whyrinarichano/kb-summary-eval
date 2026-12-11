@@ -15,6 +15,10 @@ pre{white-space:pre-wrap;background:#f6f6f6;border:1px solid #e3e3e3;border-radi
 .btns button.on.o{background:#d9f2df;border-color:#2a8a44} .btns button.on.x{background:#fbdcdc;border-color:#b22}
 textarea{width:100%;height:46px;font-size:13px} #msg{font-size:12px;color:#2a8a44;margin-left:8px}
 mark{background:#fff3a3}
+table.pg{border-collapse:collapse;font-size:12px;width:100%;margin:6px 0} table.pg td,table.pg th{border:1px solid #ddd;padding:3px 5px;text-align:right;vertical-align:top}
+table.pg td.l{text-align:left} tr.low td{background:#fff4e5} tr.ex td{color:#aaa}
+details{margin:2px 0} summary{cursor:pointer;color:#245} .rm{font-size:11.5px;color:#555;white-space:pre-wrap;max-height:160px;overflow:auto;background:#fafafa;padding:4px}
+.chk label{margin-right:10px;font-size:13px} .hint{color:#777;font-size:12px}
 </style></head><body>
 <header>
  <a href="/">⌂</a><b>④ 정제 결과 확인</b>
@@ -24,6 +28,7 @@ mark{background:#fff3a3}
 </header>
 <main><div id="left"></div><div id="right"></div></main>
 <script>
+const PROB=['경계','글자 깨짐','띄어쓰기','요약 속 표·수치 누락','본문 도표 텍스트 혼입','머리말·잡음','요약 중복','기타'];
 const $=id=>document.getElementById(id); let ALL=[],VIEW=[],CUR=null;
 const api=async(u,o)=>{const r=await fetch(u,o);return r.json()};
 async function load(){ALL=await api('/api/qc');apply();open_((VIEW[0]||ALL[0]||{}).report_id)}
@@ -39,14 +44,27 @@ function open_(rid){const r=ALL.find(x=>x.report_id===rid);if(!r)return;CUR=r;$(
  <div class="meta">${r.report_id} · ${r.series||''} · ${r.pub_date||''} · ${r.type||''} · ${r.n_pages}쪽 · 요약 ${r.summary_start}–${r.summary_end}쪽 ${r.summary_chars}자 · 본문 ${r.body_start}–${r.body_end}쪽 ${r.body_chars}자 · 압축률 ${(+r.compression_ratio).toFixed(3)} · <a href="/pdf/${rid}" target="_blank">PDF</a> · <a href="/boundary#${rid}" target="_blank">경계 수정</a></div>
  <div class="why">${r.reasons.map(w=>`<span>${esc(w)}</span>`).join('')}</div>
  <div class="btns"><button class="o ${r.ok===true?'on':''}" onclick="save(true)">O 정제 정상 (1)</button><button class="x ${r.ok===false?'on':''}" onclick="save(false)">X 문제 있음 (2)</button><span id="msg"></span></div>
- <p style="margin:8px 0 2px">메모 (문제 내용: 경계 / 글자 깨짐 / 잡음 / 중복 등)</p><textarea id="note">${esc(r.note)}</textarea>
- <h4>요약 텍스트</h4><pre>${esc(r.summary_text)}</pre>
- <h4>본문 앞부분</h4><pre>${esc(r.body_head)}</pre>
+ <div class="chk" style="margin-top:8px">문제 종류: ${PROB.map(k=>`<label><input type="checkbox" value="${k}" ${(r.problem||[]).includes(k)?'checked':''}>${k}</label>`).join('')}</div>
+ <p style="margin:8px 0 2px">요약 정정본 <span class="hint">(요약 텍스트를 이걸로 바꿉니다. 길이 제한 없음. 비우면 자동 정제본 사용)</span></p><textarea id="fix" style="height:110px">${esc(r.summary_fix)}</textarea>
+ <p style="margin:6px 0 2px">메모</p><textarea id="note">${esc(r.note)}</textarea>
+ <h4>쪽별 정제 결과 <span class="hint">PDF 글자 중 남긴 비율. 60% 미만은 주황. 지운 줄은 펼쳐 보기</span></h4><div id="detail">불러오는 중…</div>
+ <h4>요약 텍스트${r.summary_auto?' (정정본 적용됨)':''}</h4><pre>${esc(r.summary_text)}</pre>
+ <h4>본문 앞부분 <span class="hint">(화면 표시만 줄임. 정제본에는 본문 전체가 들어 있음)</span></h4><pre>${esc(r.body_head)}</pre>
  <h4>본문 끝부분</h4><pre>${esc(r.body_tail)}</pre>`;
+ detail(rid);
  location.hash=rid}
-async function save(ok){const r=CUR;const note=$('note').value;
- await api('/api/qc/'+r.report_id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ok,reasons:r.reasons,note})});
- r.ok=ok;r.note=note;const i=VIEW.findIndex(x=>x.report_id===r.report_id);apply();
+async function detail(rid){const d=await api('/api/qcdetail/'+rid);if(CUR.report_id!==rid)return;
+ const rows=d.pages.map(p=>{const rm=Object.entries(p.removed).filter(([k,v])=>v.length);
+  return `<tr class="${p.part==='제외'?'ex':(p.kept_rate!=null&&p.kept_rate<0.6?'low':'')}"><td>${p.page}</td><td class="l">${p.part}</td><td>${p.pdf_chars}</td><td>${p.kept_rate==null?'':Math.round(p.kept_rate*100)+'%'}</td>
+  <td class="l">${rm.map(([k,v])=>`<details><summary>${k} ${p.removed_chars[k]}자</summary><div class="rm">${esc(v.join('\n'))}</div></details>`).join('')}
+  ${p.spacing_lines.length?`<details><summary style="color:#a11">띄어쓰기 소실 줄 ${p.spacing_lines.length}</summary><div class="rm">${esc(p.spacing_lines.join('\n'))}</div></details>`:''}
+  ${p.glyph_lines.length?`<details><summary style="color:#a11">깨진 글자 의심 줄 ${p.glyph_lines.length}</summary><div class="rm">${esc(p.glyph_lines.join('\n'))}</div></details>`:''}</td></tr>`}).join('');
+ $('detail').innerHTML=`<table class="pg"><tr><th>쪽</th><th>구분</th><th>PDF 글자</th><th>남김</th><th>지운 것 · 의심 줄</th></tr>${rows}</table>`+
+ (d.dup_lines.length?`<details open><summary style="color:#a11">본문에 그대로 있는 요약 문장 ${d.dup_lines.length}</summary><div class="rm">${esc(d.dup_lines.join('\n'))}</div></details>`:'')+
+ (d.summary_nums_not_in_body.length?`<details open><summary style="color:#a11">본문에 없는 요약 수치</summary><div class="rm">${esc(d.summary_nums_not_in_body.join(', '))}</div></details>`:'')}
+async function save(ok){const r=CUR;const note=$('note').value;const fix=$('fix').value;const problem=[...document.querySelectorAll('.chk input:checked')].map(x=>x.value);
+ await api('/api/qc/'+r.report_id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ok,reasons:r.reasons,note,problem,summary_fix:fix})});
+ r.ok=ok;r.note=note;r.problem=problem;r.summary_fix=fix;const i=VIEW.findIndex(x=>x.report_id===r.report_id);apply();
  const nx=$('f').value==='todo'?(VIEW[i]||VIEW[0]):(VIEW[i+1]||VIEW[i]);if(nx)open_(nx.report_id);$('msg').textContent='저장됨'}
 function step(d){const i=VIEW.findIndex(x=>x.report_id===CUR.report_id);const t=VIEW[i+d];if(t)open_(t.report_id)}
 $('f').onchange=()=>{apply();if(VIEW[0])open_(VIEW[0].report_id)};$('pick').onchange=e=>open_(e.target.value);
