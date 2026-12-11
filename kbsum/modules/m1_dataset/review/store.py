@@ -75,7 +75,8 @@ class Store:
                 continue
             boxes.append({"fig_id": b.get("fig_id") or f"{rid}_p{int(b['page'])}_{i + 1}", "page": int(b["page"]),
                           "type": b["type"], "bbox": [round(float(x), 2) for x in b["bbox"]],
-                          "label": str(b.get("label") or "")[:200], "note": str(b.get("note") or "")[:500]})
+                          "label": str(b.get("label") or "")[:200], "note": str(b.get("note") or "")[:500],
+                          **({"dla_id": str(b["dla_id"])[:80]} if b.get("dla_id") else {})})
         rec = {"boxes": boxes, "reviewed_pages": sorted({int(x) for x in d.get("reviewed_pages") or []}),
                "updated_at": datetime.now().isoformat(timespec="seconds")}
         with self.lock:

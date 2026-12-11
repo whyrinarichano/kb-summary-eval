@@ -17,12 +17,13 @@ from kbsum.modules.m1_dataset.review.types import FORMS, TYPES, auto_form, auto_
 
 log = get_logger("m1.review")
 STATIC = Path(__file__).parent / "static"
-KEYS = {"dataset", "pdf_root", "annotations", "port"}
+KEYS = {"dataset", "pdf_root", "annotations", "port", "regions"}
 
 
 class App:
-    def __init__(self, dataset: Path, pdf_root: Path, annotations: Path):
+    def __init__(self, dataset: Path, pdf_root: Path, annotations: Path, regions: Optional[Path] = None):
         self.pdf_root = pdf_root
+        self.regions = json.loads(regions.read_text(encoding="utf-8")) if regions and regions.exists() else {}
         self.store = Store(annotations)
         recs = json.loads(dataset.read_text(encoding="utf-8"))
         self.recs = {r["report_id"]: r for r in recs}
@@ -149,7 +150,8 @@ class App:
                         "misses": self.miss_reasons(rid, bnd.get(rid)),
                         "status": bnd.get(rid, {}).get("status", "미검수"),
                         "n_boxes": len(fig.get(rid, {}).get("boxes", [])),
-                        "n_reviewed_pages": len(fig.get(rid, {}).get("reviewed_pages", []))})
+                        "n_reviewed_pages": len(fig.get(rid, {}).get("reviewed_pages", [])),
+                        "n_dla": len(self.regions.get(rid, []))})
         return out
 
     def report(self, rid: str) -> dict:
@@ -213,6 +215,10 @@ def make_handler(app: App):
                     return self._json({"statuses": STATUSES, "fig_types": FIG_TYPES})
                 if p == "/api/forms":
                     return self._json({"forms": FORMS, "reports": app.form_listing()})
+                m = re.fullmatch(r"/api/regions/(\w+)", p)
+                if m and self._rid(m.group(1)):
+                    return self._json([{k: g.get(k) for k in ("region_id", "page", "bbox", "kind", "score", "caption")}
+                                       for g in app.regions.get(m.group(1), [])])
                 m = re.fullmatch(r"/api/qcdetail/(\w+)", p)
                 if m and self._rid(m.group(1)):
                     from kbsum.modules.m1_dataset.split.qc import page_breakdown
@@ -274,8 +280,8 @@ def make_handler(app: App):
     return H
 
 
-def serve(dataset: Path, pdf_root: Path, annotations: Path, port: int) -> int:
-    app = App(dataset, pdf_root, annotations)
+def serve(dataset: Path, pdf_root: Path, annotations: Path, port: int, regions: Optional[Path] = None) -> int:
+    app = App(dataset, pdf_root, annotations, regions)
     srv = ThreadingHTTPServer(("127.0.0.1", port), make_handler(app))
     log.info("검수 서버: http://127.0.0.1:%d  (경계 /boundary, 유형 /types, 그림 /figures)  저장 위치 %s", port, annotations)
     try:
@@ -295,4 +301,5 @@ def review_from_config(path: Path) -> int:
 
     def rp(x):
         return Path(x) if Path(x).is_absolute() else (base / x).resolve()
-    return serve(rp(d["dataset"]), rp(d["pdf_root"]), rp(d["annotations"]), int(d.get("port", 8765)))
+    return serve(rp(d["dataset"]), rp(d["pdf_root"]), rp(d["annotations"]), int(d.get("port", 8765)),
+                 rp(d["regions"]) if d.get("regions") else None)
