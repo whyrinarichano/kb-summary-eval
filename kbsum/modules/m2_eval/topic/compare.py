@@ -37,12 +37,12 @@ from kbsum.modules.m2_eval.topic import triples as tr
 
 log = get_logger("m2.topic")
 KEYS = {"results", "out", "model", "concurrency", "timeout_s", "encoders", "k", "alphas", "measures",
-        "tau", "ids", "human", "plots", "resolution", "plot_reports"}
+        "tau", "ids", "human", "plots", "resolution", "plot_reports", "labels"}
 TYPE_KO = {"periodic_brief": "정기 시황", "issue_digest": "이슈 정리", "issue_insight": "이슈 제언"}
 
 
 # ── 데이터 ─────────────────────────────────────────────────────────────
-def load_points(results: Path, ids: list[str] | None) -> tuple[list[dict], list[dict]]:
+def load_points(results: Path, ids: list[str] | None, labels: dict[str, str] | None = None) -> tuple[list[dict], list[dict]]:
     """points: K·F 문장 하나가 점 하나. reports: 보고서별 판정 정보."""
     pts, reps = [], []
     for line in results.open(encoding="utf-8"):
@@ -51,7 +51,8 @@ def load_points(results: Path, ids: list[str] | None) -> tuple[list[dict], list[
             continue
         cv = {c["id"]: c for c in r["cover"]}
         pos = {s["sid"]: s["pos"] for s in r["sections"]}
-        rep = {"report_id": r["report_id"], "type": TYPE_KO.get(r.get("summary_type"), r.get("summary_type")),
+        typ = (labels or {}).get(r["report_id"]) or TYPE_KO.get(r.get("summary_type"), r.get("summary_type"))
+        rep = {"report_id": r["report_id"], "type": typ,
                "K": [], "F": [], "links": []}
         for k in r["keyfacts"]:
             if k["id"] not in cv:
@@ -256,10 +257,14 @@ def plots(out: Path, name: str, pts, idx_g, info, reps, plot_reports: list[str],
         plt.close(fig)
 
 
-def run_compare(cfg: dict, results: Path, out: Path, human: Path | None, ids: list[str] | None) -> dict:
+def run_compare(cfg: dict, results: Path, out: Path, human: Path | None, ids: list[str] | None,
+                labels: Path | None = None) -> dict:
+    """labels: 사람이 확정한 유형(labels.csv 의 type 열). 주면 이 유형끼리 묶는다."""
+    import csv
     from kbsum.modules.m2_eval.llm import ClaudeCLI
     out.mkdir(parents=True, exist_ok=True)
-    pts, reps = load_points(results, ids)
+    lab = {r["report_id"]: r["type"] for r in csv.DictReader(labels.open(encoding="utf-8-sig"))} if labels else None
+    pts, reps = load_points(results, ids, lab)
     log.info("보고서 %d건, 문장 %d개 (nugget %d, 요약 사실 %d)", len(reps), len(pts),
              sum(p["kind"] == "K" for p in pts), sum(p["kind"] == "F" for p in pts))
     llm = ClaudeCLI(model=cfg["model"], cache_dir=out / "cache", timeout_s=cfg["timeout_s"])
@@ -347,5 +352,5 @@ def topic_from_config(path: Path) -> int:
            "plots": bool(d.get("plots", True)), "plot_reports": [str(x) for x in d.get("plot_reports", [])]}
     ids = d.get("ids")
     run_compare(cfg, rp(d["results"]), rp(d["out"]), rp(d["human"]) if d.get("human") else None,
-                None if ids in (None, "all") else [str(x) for x in ids])
+                None if ids in (None, "all") else [str(x) for x in ids], rp(d["labels"]) if d.get("labels") else None)
     return 0

@@ -2,6 +2,7 @@
 #   주장(nugget V_strict, A) · 문장(임베딩·글자 일치) · 사실(트리플 재현율) · 주제(kNN / SNN / KG-Neighbor 4종 × α)
 # kbsum topic-compare --config examples/run_topic_reviewed.yaml
 results: ./kb_eval/reviewed/results.jsonl
+labels: ./kb_dataset/all/labels.csv        # 사람이 확정한 유형(정기 시황 / 이슈)끼리 묶는다
 out: ./kb_eval/reviewed/topic
 model: sonnet
 concurrency: 6

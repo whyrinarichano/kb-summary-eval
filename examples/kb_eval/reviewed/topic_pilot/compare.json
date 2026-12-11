@@ -1,0 +1,201 @@
+{
+ "n_reports": 6,
+ "n_points": 266,
+ "triples_per_sentence": 3.94,
+ "sentences_without_triples": 0,
+ "config": {
+  "encoders": [
+   "jhgan/ko-sroberta-multitask"
+  ],
+  "k": 10,
+  "alphas": [
+   0.3,
+   0.7
+  ],
+  "measures": [
+   "overlap"
+  ],
+  "tau": [
+   0.6,
+   0.7,
+   0.8
+  ],
+  "resolution": 1.0,
+  "model": "sonnet"
+ },
+ "prompt_version": "kg0.1",
+ "cluster_quality": {
+  "정기 시황|ko-sroberta-multitask": {
+   "knn": {
+    "n_clusters": 7,
+    "retention": 1.0,
+    "link_agree": 0.6154,
+    "chance": 0.1614,
+    "link_lift": 3.81
+   },
+   "snn": {
+    "n_clusters": 8,
+    "retention": 0.6258,
+    "link_agree": 0.641,
+    "chance": 0.1339,
+    "link_lift": 4.79
+   },
+   "kgn_overlap_a0.3": {
+    "n_clusters": 7,
+    "retention": 0.885,
+    "link_agree": 0.9231,
+    "chance": 0.1465,
+    "link_lift": 6.3
+   },
+   "kgn_overlap_a0.7": {
+    "n_clusters": 8,
+    "retention": 0.7675,
+    "link_agree": 0.9487,
+    "chance": 0.1329,
+    "link_lift": 7.14
+   }
+  },
+  "이슈 정리|ko-sroberta-multitask": {
+   "knn": {
+    "n_clusters": 5,
+    "retention": 1.0,
+    "link_agree": 0.434,
+    "chance": 0.2081,
+    "link_lift": 2.08
+   },
+   "snn": {
+    "n_clusters": 5,
+    "retention": 0.671,
+    "link_agree": 0.4717,
+    "chance": 0.2031,
+    "link_lift": 2.32
+   },
+   "kgn_overlap_a0.3": {
+    "n_clusters": 5,
+    "retention": 0.9348,
+    "link_agree": 0.6981,
+    "chance": 0.2203,
+    "link_lift": 3.17
+   },
+   "kgn_overlap_a0.7": {
+    "n_clusters": 4,
+    "retention": 0.8609,
+    "link_agree": 0.6792,
+    "chance": 0.2686,
+    "link_lift": 2.53
+   }
+  },
+  "이슈 제언|ko-sroberta-multitask": {
+   "knn": {
+    "n_clusters": 5,
+    "retention": 1.0,
+    "link_agree": 0.7885,
+    "chance": 0.2295,
+    "link_lift": 3.43
+   },
+   "snn": {
+    "n_clusters": 5,
+    "retention": 0.674,
+    "link_agree": 0.7885,
+    "chance": 0.2053,
+    "link_lift": 3.84
+   },
+   "kgn_overlap_a0.3": {
+    "n_clusters": 4,
+    "retention": 0.9675,
+    "link_agree": 0.9423,
+    "chance": 0.2572,
+    "link_lift": 3.66
+   },
+   "kgn_overlap_a0.7": {
+    "n_clusters": 4,
+    "retention": 0.9325,
+    "link_agree": 0.9615,
+    "chance": 0.2532,
+    "link_lift": 3.8
+   }
+  }
+ },
+ "method_agreement": {
+  "emb_match@0.6|ko-sroberta-multitask": {
+   "mean": 0.6798,
+   "spearman_vs_nugget_v_strict": -0.2,
+   "n": 6
+  },
+  "emb_match@0.7|ko-sroberta-multitask": {
+   "mean": 0.4915,
+   "spearman_vs_nugget_v_strict": 0.395,
+   "n": 6
+  },
+  "emb_match@0.8|ko-sroberta-multitask": {
+   "mean": 0.362,
+   "spearman_vs_nugget_v_strict": 0.058,
+   "n": 6
+  },
+  "lexical_match": {
+   "mean": 0.4874,
+   "spearman_vs_nugget_v_strict": 0.841,
+   "n": 6
+  },
+  "nugget_a": {
+   "mean": 0.4494,
+   "spearman_vs_nugget_v_strict": 0.429,
+   "n": 6
+  },
+  "nugget_cover": {
+   "mean": 0.5725,
+   "spearman_vs_nugget_v_strict": 0.319,
+   "n": 6
+  },
+  "nugget_v_strict": {
+   "mean": 0.5023,
+   "spearman_vs_nugget_v_strict": 1.0,
+   "n": 6
+  },
+  "topic_cov|kgn_overlap_a0.3|ko-sroberta-multitask": {
+   "mean": 0.9583,
+   "spearman_vs_nugget_v_strict": -0.655,
+   "n": 6
+  },
+  "topic_cov|kgn_overlap_a0.7|ko-sroberta-multitask": {
+   "mean": 1.0,
+   "spearman_vs_nugget_v_strict": null,
+   "n": 6
+  },
+  "topic_cov|knn|ko-sroberta-multitask": {
+   "mean": 1.0,
+   "spearman_vs_nugget_v_strict": null,
+   "n": 6
+  },
+  "topic_cov|snn|ko-sroberta-multitask": {
+   "mean": 1.0,
+   "spearman_vs_nugget_v_strict": null,
+   "n": 6
+  },
+  "topic_js|kgn_overlap_a0.3|ko-sroberta-multitask": {
+   "mean": 0.8698,
+   "spearman_vs_nugget_v_strict": -0.257,
+   "n": 6
+  },
+  "topic_js|kgn_overlap_a0.7|ko-sroberta-multitask": {
+   "mean": 0.8791,
+   "spearman_vs_nugget_v_strict": 0.2,
+   "n": 6
+  },
+  "topic_js|knn|ko-sroberta-multitask": {
+   "mean": 0.8798,
+   "spearman_vs_nugget_v_strict": 0.029,
+   "n": 6
+  },
+  "topic_js|snn|ko-sroberta-multitask": {
+   "mean": 0.9041,
+   "spearman_vs_nugget_v_strict": -0.2,
+   "n": 6
+  },
+  "triple_recall": {
+   "mean": 0.2942,
+   "spearman_vs_nugget_v_strict": -0.2,
+   "n": 6
+  }
+ }
+}
