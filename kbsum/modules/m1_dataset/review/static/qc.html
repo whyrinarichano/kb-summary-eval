@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>④ 정제 결과 확인</title>
+<style>
+body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo",sans-serif;font-size:14px;color:#222}
+header{display:flex;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid #ddd;background:#fafafa;position:sticky;top:0;z-index:2}
+header select{font-size:13px;padding:4px 6px;max-width:520px} .sp{flex:1} #stat{color:#555;font-size:12px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:calc(100vh - 50px)}
+#left{overflow:auto;background:#eee;padding:8px} #left img{width:100%;margin-bottom:8px;box-shadow:0 1px 3px #0003;background:#fff}
+#left h4{margin:6px 0;font-size:12px;color:#555}
+#right{overflow:auto;padding:12px 16px}
+.why span{display:inline-block;background:#fde8e8;color:#a11;border-radius:4px;padding:2px 8px;margin:0 6px 6px 0;font-size:13px}
+.meta{color:#666;font-size:12px;margin:4px 0 10px}
+pre{white-space:pre-wrap;background:#f6f6f6;border:1px solid #e3e3e3;border-radius:4px;padding:8px;font-size:12.5px;line-height:1.55;max-height:38vh;overflow:auto}
+.btns button{font-size:15px;padding:8px 18px;margin-right:8px;border:1px solid #bbb;border-radius:6px;background:#fff;cursor:pointer}
+.btns button.on.o{background:#d9f2df;border-color:#2a8a44} .btns button.on.x{background:#fbdcdc;border-color:#b22}
+textarea{width:100%;height:46px;font-size:13px} #msg{font-size:12px;color:#2a8a44;margin-left:8px}
+mark{background:#fff3a3}
+</style></head><body>
+<header>
+ <a href="/">⌂</a><b>④ 정제 결과 확인</b>
+ <select id="f"><option value="todo">미확인</option><option value="all">전체</option><option value="x">문제(X)만</option><option value="o">정상(O)만</option></select>
+ <select id="pick"></select><button id="prev">◀</button><button id="next">▶</button>
+ <span class="sp"></span><span id="stat"></span>
+</header>
+<main><div id="left"></div><div id="right"></div></main>
+<script>
+const $=id=>document.getElementById(id); let ALL=[],VIEW=[],CUR=null;
+const api=async(u,o)=>{const r=await fetch(u,o);return r.json()};
+async function load(){ALL=await api('/api/qc');apply();open_((VIEW[0]||ALL[0]||{}).report_id)}
+function apply(){const f=$('f').value;VIEW=ALL.filter(r=>f==='all'||(f==='todo'&&r.ok==null)||(f==='x'&&r.ok===false)||(f==='o'&&r.ok===true));
+ $('pick').innerHTML=VIEW.map(r=>`<option value="${r.report_id}">${r.ok==null?'·':r.ok?'O':'X'} ${r.report_id} [${r.type||''}] ${r.title||''}</option>`).join('');
+ const d=ALL.filter(r=>r.ok!=null).length;$('stat').textContent=`확인 ${d}/${ALL.length} · 문제 ${ALL.filter(r=>r.ok===false).length} · 목록 ${VIEW.length}`}
+const esc=s=>(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function open_(rid){const r=ALL.find(x=>x.report_id===rid);if(!r)return;CUR=r;$('pick').value=rid;
+ const pages=[];for(let p=r.summary_start;p<=r.summary_end;p++)pages.push(['요약',p]);
+ if(r.body_start){pages.push(['본문 첫 쪽',r.body_start]);if(r.body_end&&r.body_end!==r.body_start)pages.push(['본문 마지막 쪽',r.body_end])}
+ $('left').innerHTML=pages.map(([k,p])=>`<h4>${k} · ${p}쪽</h4><img loading="lazy" src="/page/${rid}/${p}.png?dpi=90">`).join('');
+ $('right').innerHTML=`<h3 style="margin:0">${esc(r.title)}</h3>
+ <div class="meta">${r.report_id} · ${r.series||''} · ${r.pub_date||''} · ${r.type||''} · ${r.n_pages}쪽 · 요약 ${r.summary_start}–${r.summary_end}쪽 ${r.summary_chars}자 · 본문 ${r.body_start}–${r.body_end}쪽 ${r.body_chars}자 · 압축률 ${(+r.compression_ratio).toFixed(3)} · <a href="/pdf/${rid}" target="_blank">PDF</a> · <a href="/boundary#${rid}" target="_blank">경계 수정</a></div>
+ <div class="why">${r.reasons.map(w=>`<span>${esc(w)}</span>`).join('')}</div>
+ <div class="btns"><button class="o ${r.ok===true?'on':''}" onclick="save(true)">O 정제 정상 (1)</button><button class="x ${r.ok===false?'on':''}" onclick="save(false)">X 문제 있음 (2)</button><span id="msg"></span></div>
+ <p style="margin:8px 0 2px">메모 (문제 내용: 경계 / 글자 깨짐 / 잡음 / 중복 등)</p><textarea id="note">${esc(r.note)}</textarea>
+ <h4>요약 텍스트</h4><pre>${esc(r.summary_text)}</pre>
+ <h4>본문 앞부분</h4><pre>${esc(r.body_head)}</pre>
+ <h4>본문 끝부분</h4><pre>${esc(r.body_tail)}</pre>`;
+ location.hash=rid}
+async function save(ok){const r=CUR;const note=$('note').value;
+ await api('/api/qc/'+r.report_id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ok,reasons:r.reasons,note})});
+ r.ok=ok;r.note=note;const i=VIEW.findIndex(x=>x.report_id===r.report_id);apply();
+ const nx=$('f').value==='todo'?(VIEW[i]||VIEW[0]):(VIEW[i+1]||VIEW[i]);if(nx)open_(nx.report_id);$('msg').textContent='저장됨'}
+function step(d){const i=VIEW.findIndex(x=>x.report_id===CUR.report_id);const t=VIEW[i+d];if(t)open_(t.report_id)}
+$('f').onchange=()=>{apply();if(VIEW[0])open_(VIEW[0].report_id)};$('pick').onchange=e=>open_(e.target.value);
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;
+ if(e.key==='1'||e.key==='o')save(true);else if(e.key==='2'||e.key==='x')save(false);
+ else if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1)});
+load().then(()=>{const h=location.hash.slice(1);if(h&&ALL.find(x=>x.report_id===h))open_(h)});
+</script></body></html>

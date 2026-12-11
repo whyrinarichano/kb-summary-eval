@@ -15,6 +15,7 @@ FIGURE_FIELDS = ["report_id", "fig_id", "page", "type", "x0", "y0", "x1", "y1", 
 STATUSES = ["미검수", "확인", "수정", "보류"]
 FIG_TYPES = ["표", "그래프", "이미지"]
 FORM_FIELDS = ["report_id", "has_summary", "auto_has_summary", "form", "auto_form", "note", "updated_at"]
+QC_FIELDS = ["report_id", "ok", "reasons", "note", "updated_at"]
 TYPE_FIELDS = ["report_id", "type", "type_v1", "auto_type", "summary_ok", "note", "updated_at"]
 
 
@@ -35,6 +36,7 @@ class Store:
         self.lock = threading.Lock()
         self.bp, self.fp, self.tp = root / "boundary.json", root / "figures.json", root / "types.json"
         self.mp = root / "forms.json"
+        self.qp = root / "qc.json"
 
     # ── 경계 ──
     def boundaries(self) -> dict[str, dict]:
@@ -131,4 +133,21 @@ class Store:
                 w.writeheader()
                 for k in sorted(allm):
                     w.writerow({"report_id": k, **{c: allm[k].get(c) for c in FORM_FIELDS[1:]}})
+        return rec
+
+    def qc(self) -> dict[str, dict]:
+        return _load(self.qp)
+
+    def save_qc(self, rid: str, d: dict[str, Any]) -> dict:
+        rec = {"ok": d.get("ok") if d.get("ok") in (True, False) else None, "reasons": "; ".join(d.get("reasons") or []),
+               "note": str(d.get("note") or "")[:500], "updated_at": datetime.now().isoformat(timespec="seconds")}
+        with self.lock:
+            allq = _load(self.qp)
+            allq[rid] = rec
+            _atomic_write(self.qp, json.dumps(allq, ensure_ascii=False, indent=1))
+            with (self.root / "qc.csv").open("w", encoding="utf-8-sig", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=QC_FIELDS)
+                w.writeheader()
+                for k in sorted(allq):
+                    w.writerow({"report_id": k, **{c: allq[k].get(c) for c in QC_FIELDS[1:]}})
         return rec

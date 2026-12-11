@@ -88,6 +88,29 @@ class App:
                         "type": t.get("type"), "summary_ok": t.get("summary_ok", True), "note": t.get("note", "")})
         return out
 
+    def qc_listing(self) -> list[dict]:
+        """요약 있는 보고서 중 자동 점검에 걸린 것: 이유, 요약 전문, 본문 앞뒤."""
+        from kbsum.modules.m1_dataset.split.qc import reasons
+        saved, typ, out = self.store.qc(), self.store.types(), []
+        for rid in self.order:
+            r = self.recs[rid]
+            if not r.get("has_summary"):
+                continue
+            why = reasons(r)
+            if not why:
+                continue
+            q = saved.get(rid, {})
+            out.append({"report_id": rid, "title": r.get("title"), "series": r.get("series"), "pub_date": r.get("pub_date"),
+                        "type": typ.get(rid, {}).get("type"), "n_pages": r.get("n_pages"),
+                        "summary_start": r.get("summary_page_start"), "summary_end": r.get("summary_page_end"),
+                        "body_start": r.get("body_page_start"), "body_end": r.get("body_page_end"),
+                        "summary_chars": r.get("summary_chars"), "body_chars": r.get("body_chars"),
+                        "compression_ratio": r.get("compression_ratio"), "reasons": why,
+                        "summary_text": r.get("summary_text") or "", "body_head": (r.get("body_text") or "")[:2500],
+                        "body_tail": (r.get("body_text") or "")[-1200:],
+                        "ok": q.get("ok"), "note": q.get("note", "")})
+        return out
+
     def miss_reasons(self, rid: str, saved: Optional[dict]) -> list[str]:
         """규칙이 검수값과 달랐던 이력 + 지금 규칙(auto_boundary)이 저장된 검수값과 다른지."""
         out = list(self.misses.get(rid, []))
@@ -183,12 +206,14 @@ def make_handler(app: App):
             try:
                 if p in ("/", "/index.html"):
                     return self._send(200, (STATIC / "index.html").read_bytes(), "text/html; charset=utf-8")
-                if p in ("/boundary", "/figures", "/types", "/forms"):
+                if p in ("/boundary", "/figures", "/types", "/forms", "/qc"):
                     return self._send(200, (STATIC / f"{p[1:]}.html").read_bytes(), "text/html; charset=utf-8")
                 if p == "/api/meta":
                     return self._json({"statuses": STATUSES, "fig_types": FIG_TYPES})
                 if p == "/api/forms":
                     return self._json({"forms": FORMS, "reports": app.form_listing()})
+                if p == "/api/qc":
+                    return self._json(app.qc_listing())
                 if p == "/api/types":
                     return self._json({"types": TYPES, "reports": app.type_listing()})
                 if p == "/api/reports":
@@ -226,6 +251,9 @@ def make_handler(app: App):
                 m = re.fullmatch(r"/api/form/(\w+)", p)
                 if m and self._rid(m.group(1)):
                     return self._json(app.store.save_form(m.group(1), body, FORMS))
+                m = re.fullmatch(r"/api/qc/(\w+)", p)
+                if m and self._rid(m.group(1)):
+                    return self._json(app.store.save_qc(m.group(1), body))
                 m = re.fullmatch(r"/api/type/(\w+)", p)
                 if m and self._rid(m.group(1)):
                     return self._json(app.store.save_type(m.group(1), body, TYPES))
