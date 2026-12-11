@@ -36,9 +36,10 @@ def test_parse_json_from_fenced_text():
 
 
 def test_auto_type_order():
-    from kbsum.modules.m1_dataset.review.types import auto_type
+    from kbsum.modules.m1_dataset.review.types import auto_type, auto_form, issue_sub
     assert auto_type({"series": "주택·부동산시장리뷰", "n_pages": 40}, None)[0] == "정기 시황"
-    assert auto_type({"series": "일반", "n_pages": 62, "summary_page_start": 3, "summary_page_end": 9}, None)[0] == "장문 심층"
-    assert auto_type({"series": "일반", "n_pages": 15, "summary_page_start": 2, "summary_page_end": 2},
-                     {"summary_type": "issue_digest"})[0] == "이슈 정리"
-    assert auto_type({"series": "일반", "n_pages": 15}, None)[0] == "기타"
+    assert auto_type({"series": "일반", "n_pages": 62}, None)[0] == "이슈"
+    assert issue_sub({"summary_type": "issue_digest"}) == "정리형"
+    assert auto_form({"pdf_creator": "Microsoft PowerPoint", "n_pages": 20}, False)[0] == "PPT 보고"
+    assert auto_form({"n_pages": 62, "summary_page_start": 3, "summary_page_end": 9}, False)[0] == "장편(책)"
+    assert auto_form({"n_pages": 15}, False)[0] == "리포트"

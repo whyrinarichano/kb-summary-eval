@@ -34,7 +34,7 @@ h2{margin:0 0 4px;font-size:17px}.meta{font-size:12.5px;color:#555;margin-bottom
 <div id="main">
  <h2 id="title"></h2><div class="meta" id="meta"></div>
  <div class="btns" id="btns"></div>
- <div class="hint">숫자 1~5: 유형 확정 후 다음 · Enter: 제안 유형 그대로 확정 · 0: 요약 경계 틀림 표시/해제 · ←/→: 이전/다음 · 점선 테두리가 제안 유형</div>
+ <div class="hint">숫자 1~3: 유형 확정 후 다음 · Enter: 제안 유형 그대로 확정 · 0: 요약 경계 틀림 표시/해제 · ←/→: 이전/다음 · 점선 테두리가 제안 유형</div>
  <input id="note" placeholder="메모 (예: 요약이 2쪽까지, 장문이지만 정기 등). 입력 후 Enter 하면 저장">
  <div class="pages" id="pages" style="margin-top:8px"></div>
 </div>
@@ -55,7 +55,7 @@ function filt(){const t=$('fType').value,s=$('fState').value,b=$('fBnd').value;
  $('stat').innerHTML=`확정 ${ALL.filter(r=>r.type).length}/${ALL.length} · 경계 틀림 ${ALL.filter(r=>!r.summary_ok).length}<br>`+TYPES.map(t=>`${t} ${c[t][1]}/${c[t][0]}`).join(' · ')}
 function show(id){const r=ALL.find(x=>x.report_id===id);if(!r)return;CUR=id;location.hash=id;
  $('title').textContent=r.title;
- $('meta').innerHTML=`${r.report_id} · ${r.series} · ${r.pub_date} · 본편 ${r.n_pages}쪽 · 요약 ${r.summary_start}~${r.summary_end}쪽(${r.summary_chars}자) · 본문 ${r.body_start}쪽~ (${r.body_chars}자) · 압축률 ${r.compression_ratio} · 경계 검수: <b>${r.boundary_status}</b> · <a href="/boundary#${id}" target="_blank">경계 검수 열기</a><br>제안: <b>${r.auto_type}</b> (${r.auto_reason})`;
+ $('meta').innerHTML=`${r.report_id} · ${r.series} · ${r.pub_date} · 본편 ${r.n_pages}쪽 · 요약 ${r.summary_start}~${r.summary_end}쪽(${r.summary_chars}자) · 본문 ${r.body_start}쪽~ (${r.body_chars}자) · 압축률 ${r.compression_ratio} · 경계 검수: <b>${r.boundary_status}</b> · <a href="/boundary#${id}" target="_blank">경계 검수 열기</a><br>제안: <b>${r.auto_type}</b> (${r.auto_reason}) · 문서 형태: <b>${r.form||'-'}</b> · 이슈 자동 참고값: ${r.issue_sub||'-'}`;
  $('btns').innerHTML=TYPES.map((t,i)=>`<button data-t="${t}" class="${t===r.auto_type?'auto':''} ${t===r.type?'sel':''}">${i+1}. ${t}</button>`).join('')+`<button class="warn ${r.summary_ok?'':'sel'}" data-bad="1">0. 요약 경계 틀림</button>`;
  [...$('btns').children].forEach(b=>b.onclick=()=>b.dataset.bad?toggleBad():setType(b.dataset.t));
  $('note').value=r.note||'';

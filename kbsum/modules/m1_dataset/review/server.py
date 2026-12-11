@@ -13,7 +13,7 @@ from urllib.parse import parse_qs, urlparse
 from kbsum.core.config_file import ConfigError, check_keys, load_yaml
 from kbsum.core.logging import get_logger
 from kbsum.modules.m1_dataset.review.store import FIG_TYPES, STATUSES, Store
-from kbsum.modules.m1_dataset.review.types import FORMS, TYPES, auto_form, auto_type
+from kbsum.modules.m1_dataset.review.types import FORMS, TYPES, auto_form, auto_type, issue_sub
 
 log = get_logger("m1.review")
 STATIC = Path(__file__).parent / "static"
@@ -69,7 +69,7 @@ class App:
 
     def type_listing(self) -> list[dict]:
         """요약 있는 보고서(검수값 우선)의 제안 유형, 확정 유형, 요약 쪽."""
-        bnd, typ = self.store.boundaries(), self.store.types()
+        bnd, typ, frm = self.store.boundaries(), self.store.types(), self.store.forms()
         out = []
         for rid in self.order:
             r = self.recs[rid]
@@ -83,7 +83,8 @@ class App:
                         "summary_chars": r.get("summary_chars"), "body_chars": r.get("body_chars"),
                         "compression_ratio": r.get("compression_ratio"),
                         "boundary_status": bnd.get(rid, {}).get("status", "미검수"),
-                        "auto_type": at, "auto_reason": why,
+                        "auto_type": at, "auto_reason": why, "issue_sub": issue_sub(self.profile.get(rid)),
+                        "form": frm.get(rid, {}).get("form"),
                         "type": t.get("type"), "summary_ok": t.get("summary_ok", True), "note": t.get("note", "")})
         return out
 

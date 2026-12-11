@@ -15,7 +15,7 @@ FIGURE_FIELDS = ["report_id", "fig_id", "page", "type", "x0", "y0", "x1", "y1", 
 STATUSES = ["미검수", "확인", "수정", "보류"]
 FIG_TYPES = ["표", "그래프", "이미지"]
 FORM_FIELDS = ["report_id", "has_summary", "auto_has_summary", "form", "auto_form", "note", "updated_at"]
-TYPE_FIELDS = ["report_id", "type", "auto_type", "summary_ok", "note", "updated_at"]
+TYPE_FIELDS = ["report_id", "type", "type_v1", "auto_type", "summary_ok", "note", "updated_at"]
 
 
 def _load(p: Path) -> dict:
@@ -99,6 +99,7 @@ class Store:
         rec = {"type": d.get("type") if d.get("type") in allowed else None,
                "auto_type": d.get("auto_type") if d.get("auto_type") in allowed else None,
                "summary_ok": bool(d.get("summary_ok", True)),
+               "type_v1": (self.types().get(rid) or {}).get("type_v1"),
                "note": str(d.get("note") or "")[:500],
                "updated_at": datetime.now().isoformat(timespec="seconds")}
         with self.lock:
