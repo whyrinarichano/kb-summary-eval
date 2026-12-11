@@ -1,0 +1,6 @@
+# 모듈1 ⑧ 도표 정제 품질 · 유형별 대표 20건.  kbsum fig-eval --config examples/run_fig_eval_rep20.yaml
+regions: ./kb_dataset/figures/regions_yolo_rep20.json
+human: ./kb_dataset/annotations/figures.json          # /figures 에서 확정한 상자 (검수 완료 쪽만 평가)
+described: ./kb_dataset/figures/described_rep20.json   # Colab VLM 결과 (없으면 수치 점검 생략)
+out: ./kb_dataset/figures/fig_eval_rep20.json
+iou: 0.5
