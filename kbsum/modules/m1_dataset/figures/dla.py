@@ -195,7 +195,10 @@ def run_dla(dataset: Path, pdf_root: Path, out: Path, ids: Optional[list[str]], 
     recs = [r for r in json.loads(dataset.read_text(encoding="utf-8")) if not ids or r["report_id"] in ids]
     yolo = YoloDetector(model_path, conf, device, dpi) if detector == "yolo" else None
     res: dict[str, list[dict]] = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
-    for r in tqdm(recs, desc=f"DLA({detector})", unit="건"):
+    todo = [r for r in recs if r["report_id"] not in res]          # 이어하기: 이미 끝난 보고서는 건너뛴다
+    if len(todo) < len(recs):
+        log.info("이미 끝난 %d건은 건너뜁니다", len(recs) - len(todo))
+    for i, r in enumerate(tqdm(todo, desc=f"DLA({detector})", unit="건"), 1):
         rid = r["report_id"]
         doc = pymupdf.open(pdf_root / r["pdf_path"])
         lo = 1 if pages == "all" else (r.get("summary_page_start") or r.get("body_page_start") or 1)
@@ -206,6 +209,8 @@ def run_dla(dataset: Path, pdf_root: Path, out: Path, ids: Optional[list[str]], 
             regs += yolo.detect(page, rid, pno) if yolo else detect_vector(page, rid, pno)
         res[rid] = regs
         doc.close()
+        if i % 10 == 0:
+            write_json(out, res)                                    # 10건마다 중간 저장
     write_json(out, res)
     log.info("DLA(%s) %d건, 영역 %d개 → %s", detector, len(recs), sum(len(v) for v in res.values()), out)
     return res
