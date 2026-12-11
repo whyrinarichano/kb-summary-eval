@@ -53,3 +53,5 @@ examples/kb_dataset/annotations/types.json
 examples/kb_eval/**/topic*/triples_local.json
 examples/kb_eval/**/topic*/emb/
 examples/kb_eval/**/topic*/cache/
+examples/kb_dataset/annotations/forms.json
+examples/kb_dataset/annotations/backup/
