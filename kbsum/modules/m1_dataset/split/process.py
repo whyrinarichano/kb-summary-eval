@@ -13,7 +13,7 @@ from kbsum.modules.m1_dataset.split.clean import (
 )
 from kbsum.modules.m1_dataset.split.extract import Line, extract
 
-SPLIT_VERSION = "0.1"
+SPLIT_VERSION = "0.3"
 
 
 def series_of(title: str, file_name: str = "") -> str:
