@@ -20,6 +20,8 @@ dev = ["pytest>=7"]
 pdf = ["pymupdf>=1.24"]
 # 모듈1 도표 영역 탐지(DocLayout-YOLO). GPU 서버(RunPod·Colab)에서만 설치한다. vLLM 은 서버 쪽에 따로 설치
 gpu = ["doclayout-yolo", "huggingface_hub", "pillow"]
+# 주제 클러스터 비교(kNN, SNN, KG-Neighbor). 임베딩은 추론만 한다(맥에서 학습 금지)
+topic = ["scipy", "scikit-learn", "umap-learn", "sentence-transformers", "matplotlib"]
 
 [project.scripts]
 kbsum = "kbsum.cli:main"

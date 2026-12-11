@@ -14,6 +14,7 @@ BOUNDARY_FIELDS = ["report_id", "status", "has_summary", "summary_start", "summa
 FIGURE_FIELDS = ["report_id", "fig_id", "page", "type", "x0", "y0", "x1", "y1", "label", "note", "updated_at"]
 STATUSES = ["미검수", "확인", "수정", "보류"]
 FIG_TYPES = ["표", "그래프", "이미지"]
+FORM_FIELDS = ["report_id", "has_summary", "auto_has_summary", "form", "auto_form", "note", "updated_at"]
 TYPE_FIELDS = ["report_id", "type", "auto_type", "summary_ok", "note", "updated_at"]
 
 
@@ -33,6 +34,7 @@ class Store:
         root.mkdir(parents=True, exist_ok=True)
         self.lock = threading.Lock()
         self.bp, self.fp, self.tp = root / "boundary.json", root / "figures.json", root / "types.json"
+        self.mp = root / "forms.json"
 
     # ── 경계 ──
     def boundaries(self) -> dict[str, dict]:
@@ -108,4 +110,24 @@ class Store:
                 w.writeheader()
                 for k in sorted(allt):
                     w.writerow({"report_id": k, **{c: allt[k].get(c) for c in TYPE_FIELDS[1:]}})
+        return rec
+
+    # ── 요약 유무 + 문서 형태 ──
+    def forms(self) -> dict[str, dict]:
+        return _load(self.mp)
+
+    def save_form(self, rid: str, d: dict[str, Any], allowed: list[str]) -> dict:
+        rec = {"has_summary": bool(d.get("has_summary")), "auto_has_summary": bool(d.get("auto_has_summary")),
+               "form": d.get("form") if d.get("form") in allowed else None,
+               "auto_form": d.get("auto_form") if d.get("auto_form") in allowed else None,
+               "note": str(d.get("note") or "")[:500], "updated_at": datetime.now().isoformat(timespec="seconds")}
+        with self.lock:
+            allm = _load(self.mp)
+            allm[rid] = rec
+            _atomic_write(self.mp, json.dumps(allm, ensure_ascii=False, indent=1))
+            with (self.root / "forms.csv").open("w", encoding="utf-8-sig", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=FORM_FIELDS)
+                w.writeheader()
+                for k in sorted(allm):
+                    w.writerow({"report_id": k, **{c: allm[k].get(c) for c in FORM_FIELDS[1:]}})
         return rec

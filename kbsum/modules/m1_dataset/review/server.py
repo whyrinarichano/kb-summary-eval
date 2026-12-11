@@ -13,7 +13,7 @@ from urllib.parse import parse_qs, urlparse
 from kbsum.core.config_file import ConfigError, check_keys, load_yaml
 from kbsum.core.logging import get_logger
 from kbsum.modules.m1_dataset.review.store import FIG_TYPES, STATUSES, Store
-from kbsum.modules.m1_dataset.review.types import TYPES, auto_type
+from kbsum.modules.m1_dataset.review.types import FORMS, TYPES, auto_form, auto_type
 
 log = get_logger("m1.review")
 STATIC = Path(__file__).parent / "static"
@@ -34,6 +34,38 @@ class App:
         pp = dataset.parent / "profile.csv"
         import csv
         self.profile = {r["report_id"]: r for r in csv.DictReader(pp.open(encoding="utf-8-sig"))} if pp.exists() else {}
+
+    def landscape(self, rid: str) -> bool:
+        if not hasattr(self, "_land"):
+            self._land = {}
+        if rid not in self._land:
+            try:
+                d = self.doc(rid)
+                pg = d[min(1, len(d) - 1)]
+                self._land[rid] = pg.rect.width > pg.rect.height
+            except Exception:
+                self._land[rid] = False
+        return self._land[rid]
+
+    def form_listing(self) -> list[dict]:
+        """418건 전체: 요약 유무(경계 검수값 우선) + 문서 형태 제안."""
+        bnd, frm = self.store.boundaries(), self.store.forms()
+        out = []
+        for rid in self.order:
+            r = self.recs[rid]
+            if not r.get("pdf_path"):
+                continue
+            f, why = auto_form(r, self.landscape(rid))
+            m = frm.get(rid, {})
+            out.append({"report_id": rid, "title": r.get("title"), "series": r.get("series"), "pub_date": r.get("pub_date"),
+                        "n_pages": r.get("n_pages"), "pdf_creator": r.get("pdf_creator"),
+                        "summary_start": r.get("summary_page_start"), "summary_end": r.get("summary_page_end"),
+                        "body_start": r.get("body_page_start"), "auto_has_summary": bool(r.get("has_summary")),
+                        "boundary_status": bnd.get(rid, {}).get("status", "미검수"),
+                        "auto_form": f, "auto_reason": why.strip(),
+                        "done": bool(m), "has_summary": m.get("has_summary", bool(r.get("has_summary"))),
+                        "form": m.get("form"), "note": m.get("note", "")})
+        return out
 
     def type_listing(self) -> list[dict]:
         """요약 있는 보고서(검수값 우선)의 제안 유형, 확정 유형, 요약 쪽."""
@@ -147,10 +179,12 @@ def make_handler(app: App):
             try:
                 if p in ("/", "/index.html"):
                     return self._send(200, (STATIC / "index.html").read_bytes(), "text/html; charset=utf-8")
-                if p in ("/boundary", "/figures", "/types"):
+                if p in ("/boundary", "/figures", "/types", "/forms"):
                     return self._send(200, (STATIC / f"{p[1:]}.html").read_bytes(), "text/html; charset=utf-8")
                 if p == "/api/meta":
                     return self._json({"statuses": STATUSES, "fig_types": FIG_TYPES})
+                if p == "/api/forms":
+                    return self._json({"forms": FORMS, "reports": app.form_listing()})
                 if p == "/api/types":
                     return self._json({"types": TYPES, "reports": app.type_listing()})
                 if p == "/api/reports":
@@ -185,6 +219,9 @@ def make_handler(app: App):
                 m = re.fullmatch(r"/api/boundary/(\w+)", p)
                 if m and self._rid(m.group(1)):
                     return self._json(app.store.save_boundary(m.group(1), body))
+                m = re.fullmatch(r"/api/form/(\w+)", p)
+                if m and self._rid(m.group(1)):
+                    return self._json(app.store.save_form(m.group(1), body, FORMS))
                 m = re.fullmatch(r"/api/type/(\w+)", p)
                 if m and self._rid(m.group(1)):
                     return self._json(app.store.save_type(m.group(1), body, TYPES))

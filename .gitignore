@@ -49,3 +49,7 @@ examples/kb_dataset/figures/crops*/
 examples/kb_eval/**/examples_local.md
 *.zip
 examples/kb_dataset/annotations/types.json
+# 트리플·임베딩 캐시는 KB 문장을 담으므로 제외 (compare.json·per_report.csv·map_*.png 만 남김)
+examples/kb_eval/**/topic*/triples_local.json
+examples/kb_eval/**/topic*/emb/
+examples/kb_eval/**/topic*/cache/

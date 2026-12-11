@@ -26,3 +26,19 @@ def auto_type(rec: dict, profile: dict | None) -> tuple[str, str]:
         why = {"이슈 제언": "요약 끝부분에 시사점·제언 표현", "이슈 정리": "시사점 표현 없이 현황·전망 나열"}[PROFILE_TYPE[pt]]
         return PROFILE_TYPE[pt], why
     return "기타", "규칙에 걸리지 않음"
+
+
+# ── 문서 형태 (요약 유무와 함께 먼저 검수) ───────────────────────────────
+FORMS = ["리포트", "PPT 보고", "장편(책)"]
+BOOK_PAGES = 40          # 본편 40쪽 이상이면 장편 후보 (워킹맘·자영업 보고서 등)
+
+
+def auto_form(rec: dict, landscape: bool) -> tuple[str, str]:
+    creator = (rec.get("pdf_creator") or "").lower()
+    if "powerpoint" in creator or landscape:
+        return "PPT 보고", ("PowerPoint로 만든 PDF" if "powerpoint" in creator else "") + (" 가로 쪽" if landscape else "")
+    n = rec.get("n_pages") or 0
+    sp = (rec.get("summary_page_end") or 0) - (rec.get("summary_page_start") or 0) + 1 if rec.get("summary_page_start") else 0
+    if n >= BOOK_PAGES or sp >= 4:
+        return "장편(책)", f"본편 {n}쪽, 요약 {sp}쪽"
+    return "리포트", f"세로 쪽, 본편 {n}쪽"
