@@ -112,11 +112,14 @@ class App:
 
     def listing(self) -> list[dict]:
         bnd, fig = self.store.boundaries(), self.store.figures()
+        frm, typ = self.store.forms(), self.store.types()
         out = []
         for rid in self.order:
             r = self.recs[rid]
+            has = frm.get(rid, {}).get("has_summary", bool(r.get("has_summary")))   # 요약 유무 검수값 우선
             out.append({"report_id": rid, "title": r.get("title"), "series": r.get("series"), "pub_date": r.get("pub_date"),
-                        "n_pages": r.get("n_pages"), "has_summary": r.get("has_summary"),
+                        "n_pages": r.get("n_pages"), "has_summary": has,
+                        "type": typ.get(rid, {}).get("type") or (auto_type(r, self.profile.get(rid))[0] if has else None),
                         "flags": r.get("quality_flags", []),
                         "reasons": r.get("review_reasons", []),
                         "misses": self.miss_reasons(rid, bnd.get(rid)),

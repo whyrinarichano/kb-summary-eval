@@ -17,7 +17,7 @@ textarea{width:100%;height:46px;font-size:12px} .tabs button.on{background:#1F5C
 </style></head><body>
 <header>
   <a href="/">◀ 처음</a>
-  <select id="filter"><option value="all">전체</option><option value="todo">미검수</option><option value="prio">우선 검수 (애매한 미검수 + 규칙이 틀렸던 보고서)</option><option value="miss">규칙이 틀렸던 보고서만</option><option value="sum">요약 있음</option><option value="nosum">요약 없음</option><option value="flag">플래그 있음</option><option value="hold">보류</option></select>
+  <select id="filter"><option value="sumtodo">요약 있음 · 경계 미검수</option><option value="sumtodo_p">요약 있음 · 미검수 · 정기 시황</option><option value="sumtodo_i">요약 있음 · 미검수 · 이슈</option><option value="all">전체</option><option value="todo">미검수</option><option value="prio">우선 검수 (애매한 미검수 + 규칙이 틀렸던 보고서)</option><option value="miss">규칙이 틀렸던 보고서만</option><option value="sum">요약 있음</option><option value="nosum">요약 없음</option><option value="flag">플래그 있음</option><option value="hold">보류</option></select>
   <select id="pick" style="max-width:460px"></select>
   <button id="prev">◀ 이전</button><button id="next">다음 ▶</button>
   <input id="jump" placeholder="보고서 ID" size="9">
@@ -55,11 +55,11 @@ async function loadList(){
 }
 function applyFilter(){
   const f=$('filter').value;
-  VIEW=LIST.filter(x=>f==='all'||(f==='todo'&&x.status==='미검수')||(f==='sum'&&x.has_summary)||(f==='nosum'&&!x.has_summary)||(f==='flag'&&x.flags.some(g=>g!=='no_summary'))||(f==='hold'&&x.status==='보류')||(f==='prio'&&((x.status==='미검수'&&x.reasons.length>0)||x.misses.length>0))||(f==='miss'&&x.misses.length>0));
-  $('pick').innerHTML=VIEW.map(x=>`<option value="${x.report_id}">[${x.status}] ${x.report_id} ${x.pub_date||''} [${x.series||''}] ${x.title||''}${x.misses.length?' ✗':x.reasons.length?' ⚠':''}</option>`).join('');
+  VIEW=LIST.filter(x=>f==='all'||(f==='sumtodo'&&x.has_summary&&x.status==='미검수')||(f==='sumtodo_p'&&x.has_summary&&x.status==='미검수'&&x.type==='정기 시황')||(f==='sumtodo_i'&&x.has_summary&&x.status==='미검수'&&x.type==='이슈')||(f==='todo'&&x.status==='미검수')||(f==='sum'&&x.has_summary)||(f==='nosum'&&!x.has_summary)||(f==='flag'&&x.flags.some(g=>g!=='no_summary'))||(f==='hold'&&x.status==='보류')||(f==='prio'&&((x.status==='미검수'&&x.reasons.length>0)||x.misses.length>0))||(f==='miss'&&x.misses.length>0));
+  $('pick').innerHTML=VIEW.map(x=>`<option value="${x.report_id}">[${x.status}]${x.type?'['+x.type+']':''} ${x.report_id} ${x.pub_date||''} [${x.series||''}] ${x.title||''}${x.misses.length?' ✗':x.reasons.length?' ⚠':''}</option>`).join('');
   if(CUR)$('pick').value=CUR; progress();
 }
-function progress(){const done=LIST.filter(x=>x.status!=='미검수').length;$('prog').textContent=`검수 ${done}/${LIST.length} · 목록 ${VIEW.length}건`}
+function progress(){const S=LIST.filter(x=>x.has_summary),c=t=>{const a=S.filter(x=>!t||x.type===t);return `${a.filter(x=>x.status!=='미검수').length}/${a.length}`};$('prog').textContent=`요약 있음 경계 검수 ${c()} (정기 시황 ${c('정기 시황')} · 이슈 ${c('이슈')}) · 목록 ${VIEW.length}건`}
 function showPage(n){if(!n||!CUR)return;$('pdf').src=`/pdf/${CUR}?t=${Date.now()}#page=${n}&zoom=page-fit`}
 async function open_(rid){
   if(!rid)return; if(DIRTY&&!confirm('저장하지 않은 수정이 있습니다. 버리고 이동할까요?')){$('pick').value=CUR;return}
