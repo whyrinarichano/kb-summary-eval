@@ -1,0 +1,6 @@
+# 모듈1 ⑧ 도표 정제 품질.  kbsum fig-eval --config examples/run_fig_eval.yaml
+regions: ./kb_dataset/figures/regions_pilot30.json
+human: ./kb_dataset/annotations/figures.json          # 검수 화면 /figures 에서 그린 상자 (없으면 탐지 평가 생략)
+described: ./kb_dataset/figures/described_claude_pilot.json
+out: ./kb_dataset/figures/fig_eval_pilot30.json
+iou: 0.5

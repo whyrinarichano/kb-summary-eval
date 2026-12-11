@@ -427,4 +427,12 @@ def apply_override(b: Boundary, o: dict, n_pages: int) -> Boundary:
     if has:
         nb.summary_start, nb.summary_end = int(o["summary_start"]), int(o["summary_end"])
         nb.summary_heading = b.summary_heading if b.summary_start == nb.summary_start else None
+        # 사람은 쪽 번호만 준다. 요약과 본문이 같은 쪽에서 갈리고 자동 규칙도 같은 쪽을 골랐으면
+        # 규칙이 찾은 쪽 안 경계(y)를 그대로 쓴다. 안 그러면 그 쪽의 본문이 요약에 섞인다 (2000390 등 4건)
+        if (nb.summary_end == nb.body_start and b.summary_end == nb.summary_end and b.body_start == nb.body_start
+                and b.body_start_y is not None):
+            nb.summary_end_y, nb.body_start_y = b.summary_end_y, b.body_start_y
+            nb.flags.append("manual_pages_auto_y")
+        if b.summary_start == nb.summary_start and b.summary_start_y is not None:
+            nb.summary_start_y = b.summary_start_y
     return nb

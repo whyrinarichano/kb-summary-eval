@@ -42,3 +42,9 @@ examples/kb_dataset/annotations/boundary.csv
 examples/kb_dataset/annotations/figures.json
 examples/kb_dataset/annotations/figures.csv
 examples/kb_reports/.DS_Store
+# 도표 영역의 원문 글자·잘라낸 이미지·해석 결과는 KB 원문이라 커밋하지 않는다 (평가 수치 fig_eval_*.json 만 남김)
+examples/kb_dataset/figures/regions_*.json
+examples/kb_dataset/figures/described_*.json
+examples/kb_dataset/figures/crops*/
+examples/kb_eval/**/examples_local.md
+*.zip

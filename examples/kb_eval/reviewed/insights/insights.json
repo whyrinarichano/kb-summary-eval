@@ -1,0 +1,566 @@
+{
+  "n_reports": 135,
+  "q1_by_type": {
+    "이슈 정리": {
+      "n": 23,
+      "faithfulness_adj": {
+        "n": 23,
+        "mean": 0.8795,
+        "ci95": [
+          0.8518,
+          0.9052
+        ]
+      },
+      "coverage": {
+        "n": 23,
+        "mean": 0.5486,
+        "ci95": [
+          0.4839,
+          0.6114
+        ]
+      },
+      "coverage_strict": {
+        "n": 23,
+        "mean": 0.2765,
+        "ci95": [
+          0.2317,
+          0.3278
+        ]
+      },
+      "conciseness": {
+        "n": 23,
+        "mean": 0.7466,
+        "ci95": [
+          0.6908,
+          0.8041
+        ]
+      },
+      "missing_section_ratio": {
+        "n": 23,
+        "mean": 0.2173,
+        "ci95": [
+          0.1305,
+          0.3154
+        ]
+      },
+      "front_share": {
+        "n": 23,
+        "mean": 0.5492,
+        "ci95": [
+          0.4703,
+          0.634
+        ]
+      },
+      "last_section_coverage": {
+        "n": 23,
+        "mean": 0.4515,
+        "ci95": [
+          0.2934,
+          0.6188
+        ]
+      },
+      "compression_ratio": {
+        "n": 23,
+        "mean": 0.1156,
+        "ci95": [
+          0.0982,
+          0.1343
+        ]
+      }
+    },
+    "이슈 제언": {
+      "n": 36,
+      "faithfulness_adj": {
+        "n": 36,
+        "mean": 0.9135,
+        "ci95": [
+          0.8893,
+          0.9366
+        ]
+      },
+      "coverage": {
+        "n": 36,
+        "mean": 0.622,
+        "ci95": [
+          0.5558,
+          0.685
+        ]
+      },
+      "coverage_strict": {
+        "n": 36,
+        "mean": 0.3588,
+        "ci95": [
+          0.3039,
+          0.4115
+        ]
+      },
+      "conciseness": {
+        "n": 36,
+        "mean": 0.7048,
+        "ci95": [
+          0.639,
+          0.7661
+        ]
+      },
+      "missing_section_ratio": {
+        "n": 36,
+        "mean": 0.1194,
+        "ci95": [
+          0.0661,
+          0.1822
+        ]
+      },
+      "front_share": {
+        "n": 36,
+        "mean": 0.4992,
+        "ci95": [
+          0.444,
+          0.5631
+        ]
+      },
+      "last_section_coverage": {
+        "n": 36,
+        "mean": 0.5668,
+        "ci95": [
+          0.4685,
+          0.659
+        ]
+      },
+      "compression_ratio": {
+        "n": 36,
+        "mean": 0.1285,
+        "ci95": [
+          0.1061,
+          0.1545
+        ]
+      }
+    },
+    "정기 시황": {
+      "n": 76,
+      "faithfulness_adj": {
+        "n": 76,
+        "mean": 0.8867,
+        "ci95": [
+          0.8717,
+          0.901
+        ]
+      },
+      "coverage": {
+        "n": 76,
+        "mean": 0.5619,
+        "ci95": [
+          0.5113,
+          0.6134
+        ]
+      },
+      "coverage_strict": {
+        "n": 76,
+        "mean": 0.3417,
+        "ci95": [
+          0.2961,
+          0.3871
+        ]
+      },
+      "conciseness": {
+        "n": 76,
+        "mean": 0.5274,
+        "ci95": [
+          0.4959,
+          0.5614
+        ]
+      },
+      "missing_section_ratio": {
+        "n": 76,
+        "mean": 0.2452,
+        "ci95": [
+          0.1936,
+          0.2969
+        ]
+      },
+      "front_share": {
+        "n": 76,
+        "mean": 0.6775,
+        "ci95": [
+          0.6169,
+          0.7336
+        ]
+      },
+      "last_section_coverage": {
+        "n": 76,
+        "mean": 0.3016,
+        "ci95": [
+          0.2143,
+          0.3899
+        ]
+      },
+      "compression_ratio": {
+        "n": 76,
+        "mean": 0.2355,
+        "ci95": [
+          0.1925,
+          0.2801
+        ]
+      }
+    }
+  },
+  "q1_overall": {
+    "faithfulness_adj": {
+      "n": 135,
+      "mean": 0.8926,
+      "ci95": [
+        0.8813,
+        0.904
+      ]
+    },
+    "coverage": {
+      "n": 135,
+      "mean": 0.5757,
+      "ci95": [
+        0.5404,
+        0.6119
+      ]
+    },
+    "coverage_strict": {
+      "n": 135,
+      "mean": 0.3352,
+      "ci95": [
+        0.3049,
+        0.368
+      ]
+    },
+    "conciseness": {
+      "n": 135,
+      "mean": 0.6121,
+      "ci95": [
+        0.5797,
+        0.6441
+      ]
+    },
+    "missing_section_ratio": {
+      "n": 135,
+      "mean": 0.2069,
+      "ci95": [
+        0.1698,
+        0.2453
+      ]
+    },
+    "front_share": {
+      "n": 135,
+      "mean": 0.6081,
+      "ci95": [
+        0.5657,
+        0.6487
+      ]
+    },
+    "last_section_coverage": {
+      "n": 135,
+      "mean": 0.3978,
+      "ci95": [
+        0.3334,
+        0.4604
+      ]
+    },
+    "compression_ratio": {
+      "n": 135,
+      "mean": 0.1865,
+      "ci95": [
+        0.1605,
+        0.2141
+      ]
+    }
+  },
+  "q2_coverage_by_importance": {
+    "상": {
+      "n": 1008,
+      "rate": 0.624
+    },
+    "중": {
+      "n": 948,
+      "rate": 0.4747
+    },
+    "하": {
+      "n": 69,
+      "rate": 0.2464
+    }
+  },
+  "q2_coverage_by_keyfact_type": {
+    "현황": {
+      "n": 923,
+      "rate": 0.6425
+    },
+    "전망": {
+      "n": 614,
+      "rate": 0.4235
+    },
+    "시사점": {
+      "n": 257,
+      "rate": 0.4864
+    },
+    "원인": {
+      "n": 197,
+      "rate": 0.5787
+    },
+    "기타": {
+      "n": 34,
+      "rate": 0.1176
+    }
+  },
+  "q2_coverage_by_position": {
+    "앞 1/3": {
+      "n": 940,
+      "rate": 0.6404
+    },
+    "중간 1/3": {
+      "n": 547,
+      "rate": 0.5503
+    },
+    "뒤 1/3": {
+      "n": 538,
+      "rate": 0.3587
+    }
+  },
+  "q2_coverage_by_position_type": {
+    "정기 시황": {
+      "앞 1/3": {
+        "n": 552,
+        "rate": 0.6793
+      },
+      "중간 1/3": {
+        "n": 285,
+        "rate": 0.5088
+      },
+      "뒤 1/3": {
+        "n": 273,
+        "rate": 0.1465
+      }
+    },
+    "이슈 정리": {
+      "앞 1/3": {
+        "n": 162,
+        "rate": 0.5741
+      },
+      "중간 1/3": {
+        "n": 99,
+        "rate": 0.5051
+      },
+      "뒤 1/3": {
+        "n": 84,
+        "rate": 0.5238
+      }
+    },
+    "이슈 제언": {
+      "앞 1/3": {
+        "n": 226,
+        "rate": 0.5929
+      },
+      "중간 1/3": {
+        "n": 163,
+        "rate": 0.6503
+      },
+      "뒤 1/3": {
+        "n": 181,
+        "rate": 0.6022
+      }
+    }
+  },
+  "q2_detail_missing_among_covered": {
+    "n": 1096,
+    "rate": 0.4325
+  },
+  "q3_facts": {
+    "n_facts": 5519,
+    "n_unsupported": 713,
+    "unsupported_rate": 0.1292
+  },
+  "q3_error_types": {
+    "본문에 없음": 432,
+    "시점·범위": 100,
+    "왜곡·과장": 93,
+    "수치": 58,
+    "단정·확실성": 30
+  },
+  "q3_error_types_by_type": {
+    "정기 시황": {
+      "본문에 없음": 282,
+      "시점·범위": 83,
+      "왜곡·과장": 54,
+      "수치": 44,
+      "단정·확실성": 17
+    },
+    "이슈 정리": {
+      "본문에 없음": 56,
+      "왜곡·과장": 16,
+      "시점·범위": 9,
+      "단정·확실성": 6,
+      "수치": 3
+    },
+    "이슈 제언": {
+      "본문에 없음": 94,
+      "왜곡·과장": 23,
+      "수치": 11,
+      "시점·범위": 8,
+      "단정·확실성": 7
+    }
+  },
+  "q3_not_in_body_causes": {
+    "수치 없는 서술": 188,
+    "수치가 본문에 있음(판정 재확인 대상)": 99,
+    "도표에만 있는 수치": 91,
+    "수치가 어디에도 없음(오류 후보)": 54
+  },
+  "q4_spearman": {
+    "summary_chars": {
+      "coverage": 0.375,
+      "faithfulness_adj": -0.175,
+      "conciseness": -0.224
+    },
+    "body_chars": {
+      "coverage": -0.638,
+      "faithfulness_adj": 0.276,
+      "conciseness": -0.315
+    },
+    "compression_ratio": {
+      "coverage": 0.784,
+      "faithfulness_adj": -0.307,
+      "conciseness": 0.19
+    },
+    "extractive_ratio": {
+      "coverage": 0.338,
+      "faithfulness_adj": 0.124,
+      "conciseness": 0.127
+    },
+    "num_per_100c": {
+      "coverage": -0.159,
+      "faithfulness_adj": -0.099,
+      "conciseness": -0.58
+    },
+    "n_top_items": {
+      "coverage": -0.047,
+      "faithfulness_adj": 0.174,
+      "conciseness": 0.06
+    }
+  },
+  "q4_by_relation_type": {
+    "abstractive": {
+      "n": 69,
+      "coverage": 0.5152,
+      "faithfulness_adj": 0.8875
+    },
+    "mixed": {
+      "n": 44,
+      "coverage": 0.6261,
+      "faithfulness_adj": 0.8898
+    },
+    "extractive": {
+      "n": 9,
+      "coverage": 0.6938,
+      "faithfulness_adj": 0.9338
+    },
+    "unmeasured": {
+      "n": 13,
+      "coverage": 0.6445,
+      "faithfulness_adj": 0.9008
+    }
+  },
+  "q4_by_format_type": {
+    "labeled": {
+      "n": 64,
+      "coverage": 0.5322,
+      "faithfulness_adj": 0.894
+    },
+    "bullet": {
+      "n": 70,
+      "coverage": 0.6131,
+      "faithfulness_adj": 0.8916
+    }
+  },
+  "q4_by_series": {
+    "주택·부동산시장리뷰": {
+      "n": 73,
+      "coverage": 0.5609,
+      "faithfulness_adj": 0.8879
+    },
+    "일반": {
+      "n": 45,
+      "coverage": 0.5696,
+      "faithfulness_adj": 0.8951
+    },
+    "FOCUS ISSUE": {
+      "n": 4,
+      "coverage": 0.6798,
+      "faithfulness_adj": 0.9022
+    },
+    "지식비타민": {
+      "n": 8,
+      "coverage": 0.6535,
+      "faithfulness_adj": 0.928
+    },
+    "상업용부동산리뷰": {
+      "n": 3,
+      "coverage": 0.5877,
+      "faithfulness_adj": 0.856
+    }
+  },
+  "q4_by_year": {
+    "2015": {
+      "n": 13,
+      "coverage": 0.4065,
+      "faithfulness_adj": 0.9041
+    },
+    "2016": {
+      "n": 15,
+      "coverage": 0.4624,
+      "faithfulness_adj": 0.887
+    },
+    "2017": {
+      "n": 1,
+      "coverage": 0.7333,
+      "faithfulness_adj": 0.8929
+    },
+    "2018": {
+      "n": 11,
+      "coverage": 0.457,
+      "faithfulness_adj": 0.9178
+    },
+    "2019": {
+      "n": 23,
+      "coverage": 0.5104,
+      "faithfulness_adj": 0.9178
+    },
+    "2020": {
+      "n": 9,
+      "coverage": 0.4506,
+      "faithfulness_adj": 0.9147
+    },
+    "2021": {
+      "n": 1,
+      "coverage": 0.6,
+      "faithfulness_adj": 0.9155
+    },
+    "2022": {
+      "n": 4,
+      "coverage": 0.591,
+      "faithfulness_adj": 0.901
+    },
+    "2023": {
+      "n": 24,
+      "coverage": 0.6094,
+      "faithfulness_adj": 0.8728
+    },
+    "2024": {
+      "n": 17,
+      "coverage": 0.6889,
+      "faithfulness_adj": 0.9043
+    },
+    "2025": {
+      "n": 9,
+      "coverage": 0.8383,
+      "faithfulness_adj": 0.8408
+    },
+    "2026": {
+      "n": 8,
+      "coverage": 0.8868,
+      "faithfulness_adj": 0.838
+    }
+  }
+}

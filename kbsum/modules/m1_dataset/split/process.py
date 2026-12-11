@@ -106,7 +106,7 @@ def process_pdf(path: Path, meta: dict[str, Any], override: Optional[dict] = Non
         summary_text = _drop_trailing_chart_titles(summary_text, s_cls)
     body_start = (b.body_start, b.body_start_y if b.body_start_y is not None else -1.0)
     body_lines = [L for L in _select(pages, body_start, ref) if L.page not in b.toc_pages]
-    if b.method == "manual" and b.has_summary:   # 본문 범위가 요약 쪽과 겹치면 요약 쪽은 뺀다
+    if b.method == "manual" and b.has_summary and b.body_start_y is None:   # 본문 범위가 요약 쪽과 겹치면 요약 쪽은 뺀다
         body_lines = [L for L in body_lines if not (b.summary_start <= L.page <= b.summary_end)]
     if b.pre_body_start and b.summary_start and b.pre_body_start < b.summary_start:
         pre = [L for L in _select(pages, (b.pre_body_start, -1.0), (b.summary_start, -1.0))

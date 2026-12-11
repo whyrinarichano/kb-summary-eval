@@ -1,0 +1,469 @@
+{
+  "n_target": 135,
+  "n_done": 135,
+  "n_failed": 0,
+  "failed": [],
+  "judge_model": [
+    "claude-sonnet-5-5"
+  ],
+  "prompt_version": "0.2",
+  "elapsed_s": 92.0,
+  "cost_usd_this_run": 2.194,
+  "overall": {
+    "faithfulness": {
+      "n": 135,
+      "mean": 0.8787,
+      "median": 0.8837,
+      "ci95_mean": [
+        0.8658,
+        0.8911
+      ]
+    },
+    "faithfulness_adj": {
+      "n": 135,
+      "mean": 0.8926,
+      "median": 0.8929,
+      "ci95_mean": [
+        0.8813,
+        0.904
+      ]
+    },
+    "coverage": {
+      "n": 135,
+      "mean": 0.5757,
+      "median": 0.6,
+      "ci95_mean": [
+        0.5404,
+        0.6119
+      ]
+    },
+    "coverage_weighted": {
+      "n": 135,
+      "mean": 0.5931,
+      "median": 0.6111,
+      "ci95_mean": [
+        0.5569,
+        0.6293
+      ]
+    },
+    "coverage_strict": {
+      "n": 135,
+      "mean": 0.3352,
+      "median": 0.3,
+      "ci95_mean": [
+        0.3049,
+        0.368
+      ]
+    },
+    "conciseness": {
+      "n": 135,
+      "mean": 0.6121,
+      "median": 0.6,
+      "ci95_mean": [
+        0.5797,
+        0.6441
+      ]
+    },
+    "compression_ratio": {
+      "n": 135,
+      "mean": 0.1865,
+      "median": 0.1063,
+      "ci95_mean": [
+        0.1605,
+        0.2141
+      ]
+    },
+    "missing_section_ratio": {
+      "n": 135,
+      "mean": 0.2069,
+      "median": 0.2,
+      "ci95_mean": [
+        0.1698,
+        0.2453
+      ]
+    },
+    "balance_entropy": {
+      "n": 133,
+      "mean": 0.7547,
+      "median": 0.849,
+      "ci95_mean": [
+        0.7085,
+        0.7974
+      ]
+    },
+    "js_distance": {
+      "n": 135,
+      "mean": 0.3006,
+      "median": 0.3012,
+      "ci95_mean": [
+        0.2744,
+        0.3282
+      ]
+    },
+    "front_share": {
+      "n": 135,
+      "mean": 0.6081,
+      "median": 0.5652,
+      "ci95_mean": [
+        0.5657,
+        0.6487
+      ]
+    },
+    "last_section_coverage": {
+      "n": 135,
+      "mean": 0.3978,
+      "median": 0.4,
+      "ci95_mean": [
+        0.3334,
+        0.4604
+      ]
+    }
+  },
+  "by_summary_type": {
+    "periodic_brief": {
+      "n": 76,
+      "faithfulness": {
+        "n": 76,
+        "mean": 0.8695,
+        "median": 0.8737,
+        "ci95_mean": [
+          0.8535,
+          0.8849
+        ]
+      },
+      "faithfulness_adj": {
+        "n": 76,
+        "mean": 0.8867,
+        "median": 0.8849,
+        "ci95_mean": [
+          0.8717,
+          0.901
+        ]
+      },
+      "coverage": {
+        "n": 76,
+        "mean": 0.5619,
+        "median": 0.5131,
+        "ci95_mean": [
+          0.5113,
+          0.6134
+        ]
+      },
+      "coverage_weighted": {
+        "n": 76,
+        "mean": 0.5701,
+        "median": 0.5369,
+        "ci95_mean": [
+          0.518,
+          0.6236
+        ]
+      },
+      "coverage_strict": {
+        "n": 76,
+        "mean": 0.3417,
+        "median": 0.2833,
+        "ci95_mean": [
+          0.2961,
+          0.3871
+        ]
+      },
+      "conciseness": {
+        "n": 76,
+        "mean": 0.5274,
+        "median": 0.5251,
+        "ci95_mean": [
+          0.4959,
+          0.5614
+        ]
+      },
+      "compression_ratio": {
+        "n": 76,
+        "mean": 0.2355,
+        "median": 0.0961,
+        "ci95_mean": [
+          0.1925,
+          0.2801
+        ]
+      },
+      "missing_section_ratio": {
+        "n": 76,
+        "mean": 0.2452,
+        "median": 0.3333,
+        "ci95_mean": [
+          0.1936,
+          0.2969
+        ]
+      },
+      "balance_entropy": {
+        "n": 75,
+        "mean": 0.656,
+        "median": 0.6268,
+        "ci95_mean": [
+          0.5885,
+          0.7209
+        ]
+      },
+      "js_distance": {
+        "n": 76,
+        "mean": 0.3298,
+        "median": 0.3515,
+        "ci95_mean": [
+          0.2914,
+          0.3643
+        ]
+      },
+      "front_share": {
+        "n": 76,
+        "mean": 0.6775,
+        "median": 0.6666,
+        "ci95_mean": [
+          0.6169,
+          0.7336
+        ]
+      },
+      "last_section_coverage": {
+        "n": 76,
+        "mean": 0.3016,
+        "median": 0.0,
+        "ci95_mean": [
+          0.2143,
+          0.3899
+        ]
+      }
+    },
+    "issue_digest": {
+      "n": 23,
+      "faithfulness": {
+        "n": 23,
+        "mean": 0.8687,
+        "median": 0.8571,
+        "ci95_mean": [
+          0.8382,
+          0.896
+        ]
+      },
+      "faithfulness_adj": {
+        "n": 23,
+        "mean": 0.8795,
+        "median": 0.8738,
+        "ci95_mean": [
+          0.8518,
+          0.9052
+        ]
+      },
+      "coverage": {
+        "n": 23,
+        "mean": 0.5486,
+        "median": 0.5333,
+        "ci95_mean": [
+          0.4839,
+          0.6114
+        ]
+      },
+      "coverage_weighted": {
+        "n": 23,
+        "mean": 0.5771,
+        "median": 0.5882,
+        "ci95_mean": [
+          0.5156,
+          0.6344
+        ]
+      },
+      "coverage_strict": {
+        "n": 23,
+        "mean": 0.2765,
+        "median": 0.2667,
+        "ci95_mean": [
+          0.2317,
+          0.3278
+        ]
+      },
+      "conciseness": {
+        "n": 23,
+        "mean": 0.7466,
+        "median": 0.75,
+        "ci95_mean": [
+          0.6908,
+          0.8041
+        ]
+      },
+      "compression_ratio": {
+        "n": 23,
+        "mean": 0.1156,
+        "median": 0.1146,
+        "ci95_mean": [
+          0.0982,
+          0.1343
+        ]
+      },
+      "missing_section_ratio": {
+        "n": 23,
+        "mean": 0.2173,
+        "median": 0.2222,
+        "ci95_mean": [
+          0.1305,
+          0.3154
+        ]
+      },
+      "balance_entropy": {
+        "n": 22,
+        "mean": 0.8646,
+        "median": 0.8972,
+        "ci95_mean": [
+          0.8069,
+          0.9133
+        ]
+      },
+      "js_distance": {
+        "n": 23,
+        "mean": 0.2757,
+        "median": 0.2797,
+        "ci95_mean": [
+          0.2166,
+          0.3352
+        ]
+      },
+      "front_share": {
+        "n": 23,
+        "mean": 0.5492,
+        "median": 0.5,
+        "ci95_mean": [
+          0.4703,
+          0.634
+        ]
+      },
+      "last_section_coverage": {
+        "n": 23,
+        "mean": 0.4515,
+        "median": 0.5,
+        "ci95_mean": [
+          0.2934,
+          0.6188
+        ]
+      }
+    },
+    "issue_insight": {
+      "n": 36,
+      "faithfulness": {
+        "n": 36,
+        "mean": 0.9044,
+        "median": 0.9302,
+        "ci95_mean": [
+          0.8777,
+          0.9305
+        ]
+      },
+      "faithfulness_adj": {
+        "n": 36,
+        "mean": 0.9135,
+        "median": 0.9361,
+        "ci95_mean": [
+          0.8893,
+          0.9366
+        ]
+      },
+      "coverage": {
+        "n": 36,
+        "mean": 0.622,
+        "median": 0.6215,
+        "ci95_mean": [
+          0.5558,
+          0.685
+        ]
+      },
+      "coverage_weighted": {
+        "n": 36,
+        "mean": 0.6516,
+        "median": 0.6667,
+        "ci95_mean": [
+          0.5872,
+          0.7105
+        ]
+      },
+      "coverage_strict": {
+        "n": 36,
+        "mean": 0.3588,
+        "median": 0.3535,
+        "ci95_mean": [
+          0.3039,
+          0.4115
+        ]
+      },
+      "conciseness": {
+        "n": 36,
+        "mean": 0.7048,
+        "median": 0.756,
+        "ci95_mean": [
+          0.639,
+          0.7661
+        ]
+      },
+      "compression_ratio": {
+        "n": 36,
+        "mean": 0.1285,
+        "median": 0.1098,
+        "ci95_mean": [
+          0.1061,
+          0.1545
+        ]
+      },
+      "missing_section_ratio": {
+        "n": 36,
+        "mean": 0.1194,
+        "median": 0.0,
+        "ci95_mean": [
+          0.0661,
+          0.1822
+        ]
+      },
+      "balance_entropy": {
+        "n": 36,
+        "mean": 0.8934,
+        "median": 0.9335,
+        "ci95_mean": [
+          0.8493,
+          0.9326
+        ]
+      },
+      "js_distance": {
+        "n": 36,
+        "mean": 0.255,
+        "median": 0.2228,
+        "ci95_mean": [
+          0.2121,
+          0.3019
+        ]
+      },
+      "front_share": {
+        "n": 36,
+        "mean": 0.4992,
+        "median": 0.4564,
+        "ci95_mean": [
+          0.444,
+          0.5631
+        ]
+      },
+      "last_section_coverage": {
+        "n": 36,
+        "mean": 0.5668,
+        "median": 0.6667,
+        "ci95_mean": [
+          0.4685,
+          0.659
+        ]
+      }
+    }
+  },
+  "error_types_total": {
+    "시점·범위": 100,
+    "본문에 없음": 432,
+    "수치": 58,
+    "단정·확실성": 30,
+    "왜곡·과장": 93
+  },
+  "chart_backed_total": 91,
+  "section_mode": {
+    "heading": 73,
+    "thirds": 62
+  }
+}

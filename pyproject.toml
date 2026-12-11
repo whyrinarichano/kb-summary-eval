@@ -18,6 +18,8 @@ dependencies = [
 dev = ["pytest>=7"]
 # 모듈1 분리·정제 단계에서 PDF 텍스트와 레이아웃을 읽는다.
 pdf = ["pymupdf>=1.24"]
+# 모듈1 도표 영역 탐지(DocLayout-YOLO). GPU 서버(RunPod·Colab)에서만 설치한다. vLLM 은 서버 쪽에 따로 설치
+gpu = ["doclayout-yolo", "huggingface_hub", "pillow"]
 
 [project.scripts]
 kbsum = "kbsum.cli:main"

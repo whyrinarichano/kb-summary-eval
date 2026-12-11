@@ -45,8 +45,20 @@ def build_parser() -> argparse.ArgumentParser:
     fg = sub.add_parser("figures", help="표시한 표·그래프·이미지를 LLM으로 해석 (모듈1)")
     fg.add_argument("--config", type=Path, required=True, metavar="경로")
 
+    dl = sub.add_parser("dla", help="도표 영역 탐지: vector(GPU 없음) / yolo(DocLayout-YOLO) (모듈1)")
+    dl.add_argument("--config", type=Path, required=True, metavar="경로")
+
+    vl = sub.add_parser("figures-vlm", help="탐지 영역을 VLM으로 해석: openai(vLLM 서버) / claude (모듈1)")
+    vl.add_argument("--config", type=Path, required=True, metavar="경로")
+
+    fe = sub.add_parser("fig-eval", help="도표 정제 품질: 탐지 P/R(사람 상자 대비), 수치 정확도(PDF 글자층 대비) (모듈1)")
+    fe.add_argument("--config", type=Path, required=True, metavar="경로")
+
     ev = sub.add_parser("eval", help="요약 평가: 사실 정합성, 핵심 커버리지, 간결성, 정보 쏠림 (모듈2)")
     ev.add_argument("--config", type=Path, required=True, metavar="경로")
+
+    ins = sub.add_parser("insights", help="평가 결과에서 인사이트 수치 뽑기 (모듈3)")
+    ins.add_argument("--config", type=Path, required=True, metavar="경로")
 
     rp = sub.add_parser("report", help="결과 리포트 (모듈3, 예정)")
     rp.add_argument("--config", type=Path, required=True, metavar="경로")
@@ -74,6 +86,18 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         if args.command == "profile":
             from kbsum.modules.m1_dataset.profile.run import profile_from_config
             return profile_from_config(args.config)
+        if args.command == "dla":
+            from kbsum.modules.m1_dataset.figures.dla import dla_from_config
+            return dla_from_config(args.config)
+        if args.command == "figures-vlm":
+            from kbsum.modules.m1_dataset.figures.vlm import vlm_from_config
+            return vlm_from_config(args.config)
+        if args.command == "fig-eval":
+            from kbsum.modules.m1_dataset.figures.fig_eval import fig_eval_from_config
+            return fig_eval_from_config(args.config)
+        if args.command == "insights":
+            from kbsum.modules.m3_report.insights import insights_from_config
+            return insights_from_config(args.config)
         if args.command == "split-eval":
             from kbsum.modules.m1_dataset.split.evaluate import split_eval_from_config
             return split_eval_from_config(args.config)

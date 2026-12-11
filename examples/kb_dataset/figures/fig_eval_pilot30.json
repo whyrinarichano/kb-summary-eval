@@ -1,0 +1,16 @@
+{
+  "n_reports": 26,
+  "n_regions": 30,
+  "regions_with_text_numbers": 20,
+  "values": {
+    "regions_described": 30,
+    "regions_with_text_numbers": 20,
+    "regions_image_only": 10,
+    "n_values": 425,
+    "approx_share": 0.8776,
+    "exact_claimed_values_in_text_regions": 21,
+    "value_precision": 1.0,
+    "value_recall": 0.0602,
+    "note": "precision = VLM 이 정확한 값이라고 낸 수치(약·근사치 표시 제외) 중 영역 글자층에 있는 비율. recall 의 분모(글자층 수치)에는 축 눈금·날짜가 섞여 있어 하한값으로만 본다. 글자층 수치 3개 미만 영역은 이미지 차트로 보고 제외"
+  }
+}

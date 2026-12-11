@@ -11,16 +11,18 @@
     "no_summary": 105,
     "no_cover": 58,
     "lead_box": 4,
+    "manual_pages_auto_y": 15,
     "spacing_lost": 30,
     "multi_page_summary": 3,
     "from_powerpoint": 18,
     "multi_pdf_attachment": 5,
     "separate_summary_pdf": 2,
     "in_page_split": 11,
+    "ratio_outlier": 16,
     "broken_glyphs": 10,
     "summary_continued": 17,
     "unheaded_lead": 2,
-    "ratio_outlier": 16,
+    "short_summary": 1,
     "heading_variant": 19,
     "no_heading": 1
   },
@@ -36,13 +38,13 @@
     "상업용부동산리뷰": 3
   },
   "summary_chars": {
-    "min": 309,
+    "min": 160,
     "median": 897,
     "max": 7437
   },
   "compression_ratio": {
     "min": 0.0252,
-    "median": 0.1285,
+    "median": 0.1283,
     "max": 0.5873
   },
   "auto_vs_human": {

@@ -126,6 +126,15 @@ kbsum split --config examples/run_split_all.yaml   # 검수 경계(상태 확인
 # 분리 규칙 정확도: 검수 정답(쪽 범위) vs 자동 규칙. dev(규칙을 만들 때 본 135건)와 test(이후 검수분)를 나눠 센다
 kbsum split-eval --config examples/run_split_eval.yaml   # → kb_dataset/split_eval/split_eval.json, .csv
 
+# 도표 정제(모듈1): 영역 탐지 → 해석 → 품질 측정. 계획과 GPU 선택은 00기획 밖 01기술조사/모듈1/모듈1_도표정제_실행계획.md
+kbsum dla --config examples/run_dla_vector.yaml          # 기준선(GPU 없음)
+kbsum dla --config examples/run_dla_yolo.yaml            # DocLayout-YOLO (GPU: remote/gpu_dla.sh, remote/colab_dla_pilot.ipynb)
+kbsum figures-vlm --config examples/run_figures_vlm.yaml # vLLM 서버(remote/runpod_vllm.sh)의 오픈 VLM
+kbsum fig-eval --config examples/run_fig_eval.yaml       # 탐지 P/R(사람 상자), 확정값 vs PDF 글자층
+
+# 인사이트(모듈3): 평가 결과를 유형·위치·사실 종류·오류 원인으로 분해
+kbsum insights --config examples/run_insights_reviewed.yaml
+
 # 평가(모듈2): 파일럿 3건 → 전수 305건. claude CLI 로그인 필요. 응답 캐시로 중단 후 이어서 실행
 kbsum eval --config examples/run_eval_pilot.yaml
 kbsum eval --config examples/run_eval_all.yaml
@@ -194,7 +203,7 @@ references_text, n_figures, n_tables, n_removed, split_method, split_version, qu
 ### 4-7. 테스트
 
 ```bash
-pytest -q        # 39개
+pytest -q        # 43개
 ```
 
 - 수집 5개: 목록 파싱(9건, 마지막 쪽 5건), 총 건수 419, 마지막 페이지 47, `fileSn=1` 첨부, 2015년 상세 페이지

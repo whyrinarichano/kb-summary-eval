@@ -17,14 +17,14 @@
 1003227,2016-02-15,2016,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2016.2월호,market_summary_box,1,893,9544,0.0936,23,7,16,2,1.0,5.71,0,5,11,0.857,0.1521,0.783,0.0,manual_boundary,periodic,periodic_brief,abstractive,labeled
 1003243,2016-03-11,2016,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2016.3월호,market_summary_box,1,763,11075,0.0689,22,7,15,2,1.0,5.24,1,1,15,0.857,0.185,0.636,0.0,manual_boundary,periodic,periodic_brief,abstractive,labeled
 1003261,2016-04-14,2016,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2016.4월호,market_summary_box,1,705,8110,0.0869,21,7,14,2,1.0,6.81,0,3,16,0.857,0.2143,0.667,0.0,manual_boundary,periodic,periodic_brief,abstractive,labeled
-1003262,2016-04-14,2016,FOCUS ISSUE,부동산,"임대주택 주거비 부담, 어떻게 줄여야 하나",no_heading,1,788,2548,0.3093,17,3,14,2,0.0,2.28,1,1,5,0.333,0.0358,0.438,0.125,lead_box;manual_boundary;no_cover,issue,issue_insight,abstractive,bullet
+1003262,2016-04-14,2016,FOCUS ISSUE,부동산,"임대주택 주거비 부담, 어떻게 줄여야 하나",no_heading,1,556,2775,0.2004,11,11,0,1,0.0,2.7,3,1,6,0.091,0.0653,0.455,0.182,lead_box;manual_boundary;manual_pages_auto_y;no_cover,issue,issue_insight,abstractive,bullet
 1003285,2016-05-11,2016,일반,고객/디지털,[2016년 1분기] KB SOHO 분기보고서,executive_summary,1,644,4548,0.1416,10,2,8,2,0.0,3.26,0,0,5,1.0,0.2842,0.7,0.0,manual_boundary,issue,issue_digest,mixed,bullet
 1003287,2016-05-12,2016,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2016.5월호,market_summary_box,1,716,10391,0.0689,21,7,14,2,1.0,6.28,0,7,17,0.857,0.1978,0.762,0.0,manual_boundary,periodic,periodic_brief,abstractive,labeled
-1003288,2016-05-12,2016,FOCUS ISSUE,부동산,최근 주택경매시장 동향 및 주요 특징 분석,no_heading,1,807,4867,0.1658,16,3,13,2,0.0,2.97,0,3,6,0.333,0.0597,0.615,0.154,lead_box;manual_boundary;no_cover,issue,issue_digest,abstractive,bullet
+1003288,2016-05-12,2016,FOCUS ISSUE,부동산,최근 주택경매시장 동향 및 주요 특징 분석,no_heading,1,542,5099,0.1063,10,10,0,1,0.0,1.48,4,3,7,0.5,0.1484,0.6,0.2,lead_box;manual_boundary;manual_pages_auto_y;no_cover,issue,issue_insight,abstractive,bullet
 1003303,2016-06-14,2016,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2016.6월호,market_summary_box,1,769,10599,0.0726,20,7,13,2,1.0,6.11,1,1,16,0.857,0.1259,0.7,0.0,manual_boundary,periodic,periodic_brief,abstractive,labeled
-1003304,2016-06-14,2016,FOCUS ISSUE,부동산,종합부동산서비스 개념 및 발전 방향 점검,no_heading,1,781,4709,0.1659,19,3,16,2,0.0,0.38,4,3,5,0.333,0.1247,0.235,0.059,lead_box;manual_boundary;no_cover,issue,issue_insight,abstractive,bullet
+1003304,2016-06-14,2016,FOCUS ISSUE,부동산,종합부동산서비스 개념 및 발전 방향 점검,no_heading,1,631,4816,0.131,13,10,3,2,0.0,0.16,2,3,6,0.0,0.1611,0.333,0.083,lead_box;manual_boundary;manual_pages_auto_y;no_cover,issue,issue_insight,abstractive,bullet
 1003319,2016-07-12,2016,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2016.7월호,market_summary_box,1,824,13165,0.0626,20,7,13,2,1.0,4.0,0,5,13,0.857,0.1952,0.75,0.0,manual_boundary,periodic,periodic_brief,abstractive,labeled
-1003320,2016-07-12,2016,FOCUS ISSUE,부동산,오피스 시장 동향과 하반기 전망,no_heading,1,748,7435,0.1006,18,3,15,2,0.0,0.8,0,4,2,0.0,0.0763,0.429,0.071,lead_box;manual_boundary;no_cover,issue,issue_digest,abstractive,bullet
+1003320,2016-07-12,2016,FOCUS ISSUE,부동산,오피스 시장 동향과 하반기 전망,no_heading,1,569,7569,0.0752,11,11,0,1,0.0,0.35,0,3,3,0.182,0.1028,0.364,0.091,lead_box;manual_boundary;manual_pages_auto_y;no_cover,issue,issue_digest,abstractive,bullet
 1003336,2016-08-12,2016,주택·부동산시장리뷰,부동산,KB 부동산시장 리뷰 - 2016.8월호,market_summary_box,1,855,9598,0.0891,21,7,14,2,1.0,4.44,0,3,15,0.857,0.3161,0.762,0.0,manual_boundary,periodic,periodic_brief,mixed,labeled
 1003340,2016-08-23,2016,일반,고객/디지털,[2016년 2분기] KB SOHO 분기보고서,executive_summary,1,693,4925,0.1407,11,2,9,2,0.0,2.89,0,0,5,1.0,0.293,0.636,0.0,manual_boundary,issue,issue_digest,mixed,bullet
 1003428,2017-06-13,2017,일반,산업일반,폐기물 산업 현황 및 주요 업체 점검,executive_summary,1,704,8333,0.0845,14,4,10,2,0.0,0.57,0,2,6,0.25,0.2715,0.214,0.0,manual_boundary,issue,issue_digest,mixed,bullet
@@ -66,7 +66,7 @@
 2000030,2020-02-14,2020,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2020-2호,market_summary_box,1,767,11768,0.0652,22,2,20,2,1.0,4.56,0,7,18,0.0,0.4913,0.7,0.0,manual_boundary,periodic,periodic_brief,mixed,labeled
 2000032,2020-02-18,2020,일반,글로벌,인도 2020~21 회계연도 연방예산안의 경제 및 금융업 영향,executive_summary,1,613,6594,0.093,10,10,0,1,0.7,0.33,0,11,3,0.2,0.6239,0.2,0.0,manual_boundary,issue,issue_digest,extractive,labeled
 2000077,2020-03-13,2020,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2020-3호,market_summary_box,1,801,7219,0.111,21,2,19,2,1.0,4.87,0,5,16,0.0,0.3045,0.684,0.0,manual_boundary,periodic,periodic_brief,mixed,labeled
-2000104,2020-03-31,2020,일반,거시/경제,북한의 코로나19 동향과 남북보건협력 전망,yoyak,1,683,7724,0.0884,14,5,9,3,0.0,3.07,0,1,3,0.2,0.0095,0.308,0.0,in_page_split;manual_boundary,issue,issue_digest,abstractive,bullet
+2000104,2020-03-31,2020,일반,거시/경제,북한의 코로나19 동향과 남북보건협력 전망,yoyak,1,236,8058,0.0293,5,5,0,1,0.0,2.54,2,1,4,0.2,0.0138,0.8,0.0,in_page_split;manual_boundary;manual_pages_auto_y;ratio_outlier,issue,issue_insight,abstractive,bullet
 2000120,2020-04-01,2020,일반,산업일반,스마트 모빌리티 선구자 다임러(벤츠) 파이낸셜의 변신,executive_summary,1,770,5589,0.1378,16,14,2,2,0.0,0.52,8,3,5,0.0,0.5584,0.438,0.062,manual_boundary,issue,issue_insight,extractive,bullet
 2000102,2020-04-14,2020,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2020-4호,market_summary_box,1,832,3906,0.213,26,2,24,2,1.0,4.45,0,7,12,0.0,0.4609,0.708,0.0,,periodic,periodic_brief,mixed,labeled
 2000105,2020-05-15,2020,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2020-5호,market_summary_box,1,800,3822,0.2093,27,2,25,2,1.0,3.62,0,5,12,0.0,0.4687,0.72,0.0,,periodic,periodic_brief,mixed,labeled
@@ -79,9 +79,9 @@
 2000112,2020-10-14,2020,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2020-10호,market_summary_box,1,781,4186,0.1866,25,2,23,2,1.0,2.18,0,3,13,0.5,0.3436,0.739,0.0,,periodic,periodic_brief,mixed,labeled
 2000113,2020-10-19,2020,일반,부동산,KB자영업 분석 보고서_국내 베이커리 시장 동향과 소비트랜드 변화,executive_summary,1,725,3768,0.1924,12,12,0,1,0.0,2.76,2,1,4,0.167,0.1915,0.417,0.0,,issue,issue_insight,abstractive,bullet
 2000115,2020-11-13,2020,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2020-11호,market_summary_box,1,806,9728,0.0829,25,2,23,2,1.0,2.85,0,4,19,0.0,0.5102,0.826,0.0,,periodic,periodic_brief,extractive,labeled
-2000127,2020-11-27,2020,일반,거시/경제,북한주민의 전화돈 활용사례 연구,yoyak,1,796,12565,0.0634,12,6,6,3,0.0,1.88,0,2,0,0.0,0.0159,0.75,0.0,in_page_split;manual_boundary,issue,issue_digest,abstractive,bullet
+2000127,2020-11-27,2020,일반,거시/경제,북한주민의 전화돈 활용사례 연구,yoyak,1,515,12846,0.0401,7,6,1,2,0.0,0.39,0,2,0,0.0,0.0184,0.857,0.0,in_page_split;manual_boundary;manual_pages_auto_y,issue,issue_digest,abstractive,bullet
 2000117,2020-11-29,2020,일반,산업일반,KB자영업 분석 보고서_미용실 현황 및 시장여건 분석,executive_summary,1,605,3160,0.1915,10,10,0,1,0.0,3.14,0,1,4,0.0,0.578,0.2,0.0,,issue,issue_digest,extractive,bullet
-2000128,2020-12-04,2020,일반,거시/경제,미국 바이든 행정부의 출범과 대북정책 방향 점검,yoyak,1,804,8433,0.0953,11,7,4,3,0.0,2.61,1,5,0,0.0,0.0236,0.818,0.0,in_page_split;manual_boundary,issue,issue_insight,abstractive,bullet
+2000128,2020-12-04,2020,일반,거시/경제,미국 바이든 행정부의 출범과 대북정책 방향 점검,yoyak,1,626,8668,0.0722,7,7,0,1,0.0,1.76,1,5,0,0.0,0.0489,0.857,0.0,in_page_split;manual_boundary;manual_pages_auto_y,issue,issue_insight,abstractive,bullet
 2000129,2020-12-11,2020,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2020-12호,market_summary_box,1,764,3813,0.2004,26,2,24,2,1.0,3.66,0,0,11,0.0,0.5202,0.75,0.0,,periodic,periodic_brief,extractive,labeled
 2000130,2021-01-14,2021,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2021-1호,market_summary_box,1,788,7022,0.1122,26,2,24,2,1.0,4.57,0,3,17,0.0,0.5014,0.75,0.0,,periodic,periodic_brief,extractive,labeled
 2000140,2021-02-10,2021,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2021-2호,market_summary_box,1,821,8391,0.0978,26,2,24,2,1.0,3.29,0,5,16,0.0,0.6005,0.75,0.0,,periodic,periodic_brief,extractive,labeled
@@ -115,14 +115,14 @@
 2000322,2022-10-14,2022,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2022-10호,market_summary_box,1,887,5912,0.15,25,3,22,2,1.0,4.74,0,9,15,0.0,0.3036,0.727,0.0,,periodic,periodic_brief,mixed,labeled
 2000304,2022-10-28,2022,일반,부동산,비아파트 가치제고 방안 검토,executive_summary,1,916,10207,0.0897,15,14,1,2,0.0,0.76,5,5,3,0.0,0.1762,0.4,0.333,,issue,issue_insight,abstractive,bullet
 2000323,2022-11-01,2022,일반,산업일반,반도체 산업 구도의 변화와 경쟁력 분석,executive_summary,1,591,10233,0.0578,24,11,13,2,0.0,0.34,1,5,5,0.0,0.0267,0.231,0.154,broken_glyphs;manual_boundary,issue,issue_insight,unmeasured,bullet
-2000324,2022-11-04,2022,일반,산업일반,반도체 공급망 협의체 칩4의 영향 분석,executive_summary,1,715,4061,0.1761,15,14,1,2,0.0,1.26,0,4,0,0.0,0.0295,0.286,0.0,broken_glyphs;in_page_split;manual_boundary,issue,issue_digest,unmeasured,bullet
+2000324,2022-11-04,2022,일반,산업일반,반도체 공급망 협의체 칩4의 영향 분석,executive_summary,1,645,4131,0.1561,13,13,0,1,0.0,1.09,0,4,0,0.0,0.039,0.308,0.0,broken_glyphs;in_page_split;manual_boundary;manual_pages_auto_y,issue,issue_digest,unmeasured,bullet
 2000340,2022-11-14,2022,일반,부동산,주택시장 연착륙을 위한 정책 제언,executive_summary,1,760,9661,0.0787,13,7,6,2,0.571,1.45,2,1,4,0.571,0.4092,0.385,0.077,manual_boundary;multi_pdf_attachment,issue,issue_insight,mixed,labeled
 2000341,2022-11-14,2022,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2022-11호,market_summary_box,1,874,3874,0.2256,26,3,23,2,1.0,5.03,0,8,11,0.0,0.2731,0.435,0.0,,periodic,periodic_brief,mixed,labeled
 2000342,2022-11-25,2022,일반,고객/디지털,가상자산거래소를 바라보는 금융의 시선,executive_summary,1,846,8590,0.0985,5,5,0,1,0.0,0.59,1,1,5,0.0,0.8154,0.2,0.0,,issue,issue_insight,extractive,bullet
 2000343,2022-12-15,2022,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2022-12호,market_summary_box,1,837,3939,0.2125,26,3,23,2,1.0,4.9,0,5,12,0.0,0.2725,0.478,0.0,,periodic,periodic_brief,mixed,labeled
 2000345,2022-12-16,2022,KB경영메모,고객/디지털,온라인 플랫폼을 통한 금융상품중개 허용 관련 이슈 점검,executive_summary,2,1844,16273,0.1133,21,7,14,2,0.143,0.11,4,12,0,0.0,0.1891,0.333,0.048,manual_boundary;summary_continued,issue,issue_insight,abstractive,bullet
 2000347,2022-12-28,2022,일반,글로벌,캄보디아 주요 이슈별 환경 변화와 영향,executive_summary,2,1823,9125,0.1998,31,19,12,3,0.0,0.88,0,18,5,0.263,0.6599,0.161,0.0,summary_continued,issue,issue_digest,extractive,bullet
-2000348,2023-01-04,2023,일반,글로벌,G20 회의 이후 미중 갈등 전망과 지정학 리스크 요인,no_heading,1,517,5325,0.0971,8,6,2,2,0.0,2.13,0,5,4,0.0,0.1086,0.5,0.0,in_page_split;manual_boundary;unheaded_lead,issue,issue_digest,abstractive,bullet
+2000348,2023-01-04,2023,일반,글로벌,G20 회의 이후 미중 갈등 전망과 지정학 리스크 요인,no_heading,1,382,5460,0.07,5,5,0,1,0.0,1.05,0,5,5,0.0,0.1601,0.8,0.0,in_page_split;manual_boundary;manual_pages_auto_y;unheaded_lead,issue,issue_digest,abstractive,bullet
 2000349,2023-01-04,2023,일반,고객/디지털,영국 등 해외 대비 한국 온라인 금융상품 중개 제도의 현실,executive_summary,1,990,15759,0.0628,12,4,8,2,0.0,0.3,2,0,6,0.25,0.5116,0.75,0.083,,issue,issue_insight,extractive,bullet
 2000351,2023-01-10,2023,일반,고객/디지털,디지털 헬스케어 시장 동향 및 보험사의 과제,executive_summary,1,777,6114,0.1271,17,9,8,3,0.0,0.26,2,2,4,0.0,0.7363,0.353,0.176,,issue,issue_insight,extractive,bullet
 2000361,2023-01-13,2023,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2023-1호,market_summary_box,1,888,3877,0.229,25,3,22,2,1.0,5.07,0,4,11,0.0,0.2135,0.636,0.045,,periodic,periodic_brief,abstractive,labeled
@@ -152,7 +152,7 @@
 2000387,2023-04-13,2023,일반,고객/디지털,디지털 뱅크런 시대의 인터넷전문은행 예금자보호 강화를 위한 싱가포르 사례와 시사점,executive_summary,1,720,9252,0.0778,11,4,7,3,0.0,0.42,3,2,5,0.25,0.2331,0.125,0.25,,issue,issue_insight,abstractive,bullet
 2000388,2023-04-13,2023,주택·부동산시장리뷰,부동산,KB부동산시장 리뷰 2023-4호,market_summary_box,1,830,3689,0.225,24,3,21,2,1.0,3.37,0,3,11,0.0,0.281,0.619,0.0,,periodic,periodic_brief,mixed,labeled
 2000400,2023-04-21,2023,일반,고객/디지털,비트코인이 금을 대체할 수 있을까?,executive_summary,1,991,6478,0.153,16,3,13,2,0.0,0.81,1,10,3,0.333,0.6897,0.5,0.062,,issue,issue_insight,extractive,bullet
-2000390,2023-04-24,2023,일반,글로벌,2023년 1분기 중국 GDP 실적과 향후 전망,no_heading,1,860,1548,0.5556,15,14,1,2,0.0,5.0,0,11,0,0.0,0.2303,0.6,0.0,in_page_split;manual_boundary;ratio_outlier;unheaded_lead,issue,issue_digest,abstractive,bullet
+2000390,2023-04-24,2023,일반,글로벌,2023년 1분기 중국 GDP 실적과 향후 전망,no_heading,1,397,2011,0.1974,6,6,0,1,0.0,1.76,2,7,0,0.0,0.5028,0.667,0.0,in_page_split;manual_boundary;manual_pages_auto_y;unheaded_lead,issue,issue_insight,extractive,bullet
 2000401,2023-04-26,2023,일반,고객/디지털,가상자산 입법동향과 증권시장 규제체계와의 비교,yoyak,1,1056,8256,0.1279,13,12,1,2,0.0,0.57,1,1,3,0.0,0.1786,0.231,0.077,,issue,issue_insight,abstractive,bullet
 2000391,2023-04-28,2023,일반,거시/경제,한미 은행권 대출행태 비교: 고정금리 및 담보대출 중심으로,executive_summary,1,860,13117,0.0656,3,3,0,1,0.0,2.21,1,0,16,0.0,0.3484,0.333,0.333,,issue,issue_insight,mixed,bullet
 2000392,2023-05-02,2023,일반,고객/디지털,가상자산 생태계 내 미국 파산은행의 역할 분석 및 시사점,executive_summary,2,1187,6591,0.1801,15,14,1,2,0.143,0.25,3,3,4,0.0,0.7661,0.067,0.0,summary_continued,issue,issue_insight,extractive,bullet
@@ -164,7 +164,7 @@
 2000394,2023-05-23,2023,일반,글로벌,2023~2027 자본시장 로드맵을 통해 살펴본 인도네시아 자본시장의 향방,executive_summary,1,858,3961,0.2166,14,2,12,2,0.0,0.93,0,1,5,1.0,0.5765,0.357,0.0,,issue,issue_digest,extractive,bullet
 2000406,2023-05-23,2023,일반,글로벌,Peak China론을 통해 본 미-중 패권 경쟁 방향성,executive_summary,1,874,6465,0.1352,15,4,11,2,0.0,1.14,2,7,5,0.25,0.4392,0.333,0.133,,issue,issue_insight,mixed,bullet
 2000407,2023-06-02,2023,일반,산업일반,반도체 시장 환경 변화와 국내 반도체 기업 영향,executive_summary,1,779,5883,0.1324,13,12,1,2,0.5,0.26,0,4,4,0.083,0.0191,0.308,0.0,broken_glyphs;manual_boundary,issue,issue_digest,unmeasured,labeled
-2000408,2023-06-09,2023,일반,글로벌,"베트남, 장기적으로 태양광·풍력이 주축이 될 발전 계획 승인",executive_summary,1,716,2279,0.3142,13,9,4,3,0.0,4.75,0,1,1,0.0,0.0927,0.083,0.0,in_page_split;manual_boundary,issue,issue_digest,abstractive,bullet
+2000408,2023-06-09,2023,일반,글로벌,"베트남, 장기적으로 태양광·풍력이 주축이 될 발전 계획 승인",executive_summary,1,160,2835,0.0564,3,3,0,1,0.0,1.25,0,1,1,0.0,0.4315,0.0,0.0,in_page_split;manual_boundary;manual_pages_auto_y;short_summary,issue,issue_digest,mixed,bullet
 2000409,2023-06-13,2023,일반,산업일반,하이퍼오토메이션을 활용한 국내외 사례와 금융권 시사점,executive_summary,2,1715,11774,0.1457,21,18,3,2,0.389,0.12,0,2,5,0.222,0.1736,0.619,0.048,,issue,issue_digest,abstractive,bullet
 2000410,2023-06-14,2023,일반,거시/경제,"투자와 투기 사이: 부동산, 주식, 암호화폐",executive_summary,1,695,13368,0.052,17,5,12,2,0.0,0.43,2,0,6,1.0,0.3851,0.429,0.071,,issue,issue_insight,mixed,bullet
 2000397,2023-06-15,2023,일반,고객/디지털,"애플, 은행이 되고자 하는가?",executive_summary,1,1013,11813,0.0858,12,4,8,2,0.0,0.0,1,1,7,0.25,0.3754,0.583,0.083,,issue,issue_insight,mixed,bullet
@@ -180,7 +180,7 @@
 2000421,2023-07-17,2023,일반,글로벌,중동 주요국 사회 경제 환경 비교,executive_summary,1,943,3623,0.2603,14,14,0,1,0.0,4.56,2,0,3,0.0,0.5157,0.5,0.0,,issue,issue_insight,extractive,bullet
 2000422,2023-07-17,2023,일반,산업일반,이미 시작된 친환경 선박 시대,executive_summary,1,853,10226,0.0834,14,13,1,2,0.0,0.94,2,4,7,0.0,0.1017,0.357,0.071,,issue,issue_insight,abstractive,bullet
 2000423,2023-07-18,2023,일반,산업일반,자동차업계의 거대한 구도 변화 조짐과 시사점,executive_summary,1,865,15788,0.0548,17,16,1,3,0.0,0.46,1,10,4,0.062,0.1893,0.5,0.0,,issue,issue_insight,abstractive,bullet
-2000424,2023-07-24,2023,일반,글로벌,베트남 2분기 경제 동향과 회사채 시장 여건: 여신업 건전성이 개선세로 돌아서기에는 역부족,executive_summary,1,863,2975,0.2901,13,11,2,3,0.0,4.06,0,7,0,0.0,0.3918,0.385,0.0,in_page_split;manual_boundary,issue,issue_digest,mixed,bullet
+2000424,2023-07-24,2023,일반,글로벌,베트남 2분기 경제 동향과 회사채 시장 여건: 여신업 건전성이 개선세로 돌아서기에는 역부족,executive_summary,1,602,3236,0.186,8,8,0,1,0.0,2.66,0,4,0,0.0,0.5896,0.375,0.0,in_page_split;manual_boundary;manual_pages_auto_y,issue,issue_digest,extractive,bullet
 2000425,2023-07-24,2023,지식비타민,산업일반,[KB지식비타민] 인공지능 시대 새로운 성장 동력 HBM(고대역폭메모리),yoyak,1,597,4246,0.1406,10,10,0,1,0.0,0.0,0,0,0,0.0,0.1545,0.2,0.0,broken_glyphs;manual_boundary,issue,issue_digest,unmeasured,bullet
 2000426,2023-07-28,2023,일반,거시/경제,유로존의 재정위기 가능성 점검,executive_summary,1,1006,10354,0.0972,16,4,12,2,0.0,0.6,3,13,5,1.0,0.2546,0.312,0.188,,issue,issue_insight,mixed,bullet
 2000427,2023-08-01,2023,지식비타민,고객/디지털,"[KB지식비타민] 메타의 새로운 소셜미디어 '스레드' 열풍, 지속가능할까",yoyak,1,812,3579,0.2269,15,5,10,2,0.0,0.12,5,1,0,0.0,0.352,0.154,0.154,,issue,issue_insight,mixed,bullet
@@ -194,10 +194,10 @@
 2000433,2023-09-08,2023,일반,고객/디지털,글로벌 틴즈 상품 트렌드,executive_summary,3,2123,6761,0.314,30,8,22,3,0.0,1.46,2,3,9,0.25,0.0914,0.233,0.033,,issue,issue_insight,abstractive,bullet
 2000434,2023-09-08,2023,지식비타민,부동산,[KB지식비타민] 새로운 공공분양주택 뉴홈의 주요 내용과 청약 시 유의 사항,yoyak,1,1009,4596,0.2195,17,17,0,1,0.118,1.78,1,1,0,0.0,0.2932,0.312,0.062,,issue,issue_insight,mixed,bullet
 2000435,2023-09-19,2023,주택·부동산시장리뷰,부동산,KB주택시장 리뷰 - 2023년 9월호,overview,1,970,2390,0.4059,21,5,16,3,0.0,2.78,0,7,7,0.2,0.207,0.571,0.0,heading_variant;manual_boundary,periodic,periodic_brief,abstractive,bullet
-2000436,2023-09-20,2023,일반,산업일반,미국의 對중 규제 강화와 한국 반도체 산업 영향,executive_summary,2,1380,4892,0.2821,24,18,6,3,0.0,0.51,0,6,0,0.0,0.0266,0.292,0.0,broken_glyphs;in_page_split;manual_boundary;summary_continued,issue,issue_digest,unmeasured,bullet
+2000436,2023-09-20,2023,일반,산업일반,미국의 對중 규제 강화와 한국 반도체 산업 영향,executive_summary,2,918,5409,0.1697,16,14,2,3,0.0,0.11,0,3,0,0.0,0.0433,0.188,0.0,broken_glyphs;in_page_split;manual_boundary;manual_pages_auto_y;summary_continued,issue,issue_digest,unmeasured,bullet
 2000437,2023-09-21,2023,일반,글로벌,일본의 은행업 업무 범위 규제 완화와 은행의 비금융 사업 진출,executive_summary,1,847,17451,0.0485,10,3,7,2,1.0,0.12,3,1,9,1.0,0.1587,0.1,0.0,,issue,issue_insight,abstractive,labeled
 2000438,2023-09-22,2023,일반,글로벌,중국 부동산 신용 리스크 점검,executive_summary,1,980,6513,0.1505,23,7,16,2,0.0,1.02,0,11,7,0.143,0.3262,0.435,0.0,,issue,issue_digest,mixed,bullet
-2000439,2023-09-25,2023,일반,글로벌,미국과 베트남 최고 관계 격상의 의미와 영향,executive_summary,1,828,3885,0.2131,13,12,1,2,0.0,1.09,3,1,0,0.0,0.4158,0.0,0.0,in_page_split;manual_boundary,issue,issue_insight,mixed,bullet
+2000439,2023-09-25,2023,일반,글로벌,미국과 베트남 최고 관계 격상의 의미와 영향,executive_summary,1,643,4070,0.158,10,10,0,1,0.0,0.78,1,1,0,0.0,0.6989,0.0,0.0,in_page_split;manual_boundary;manual_pages_auto_y,issue,issue_insight,extractive,bullet
 2000460,2023-09-25,2023,일반,고객/디지털,저출산 시대 청년의 경제적 삶과 금융,executive_summary,2,1621,16950,0.0956,17,5,12,2,0.0,2.96,2,3,5,1.0,0.2865,0.0,0.786,multi_page_summary,issue,issue_insight,mixed,prose
 2000462,2023-09-27,2023,일반,부동산,전세의 월세 전환 가능성 점검,executive_summary,1,1007,8457,0.1191,16,4,12,3,0.0,1.39,3,3,3,0.0,0.1517,0.438,0.062,,issue,issue_insight,abstractive,bullet
 2000464,2023-10-17,2023,주택·부동산시장리뷰,부동산,KB주택시장 리뷰 - 2023년 10월호,overview,1,997,2847,0.3502,20,5,15,3,0.0,2.61,1,4,7,0.2,0.2213,0.65,0.0,heading_variant;manual_boundary,periodic,periodic_brief,abstractive,bullet
@@ -224,7 +224,7 @@
 2000456,2024-06-04,2024,상업용부동산리뷰,부동산,KB상업용부동산시장 리뷰 - 2024년 상반기,executive_summary,1,799,3020,0.2646,10,2,8,3,0.0,2.25,0,11,7,0.5,0.379,0.625,0.0,from_powerpoint;manual_boundary;spacing_lost,periodic,periodic_brief,unmeasured,bullet
 2000480,2024-06-13,2024,주택·부동산시장리뷰,부동산,KB주택시장 리뷰 - 2024년 6월호,overview,1,1021,2968,0.344,19,5,14,3,0.0,5.78,0,6,7,0.6,0.2901,0.474,0.0,heading_variant;manual_boundary,periodic,periodic_brief,mixed,bullet
 2000481,2024-06-18,2024,지식비타민,고객/디지털,"[KB지식비타민] '중간은 없다' 양면적 소비자, 앰비슈머(Ambisumer)의 소비 행태",yoyak,1,1020,4160,0.2452,19,14,5,3,0.0,0.0,5,2,0,0.0,0.5682,0.222,0.111,,issue,issue_insight,extractive,bullet
-2000457,2024-07-08,2024,지식비타민,거시/경제,"[KB지식비타민] 윤리, 지속가능한 성장을 위한 든든한 주춧돌",yoyak,1,1080,12375,0.0873,10,8,2,2,0.375,0.0,5,0,0,0.0,0.1444,0.1,0.2,in_page_split;manual_boundary,issue,issue_insight,abstractive,bullet
+2000457,2024-07-08,2024,지식비타민,거시/경제,"[KB지식비타민] 윤리, 지속가능한 성장을 위한 든든한 주춧돌",yoyak,1,933,12559,0.0743,8,8,0,1,0.375,0.0,4,0,0,0.0,0.1674,0.125,0.25,in_page_split;manual_boundary;manual_pages_auto_y,issue,issue_insight,abstractive,bullet
 2000458,2024-07-11,2024,주택·부동산시장리뷰,부동산,KB주택시장 리뷰 - 2024년 7월호,overview,1,964,2008,0.4801,19,5,14,3,0.0,4.36,0,6,6,0.2,0.147,0.368,0.0,heading_variant;manual_boundary,periodic,periodic_brief,abstractive,bullet
 2000482,2024-07-22,2024,지식비타민,고객/디지털,"[KB지식비타민] 120세 시대, 장수혁명이 가져올 미래",yoyak,1,972,7759,0.1253,14,14,0,1,0.214,1.44,6,8,0,0.0,0.195,0.429,0.357,,issue,issue_insight,abstractive,bullet
 2000483,2024-07-30,2024,지식비타민,거시/경제,[KB지식비타민] 유럽에 흐르는 우경화 물결,executive_summary,1,1273,9734,0.1308,19,3,16,2,0.0,1.73,5,4,6,1.0,0.5664,0.556,0.0,,issue,issue_insight,extractive,bullet
