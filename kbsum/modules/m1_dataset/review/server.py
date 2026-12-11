@@ -13,6 +13,7 @@ from urllib.parse import parse_qs, urlparse
 from kbsum.core.config_file import ConfigError, check_keys, load_yaml
 from kbsum.core.logging import get_logger
 from kbsum.modules.m1_dataset.review.store import FIG_TYPES, STATUSES, Store
+from kbsum.modules.m1_dataset.review.types import TYPES, auto_type
 
 log = get_logger("m1.review")
 STATIC = Path(__file__).parent / "static"
@@ -30,6 +31,29 @@ class App:
         self._lock = threading.Lock()
         mp = annotations / "rule_misses.json"
         self.misses = json.loads(mp.read_text(encoding="utf-8")).get("misses", {}) if mp.exists() else {}
+        pp = dataset.parent / "profile.csv"
+        import csv
+        self.profile = {r["report_id"]: r for r in csv.DictReader(pp.open(encoding="utf-8-sig"))} if pp.exists() else {}
+
+    def type_listing(self) -> list[dict]:
+        """요약 있는 보고서(검수값 우선)의 제안 유형, 확정 유형, 요약 쪽."""
+        bnd, typ = self.store.boundaries(), self.store.types()
+        out = []
+        for rid in self.order:
+            r = self.recs[rid]
+            if not r.get("has_summary"):
+                continue
+            at, why = auto_type(r, self.profile.get(rid))
+            t = typ.get(rid, {})
+            out.append({"report_id": rid, "title": r.get("title"), "series": r.get("series"), "pub_date": r.get("pub_date"),
+                        "n_pages": r.get("n_pages"), "summary_start": r.get("summary_page_start"),
+                        "summary_end": r.get("summary_page_end"), "body_start": r.get("body_page_start"),
+                        "summary_chars": r.get("summary_chars"), "body_chars": r.get("body_chars"),
+                        "compression_ratio": r.get("compression_ratio"),
+                        "boundary_status": bnd.get(rid, {}).get("status", "미검수"),
+                        "auto_type": at, "auto_reason": why,
+                        "type": t.get("type"), "summary_ok": t.get("summary_ok", True), "note": t.get("note", "")})
+        return out
 
     def miss_reasons(self, rid: str, saved: Optional[dict]) -> list[str]:
         """규칙이 검수값과 달랐던 이력 + 지금 규칙(auto_boundary)이 저장된 검수값과 다른지."""
@@ -123,10 +147,12 @@ def make_handler(app: App):
             try:
                 if p in ("/", "/index.html"):
                     return self._send(200, (STATIC / "index.html").read_bytes(), "text/html; charset=utf-8")
-                if p in ("/boundary", "/figures"):
+                if p in ("/boundary", "/figures", "/types"):
                     return self._send(200, (STATIC / f"{p[1:]}.html").read_bytes(), "text/html; charset=utf-8")
                 if p == "/api/meta":
                     return self._json({"statuses": STATUSES, "fig_types": FIG_TYPES})
+                if p == "/api/types":
+                    return self._json({"types": TYPES, "reports": app.type_listing()})
                 if p == "/api/reports":
                     return self._json(app.listing())
                 m = re.fullmatch(r"/api/report/(\w+)", p)
@@ -159,6 +185,9 @@ def make_handler(app: App):
                 m = re.fullmatch(r"/api/boundary/(\w+)", p)
                 if m and self._rid(m.group(1)):
                     return self._json(app.store.save_boundary(m.group(1), body))
+                m = re.fullmatch(r"/api/type/(\w+)", p)
+                if m and self._rid(m.group(1)):
+                    return self._json(app.store.save_type(m.group(1), body, TYPES))
                 m = re.fullmatch(r"/api/figures/(\w+)", p)
                 if m and self._rid(m.group(1)):
                     return self._json(app.store.save_figures(m.group(1), body))
@@ -173,7 +202,7 @@ def make_handler(app: App):
 def serve(dataset: Path, pdf_root: Path, annotations: Path, port: int) -> int:
     app = App(dataset, pdf_root, annotations)
     srv = ThreadingHTTPServer(("127.0.0.1", port), make_handler(app))
-    log.info("검수 서버: http://127.0.0.1:%d  (경계 /boundary, 그림 /figures)  저장 위치 %s", port, annotations)
+    log.info("검수 서버: http://127.0.0.1:%d  (경계 /boundary, 유형 /types, 그림 /figures)  저장 위치 %s", port, annotations)
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

@@ -14,6 +14,7 @@ BOUNDARY_FIELDS = ["report_id", "status", "has_summary", "summary_start", "summa
 FIGURE_FIELDS = ["report_id", "fig_id", "page", "type", "x0", "y0", "x1", "y1", "label", "note", "updated_at"]
 STATUSES = ["미검수", "확인", "수정", "보류"]
 FIG_TYPES = ["표", "그래프", "이미지"]
+TYPE_FIELDS = ["report_id", "type", "auto_type", "summary_ok", "note", "updated_at"]
 
 
 def _load(p: Path) -> dict:
@@ -31,7 +32,7 @@ class Store:
         self.root = root
         root.mkdir(parents=True, exist_ok=True)
         self.lock = threading.Lock()
-        self.bp, self.fp = root / "boundary.json", root / "figures.json"
+        self.bp, self.fp, self.tp = root / "boundary.json", root / "figures.json", root / "types.json"
 
     # ── 경계 ──
     def boundaries(self) -> dict[str, dict]:
@@ -86,4 +87,25 @@ class Store:
                         w.writerow({"report_id": k, "fig_id": b["fig_id"], "page": b["page"], "type": b["type"],
                                     "x0": x0, "y0": y0, "x1": x1, "y1": y1, "label": b["label"], "note": b["note"],
                                     "updated_at": allf[k]["updated_at"]})
+        return rec
+
+    # ── 요약 유형 ──
+    def types(self) -> dict[str, dict]:
+        return _load(self.tp)
+
+    def save_type(self, rid: str, d: dict[str, Any], allowed: list[str]) -> dict:
+        rec = {"type": d.get("type") if d.get("type") in allowed else None,
+               "auto_type": d.get("auto_type") if d.get("auto_type") in allowed else None,
+               "summary_ok": bool(d.get("summary_ok", True)),
+               "note": str(d.get("note") or "")[:500],
+               "updated_at": datetime.now().isoformat(timespec="seconds")}
+        with self.lock:
+            allt = _load(self.tp)
+            allt[rid] = rec
+            _atomic_write(self.tp, json.dumps(allt, ensure_ascii=False, indent=1))
+            with (self.root / "types.csv").open("w", encoding="utf-8-sig", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=TYPE_FIELDS)
+                w.writeheader()
+                for k in sorted(allt):
+                    w.writerow({"report_id": k, **{c: allt[k].get(c) for c in TYPE_FIELDS[1:]}})
         return rec

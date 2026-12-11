@@ -48,3 +48,4 @@ examples/kb_dataset/figures/described_*.json
 examples/kb_dataset/figures/crops*/
 examples/kb_eval/**/examples_local.md
 *.zip
+examples/kb_dataset/annotations/types.json

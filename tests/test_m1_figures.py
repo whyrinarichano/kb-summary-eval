@@ -33,3 +33,12 @@ def test_values_against_text_layer():
 def test_parse_json_from_fenced_text():
     assert _parse('```json\n{"kind": "표"}\n```') == {"kind": "표"}
     assert _parse("no json") is None
+
+
+def test_auto_type_order():
+    from kbsum.modules.m1_dataset.review.types import auto_type
+    assert auto_type({"series": "주택·부동산시장리뷰", "n_pages": 40}, None)[0] == "정기 시황"
+    assert auto_type({"series": "일반", "n_pages": 62, "summary_page_start": 3, "summary_page_end": 9}, None)[0] == "장문 심층"
+    assert auto_type({"series": "일반", "n_pages": 15, "summary_page_start": 2, "summary_page_end": 2},
+                     {"summary_type": "issue_digest"})[0] == "이슈 정리"
+    assert auto_type({"series": "일반", "n_pages": 15}, None)[0] == "기타"

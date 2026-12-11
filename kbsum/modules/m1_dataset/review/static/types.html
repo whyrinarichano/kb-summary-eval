@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>요약 유형 분류</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;color:#1a1a1a;display:flex;height:100vh}
+#side{width:330px;border-right:1px solid #d0d7e2;display:flex;flex-direction:column}
+#side .f{padding:10px;border-bottom:1px solid #e3e8ef;font-size:13px}
+#side select{width:100%;margin:3px 0;padding:4px}
+#list{overflow:auto;flex:1;font-size:12.5px}
+#list div{padding:6px 10px;border-bottom:1px solid #f0f2f5;cursor:pointer;display:flex;gap:6px}
+#list div.on{background:#e8f0fa}#list div:hover{background:#f5f8fc}
+.tag{font-size:11px;padding:1px 6px;border-radius:9px;background:#eef1f5;white-space:nowrap}
+.done{background:#dcefe2;color:#1d6b38}.bad{background:#fbe1e1;color:#a12a2a}
+#main{flex:1;overflow:auto;padding:14px 18px}
+h2{margin:0 0 4px;font-size:17px}.meta{font-size:12.5px;color:#555;margin-bottom:8px}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.btns button{padding:7px 12px;border:1px solid #b9c4d3;background:#fff;border-radius:6px;cursor:pointer;font-size:13px}
+.btns button.auto{border-color:#1F5C99;border-style:dashed}.btns button.sel{background:#1F5C99;color:#fff;border-color:#1F5C99}
+.btns button.warn.sel{background:#a12a2a;border-color:#a12a2a}
+.pages{display:flex;gap:10px;align-items:flex-start;overflow-x:auto}
+.pages figure{margin:0}.pages img{height:calc(100vh - 230px);border:1px solid #ccd;display:block}
+.pages figcaption{font-size:12px;color:#555;text-align:center}
+#note{width:100%;padding:5px;font-size:12.5px}.hint{font-size:12px;color:#666}
+#stat{font-size:12px;color:#333;margin-top:4px;line-height:1.5}
+</style></head><body>
+<div id="side">
+ <div class="f">
+  <b>요약 유형 분류</b> <a href="/" style="font-size:12px">처음으로</a>
+  <select id="fType"></select>
+  <select id="fState"><option value="">상태 전체</option><option value="todo">미확정</option><option value="done">확정</option><option value="bad">경계 틀림</option><option value="diff">제안과 다르게 확정</option></select>
+  <select id="fBnd"><option value="">경계 검수 전체</option><option value="미검수">경계 미검수만</option><option value="done">경계 검수 완료만</option></select>
+  <div id="stat"></div>
+ </div>
+ <div id="list"></div>
+</div>
+<div id="main">
+ <h2 id="title"></h2><div class="meta" id="meta"></div>
+ <div class="btns" id="btns"></div>
+ <div class="hint">숫자 1~5: 유형 확정 후 다음 · Enter: 제안 유형 그대로 확정 · 0: 요약 경계 틀림 표시/해제 · ←/→: 이전/다음 · 점선 테두리가 제안 유형</div>
+ <input id="note" placeholder="메모 (예: 요약이 2쪽까지, 장문이지만 정기 등). 입력 후 Enter 하면 저장">
+ <div class="pages" id="pages" style="margin-top:8px"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);let TYPES=[],ALL=[],VIEW=[],CUR=null;
+const api=(u,b)=>fetch(u,b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{}).then(r=>r.json());
+function eff(r){return r.type||r.auto_type}
+async function load(){const d=await api('/api/types');TYPES=d.types;ALL=d.reports;
+ $('fType').innerHTML='<option value="">유형 전체 (확정값, 없으면 제안값)</option>'+TYPES.map(t=>`<option>${t}</option>`).join('');
+ ALL.sort((a,b)=>TYPES.indexOf(eff(a))-TYPES.indexOf(eff(b))||a.pub_date.localeCompare(b.pub_date));
+ filt();const h=location.hash.slice(1);show(VIEW.find(x=>x.report_id===h)?h:(VIEW.find(x=>!x.type)||VIEW[0]||{}).report_id)}
+function filt(){const t=$('fType').value,s=$('fState').value,b=$('fBnd').value;
+ VIEW=ALL.filter(r=>(!t||eff(r)===t)&&(!s||(s==='todo'&&!r.type)||(s==='done'&&r.type)||(s==='bad'&&!r.summary_ok)||(s==='diff'&&r.type&&r.type!==r.auto_type))
+  &&(!b||(b==='미검수'?r.boundary_status==='미검수':r.boundary_status!=='미검수')));
+ $('list').innerHTML=VIEW.map(r=>`<div data-id="${r.report_id}" class="${r.report_id===CUR?'on':''}"><span class="tag ${r.type?'done':''} ${r.summary_ok?'':'bad'}">${r.type||r.auto_type+'?'}</span><span>${r.pub_date.slice(0,7)} ${r.title}</span></div>`).join('');
+ [...$('list').children].forEach(e=>e.onclick=()=>show(e.dataset.id));
+ const c={};TYPES.forEach(t=>c[t]=[0,0]);ALL.forEach(r=>{c[eff(r)][0]++;if(r.type)c[eff(r)][1]++});
+ $('stat').innerHTML=`확정 ${ALL.filter(r=>r.type).length}/${ALL.length} · 경계 틀림 ${ALL.filter(r=>!r.summary_ok).length}<br>`+TYPES.map(t=>`${t} ${c[t][1]}/${c[t][0]}`).join(' · ')}
+function show(id){const r=ALL.find(x=>x.report_id===id);if(!r)return;CUR=id;location.hash=id;
+ $('title').textContent=r.title;
+ $('meta').innerHTML=`${r.report_id} · ${r.series} · ${r.pub_date} · 본편 ${r.n_pages}쪽 · 요약 ${r.summary_start}~${r.summary_end}쪽(${r.summary_chars}자) · 본문 ${r.body_start}쪽~ (${r.body_chars}자) · 압축률 ${r.compression_ratio} · 경계 검수: <b>${r.boundary_status}</b> · <a href="/boundary#${id}" target="_blank">경계 검수 열기</a><br>제안: <b>${r.auto_type}</b> (${r.auto_reason})`;
+ $('btns').innerHTML=TYPES.map((t,i)=>`<button data-t="${t}" class="${t===r.auto_type?'auto':''} ${t===r.type?'sel':''}">${i+1}. ${t}</button>`).join('')+`<button class="warn ${r.summary_ok?'':'sel'}" data-bad="1">0. 요약 경계 틀림</button>`;
+ [...$('btns').children].forEach(b=>b.onclick=()=>b.dataset.bad?toggleBad():setType(b.dataset.t));
+ $('note').value=r.note||'';
+ const pgs=[];for(let p=r.summary_start;p<=Math.min(r.summary_end,r.summary_start+3);p++)pgs.push([p,'요약 '+p+'쪽']);
+ if(r.body_start)pgs.push([r.body_start,'본문 시작 '+r.body_start+'쪽']);
+ $('pages').innerHTML=pgs.map(([p,c])=>`<figure><img loading="lazy" src="/page/${id}/${p}.png?dpi=90"><figcaption>${c}</figcaption></figure>`).join('');
+ [...$('list').children].forEach(e=>e.classList.toggle('on',e.dataset.id===id));
+ const on=$('list').querySelector('.on');on&&on.scrollIntoView({block:'nearest'});
+ const i=VIEW.findIndex(x=>x.report_id===id);[VIEW[i+1],VIEW[i+2]].forEach(n=>{if(n){const im=new Image();im.src=`/page/${n.report_id}/${n.summary_start}.png?dpi=90`}})}
+async function save(r){const s=await api('/api/type/'+r.report_id,{type:r.type,auto_type:r.auto_type,summary_ok:r.summary_ok,note:r.note});if(s.error)alert(s.error)}
+function next(){const i=VIEW.findIndex(x=>x.report_id===CUR);filt();const n=VIEW[i+1]&&VIEW[i+1].report_id!==CUR?VIEW[i+1]:VIEW.find((x,j)=>j>=i&&x.report_id!==CUR)||VIEW[i];n&&show(n.report_id)}
+async function setType(t){const r=ALL.find(x=>x.report_id===CUR);r.type=t;r.note=$('note').value;await save(r);next()}
+async function toggleBad(){const r=ALL.find(x=>x.report_id===CUR);r.summary_ok=!r.summary_ok;r.note=$('note').value;await save(r);filt();show(CUR)}
+function move(d){const i=VIEW.findIndex(x=>x.report_id===CUR);const n=VIEW[i+d];n&&show(n.report_id)}
+['fType','fState','fBnd'].forEach(i=>$(i).onchange=()=>{filt();VIEW.length&&show(VIEW[0].report_id)});
+$('note').addEventListener('keydown',async e=>{if(e.key==='Enter'){const r=ALL.find(x=>x.report_id===CUR);r.note=$('note').value;await save(r);$('note').blur()}e.stopPropagation()});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;
+ if(e.key>='1'&&e.key<=String(TYPES.length))setType(TYPES[+e.key-1]);else if(e.key==='0')toggleBad();
+ else if(e.key==='Enter'){const r=ALL.find(x=>x.report_id===CUR);setType(r.type||r.auto_type)}
+ else if(e.key==='ArrowRight')move(1);else if(e.key==='ArrowLeft')move(-1)});
+load();
+</script></body></html>
