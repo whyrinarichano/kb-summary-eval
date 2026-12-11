@@ -1,0 +1,1879 @@
+﻿report_id,method,split,type,gold,pred,exact
+1002941,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+1002956,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+1002980,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+1003003,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+1003019,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+1003037,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+1003055,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+1003059,ko-sroberta-multitask·knn,dev,이슈,2-2,1-1,False
+1003063,ko-sroberta-multitask·knn,dev,이슈,2-2,2-2,True
+1003157,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+1003168,ko-sroberta-multitask·knn,dev,이슈,2-2,1-1,False
+1003176,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+1003195,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+1003211,ko-sroberta-multitask·knn,dev,정기 시황,12-12,3-3,False
+1003223,ko-sroberta-multitask·knn,dev,이슈,2-2,없음,False
+1003227,ko-sroberta-multitask·knn,dev,정기 시황,11-11,없음,False
+1003243,ko-sroberta-multitask·knn,dev,정기 시황,12-12,3-3,False
+1003261,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+1003262,ko-sroberta-multitask·knn,dev,이슈,1-1,1-1,True
+1003285,ko-sroberta-multitask·knn,dev,이슈,2-2,1-1,False
+1003287,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+1003288,ko-sroberta-multitask·knn,dev,이슈,1-1,1-1,True
+1003303,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+1003304,ko-sroberta-multitask·knn,dev,이슈,1-1,1-2,False
+1003319,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+1003320,ko-sroberta-multitask·knn,dev,이슈,1-1,1-1,True
+1003336,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+1003340,ko-sroberta-multitask·knn,dev,이슈,2-2,1-1,False
+1003428,ko-sroberta-multitask·knn,dev,이슈,2-2,없음,False
+1003649,ko-sroberta-multitask·knn,dev,정기 시황,3-3,없음,False
+1003658,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-4,False
+1003666,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+1003674,ko-sroberta-multitask·knn,dev,이슈,2-2,1-1,False
+1003679,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+1003690,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-4,False
+1003699,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-4,False
+1003701,ko-sroberta-multitask·knn,dev,이슈,4-10,4-9,False
+1003704,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+1003717,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+1003726,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+1003739,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-5,False
+1003750,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+1003762,ko-sroberta-multitask·knn,dev,이슈,2-2,없음,False
+1003767,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+1003774,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+1003788,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+1003803,ko-sroberta-multitask·knn,dev,이슈,2-2,없음,False
+1003807,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+1003816,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+1003832,ko-sroberta-multitask·knn,dev,이슈,2-2,1-1,False
+1003839,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+1003847,ko-sroberta-multitask·knn,dev,이슈,2-2,2-2,True
+1003850,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+1003864,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+1003869,ko-sroberta-multitask·knn,dev,이슈,2-2,없음,False
+1003872,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+1003878,ko-sroberta-multitask·knn,dev,이슈,3-13,3-8,False
+2000022,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+2000023,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+2000025,ko-sroberta-multitask·knn,dev,이슈,2-2,1-1,False
+2000026,ko-sroberta-multitask·knn,dev,이슈,2-2,1-1,False
+2000027,ko-sroberta-multitask·knn,dev,이슈,2-2,1-1,False
+2000028,ko-sroberta-multitask·knn,dev,이슈,2-2,1-2,False
+2000029,ko-sroberta-multitask·knn,dev,이슈,2-2,1-4,False
+2000030,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+2000032,ko-sroberta-multitask·knn,dev,이슈,2-2,없음,False
+2000077,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+2000102,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000104,ko-sroberta-multitask·knn,dev,이슈,2-2,없음,False
+2000105,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000106,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000108,ko-sroberta-multitask·knn,dev,이슈,2-2,없음,False
+2000111,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000112,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000113,ko-sroberta-multitask·knn,test,이슈,2-2,1-1,False
+2000115,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000117,ko-sroberta-multitask·knn,test,이슈,2-2,1-1,False
+2000120,ko-sroberta-multitask·knn,dev,이슈,2-2,2-2,True
+2000122,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000123,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000125,ko-sroberta-multitask·knn,test,이슈,2-2,1-1,False
+2000127,ko-sroberta-multitask·knn,dev,이슈,2-2,2-2,True
+2000128,ko-sroberta-multitask·knn,dev,이슈,2-2,없음,False
+2000129,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000130,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000132,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000140,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000161,ko-sroberta-multitask·knn,test,정기 시황,3-3,5-6,False
+2000171,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000172,ko-sroberta-multitask·knn,test,이슈,2-2,1-1,False
+2000173,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000174,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000176,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-6,False
+2000181,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000183,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000187,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000190,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000192,ko-sroberta-multitask·knn,dev,이슈,3-6,3-6,True
+2000193,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-4,False
+2000195,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000197,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000198,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000199,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000200,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000201,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000220,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000240,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000260,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000280,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000300,ko-sroberta-multitask·knn,test,이슈,3-3,4-5,False
+2000301,ko-sroberta-multitask·knn,test,이슈,3-3,3-3,True
+2000302,ko-sroberta-multitask·knn,test,이슈,2-4,1-3,False
+2000304,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000321,ko-sroberta-multitask·knn,test,이슈,2-4,3-3,False
+2000322,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000323,ko-sroberta-multitask·knn,dev,이슈,2-2,2-2,True
+2000324,ko-sroberta-multitask·knn,dev,이슈,2-2,없음,False
+2000340,ko-sroberta-multitask·knn,dev,이슈,2-2,2-2,True
+2000341,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000342,ko-sroberta-multitask·knn,test,이슈,3-3,3-3,True
+2000343,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000345,ko-sroberta-multitask·knn,dev,이슈,2-3,없음,False
+2000347,ko-sroberta-multitask·knn,test,이슈,2-3,1-1,False
+2000348,ko-sroberta-multitask·knn,dev,이슈,2-2,2-2,True
+2000349,ko-sroberta-multitask·knn,test,이슈,2-2,없음,False
+2000351,ko-sroberta-multitask·knn,test,이슈,2-2,3-3,False
+2000355,ko-sroberta-multitask·knn,test,이슈,2-3,없음,False
+2000356,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000357,ko-sroberta-multitask·knn,test,이슈,2-3,2-3,True
+2000359,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000361,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000363,ko-sroberta-multitask·knn,dev,이슈,2-2,없음,False
+2000364,ko-sroberta-multitask·knn,test,이슈,2-2,2-4,False
+2000367,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000368,ko-sroberta-multitask·knn,test,이슈,2-2,3-4,False
+2000369,ko-sroberta-multitask·knn,dev,이슈,2-2,없음,False
+2000370,ko-sroberta-multitask·knn,dev,이슈,3-3,5-8,False
+2000371,ko-sroberta-multitask·knn,test,이슈,2-2,없음,False
+2000372,ko-sroberta-multitask·knn,test,이슈,2-2,없음,False
+2000373,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000374,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-5,False
+2000375,ko-sroberta-multitask·knn,test,이슈,2-3,1-3,False
+2000376,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000377,ko-sroberta-multitask·knn,test,이슈,2-4,1-3,False
+2000378,ko-sroberta-multitask·knn,dev,이슈,2-6,없음,False
+2000379,ko-sroberta-multitask·knn,dev,이슈,2-2,없음,False
+2000382,ko-sroberta-multitask·knn,test,이슈,2-3,1-3,False
+2000383,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000384,ko-sroberta-multitask·knn,dev,이슈,2-2,2-2,True
+2000386,ko-sroberta-multitask·knn,dev,이슈,2-2,2-2,True
+2000387,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000388,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000390,ko-sroberta-multitask·knn,dev,이슈,2-2,없음,False
+2000391,ko-sroberta-multitask·knn,test,이슈,2-2,2-3,False
+2000392,ko-sroberta-multitask·knn,test,이슈,2-3,없음,False
+2000393,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000394,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000397,ko-sroberta-multitask·knn,test,이슈,2-2,1-1,False
+2000398,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000399,ko-sroberta-multitask·knn,test,이슈,2-2,없음,False
+2000400,ko-sroberta-multitask·knn,test,이슈,2-2,1-2,False
+2000401,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000402,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000403,ko-sroberta-multitask·knn,test,이슈,2-2,없음,False
+2000404,ko-sroberta-multitask·knn,test,이슈,2-4,2-3,False
+2000405,ko-sroberta-multitask·knn,test,이슈,2-2,없음,False
+2000406,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000407,ko-sroberta-multitask·knn,dev,이슈,2-2,3-4,False
+2000408,ko-sroberta-multitask·knn,dev,이슈,2-2,없음,False
+2000409,ko-sroberta-multitask·knn,test,이슈,2-2,3-3,False
+2000410,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000411,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000412,ko-sroberta-multitask·knn,test,이슈,2-2,1-2,False
+2000414,ko-sroberta-multitask·knn,dev,이슈,3-4,3-3,False
+2000415,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000417,ko-sroberta-multitask·knn,test,이슈,2-2,4-4,False
+2000418,ko-sroberta-multitask·knn,test,이슈,2-2,없음,False
+2000419,ko-sroberta-multitask·knn,test,이슈,2-2,1-2,False
+2000420,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000421,ko-sroberta-multitask·knn,test,이슈,2-2,없음,False
+2000422,ko-sroberta-multitask·knn,test,이슈,2-2,없음,False
+2000423,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000424,ko-sroberta-multitask·knn,dev,이슈,2-2,없음,False
+2000425,ko-sroberta-multitask·knn,dev,이슈,2-2,1-2,False
+2000426,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000427,ko-sroberta-multitask·knn,test,이슈,2-2,없음,False
+2000428,ko-sroberta-multitask·knn,dev,이슈,2-2,1-1,False
+2000429,ko-sroberta-multitask·knn,dev,정기 시황,3-3,없음,False
+2000430,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-4,False
+2000432,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000433,ko-sroberta-multitask·knn,test,이슈,2-2,1-1,False
+2000434,ko-sroberta-multitask·knn,test,이슈,2-2,5-5,False
+2000435,ko-sroberta-multitask·knn,dev,정기 시황,3-3,4-4,False
+2000436,ko-sroberta-multitask·knn,dev,이슈,2-3,없음,False
+2000437,ko-sroberta-multitask·knn,test,이슈,2-2,1-1,False
+2000438,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000439,ko-sroberta-multitask·knn,dev,이슈,2-2,없음,False
+2000440,ko-sroberta-multitask·knn,test,이슈,2-2,없음,False
+2000441,ko-sroberta-multitask·knn,test,이슈,2-2,없음,False
+2000442,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+2000443,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+2000445,ko-sroberta-multitask·knn,test,이슈,2-2,1-3,False
+2000446,ko-sroberta-multitask·knn,test,이슈,2-2,없음,False
+2000447,ko-sroberta-multitask·knn,dev,정기 시황,3-3,없음,False
+2000449,ko-sroberta-multitask·knn,dev,이슈,2-2,2-2,True
+2000451,ko-sroberta-multitask·knn,dev,이슈,2-2,2-2,True
+2000452,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+2000453,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+2000454,ko-sroberta-multitask·knn,test,이슈,2-2,1-1,False
+2000455,ko-sroberta-multitask·knn,test,이슈,2-2,1-2,False
+2000456,ko-sroberta-multitask·knn,dev,정기 시황,3-3,없음,False
+2000457,ko-sroberta-multitask·knn,dev,이슈,2-2,2-2,True
+2000458,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+2000459,ko-sroberta-multitask·knn,test,이슈,2-3,2-2,False
+2000460,ko-sroberta-multitask·knn,test,이슈,2-3,2-7,False
+2000462,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000464,ko-sroberta-multitask·knn,dev,정기 시황,3-3,없음,False
+2000465,ko-sroberta-multitask·knn,test,이슈,2-2,없음,False
+2000466,ko-sroberta-multitask·knn,test,이슈,2-2,없음,False
+2000467,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+2000468,ko-sroberta-multitask·knn,test,이슈,2-2,없음,False
+2000469,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+2000470,ko-sroberta-multitask·knn,test,이슈,2-2,1-1,False
+2000471,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000472,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+2000473,ko-sroberta-multitask·knn,test,이슈,2-2,3-3,False
+2000480,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+2000481,ko-sroberta-multitask·knn,test,이슈,2-2,없음,False
+2000482,ko-sroberta-multitask·knn,test,이슈,2-2,1-1,False
+2000483,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000485,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+2000486,ko-sroberta-multitask·knn,test,이슈,2-2,없음,False
+2000487,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+2000488,ko-sroberta-multitask·knn,dev,정기 시황,3-3,없음,False
+2000489,ko-sroberta-multitask·knn,dev,정기 시황,3-3,없음,False
+2000495,ko-sroberta-multitask·knn,test,이슈,2-2,없음,False
+2000496,ko-sroberta-multitask·knn,test,이슈,2-2,4-4,False
+2000497,ko-sroberta-multitask·knn,test,이슈,2-3,3-3,False
+2000499,ko-sroberta-multitask·knn,test,정기 시황,3-3,없음,False
+2000500,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+2000501,ko-sroberta-multitask·knn,test,이슈,2-2,1-1,False
+2000502,ko-sroberta-multitask·knn,test,이슈,2-2,1-1,False
+2000503,ko-sroberta-multitask·knn,dev,이슈,2-2,1-1,False
+2000504,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+2000506,ko-sroberta-multitask·knn,test,이슈,2-2,없음,False
+2000507,ko-sroberta-multitask·knn,test,이슈,2-2,1-2,False
+2000508,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+2000509,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000510,ko-sroberta-multitask·knn,test,이슈,2-2,5-5,False
+2000511,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+2000513,ko-sroberta-multitask·knn,test,이슈,2-2,1-2,False
+2000514,ko-sroberta-multitask·knn,test,이슈,2-2,없음,False
+2000515,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+2000517,ko-sroberta-multitask·knn,test,이슈,2-2,2-4,False
+2000518,ko-sroberta-multitask·knn,test,이슈,2-2,1-1,False
+2000519,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+2000520,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000521,ko-sroberta-multitask·knn,test,이슈,2-3,1-3,False
+2000522,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000523,ko-sroberta-multitask·knn,test,이슈,2-2,3-3,False
+2000525,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000526,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000527,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000528,ko-sroberta-multitask·knn,test,이슈,2-2,없음,False
+2000529,ko-sroberta-multitask·knn,test,이슈,2-2,2-4,False
+2000530,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000533,ko-sroberta-multitask·knn,test,이슈,2-2,없음,False
+2000534,ko-sroberta-multitask·knn,test,이슈,2-2,1-2,False
+2000535,ko-sroberta-multitask·knn,test,이슈,2-2,없음,False
+2000536,ko-sroberta-multitask·knn,test,이슈,2-2,5-5,False
+2000537,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000538,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000539,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000540,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000541,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+2000542,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000543,ko-sroberta-multitask·knn,test,이슈,2-2,1-2,False
+2000545,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000546,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+2000547,ko-sroberta-multitask·knn,test,이슈,2-2,5-5,False
+2000548,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2000549,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000550,ko-sroberta-multitask·knn,dev,이슈,2-2,없음,False
+2000553,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+2000554,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000555,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+2000558,ko-sroberta-multitask·knn,test,이슈,2-3,3-3,False
+2000559,ko-sroberta-multitask·knn,dev,정기 시황,3-3,없음,False
+2000560,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000561,ko-sroberta-multitask·knn,test,이슈,2-2,없음,False
+2000562,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+2000563,ko-sroberta-multitask·knn,test,이슈,2-3,3-4,False
+2000564,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+2000565,ko-sroberta-multitask·knn,test,이슈,2-3,2-2,False
+2000566,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2000567,ko-sroberta-multitask·knn,test,이슈,2-3,2-3,True
+2000568,ko-sroberta-multitask·knn,test,이슈,2-2,5-5,False
+2000569,ko-sroberta-multitask·knn,dev,정기 시황,3-3,없음,False
+2001338,ko-sroberta-multitask·knn,dev,이슈,2-2,3-3,False
+2001339,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2001340,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2001341,ko-sroberta-multitask·knn,test,이슈,2-2,2-3,False
+2001342,ko-sroberta-multitask·knn,test,이슈,2-3,3-4,False
+2001343,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2001344,ko-sroberta-multitask·knn,test,이슈,2-2,5-7,False
+2001345,ko-sroberta-multitask·knn,test,이슈,2-3,2-3,True
+2001346,ko-sroberta-multitask·knn,test,이슈,2-2,2-2,True
+2001360,ko-sroberta-multitask·knn,test,이슈,2-2,없음,False
+2001361,ko-sroberta-multitask·knn,test,이슈,2-2,2-3,False
+2001362,ko-sroberta-multitask·knn,test,정기 시황,3-3,3-3,True
+2001365,ko-sroberta-multitask·knn,dev,이슈,2-4,2-3,False
+2001366,ko-sroberta-multitask·knn,test,이슈,2-3,없음,False
+2001367,ko-sroberta-multitask·knn,dev,정기 시황,3-3,3-3,True
+1002941,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+1002956,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+1002980,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+1003003,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+1003019,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+1003037,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+1003055,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+1003059,ko-sroberta-multitask·snn,dev,이슈,2-2,1-1,False
+1003063,ko-sroberta-multitask·snn,dev,이슈,2-2,2-2,True
+1003157,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+1003168,ko-sroberta-multitask·snn,dev,이슈,2-2,1-1,False
+1003176,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+1003195,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+1003211,ko-sroberta-multitask·snn,dev,정기 시황,12-12,3-3,False
+1003223,ko-sroberta-multitask·snn,dev,이슈,2-2,없음,False
+1003227,ko-sroberta-multitask·snn,dev,정기 시황,11-11,없음,False
+1003243,ko-sroberta-multitask·snn,dev,정기 시황,12-12,3-3,False
+1003261,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+1003262,ko-sroberta-multitask·snn,dev,이슈,1-1,1-1,True
+1003285,ko-sroberta-multitask·snn,dev,이슈,2-2,1-1,False
+1003287,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+1003288,ko-sroberta-multitask·snn,dev,이슈,1-1,1-1,True
+1003303,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+1003304,ko-sroberta-multitask·snn,dev,이슈,1-1,1-2,False
+1003319,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+1003320,ko-sroberta-multitask·snn,dev,이슈,1-1,1-1,True
+1003336,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+1003340,ko-sroberta-multitask·snn,dev,이슈,2-2,1-1,False
+1003428,ko-sroberta-multitask·snn,dev,이슈,2-2,없음,False
+1003649,ko-sroberta-multitask·snn,dev,정기 시황,3-3,없음,False
+1003658,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-4,False
+1003666,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+1003674,ko-sroberta-multitask·snn,dev,이슈,2-2,1-1,False
+1003679,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+1003690,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-4,False
+1003699,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-4,False
+1003701,ko-sroberta-multitask·snn,dev,이슈,4-10,4-9,False
+1003704,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+1003717,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+1003726,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+1003739,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-5,False
+1003750,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+1003762,ko-sroberta-multitask·snn,dev,이슈,2-2,없음,False
+1003767,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+1003774,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+1003788,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+1003803,ko-sroberta-multitask·snn,dev,이슈,2-2,없음,False
+1003807,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+1003816,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+1003832,ko-sroberta-multitask·snn,dev,이슈,2-2,1-1,False
+1003839,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+1003847,ko-sroberta-multitask·snn,dev,이슈,2-2,2-2,True
+1003850,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+1003864,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+1003869,ko-sroberta-multitask·snn,dev,이슈,2-2,없음,False
+1003872,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+1003878,ko-sroberta-multitask·snn,dev,이슈,3-13,3-8,False
+2000022,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+2000023,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+2000025,ko-sroberta-multitask·snn,dev,이슈,2-2,1-1,False
+2000026,ko-sroberta-multitask·snn,dev,이슈,2-2,1-1,False
+2000027,ko-sroberta-multitask·snn,dev,이슈,2-2,1-1,False
+2000028,ko-sroberta-multitask·snn,dev,이슈,2-2,1-2,False
+2000029,ko-sroberta-multitask·snn,dev,이슈,2-2,1-4,False
+2000030,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+2000032,ko-sroberta-multitask·snn,dev,이슈,2-2,없음,False
+2000077,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+2000102,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000104,ko-sroberta-multitask·snn,dev,이슈,2-2,없음,False
+2000105,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000106,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000108,ko-sroberta-multitask·snn,dev,이슈,2-2,없음,False
+2000111,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000112,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000113,ko-sroberta-multitask·snn,test,이슈,2-2,1-1,False
+2000115,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000117,ko-sroberta-multitask·snn,test,이슈,2-2,1-1,False
+2000120,ko-sroberta-multitask·snn,dev,이슈,2-2,2-2,True
+2000122,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000123,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000125,ko-sroberta-multitask·snn,test,이슈,2-2,1-1,False
+2000127,ko-sroberta-multitask·snn,dev,이슈,2-2,2-2,True
+2000128,ko-sroberta-multitask·snn,dev,이슈,2-2,없음,False
+2000129,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000130,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000132,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000140,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000161,ko-sroberta-multitask·snn,test,정기 시황,3-3,5-6,False
+2000171,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000172,ko-sroberta-multitask·snn,test,이슈,2-2,1-1,False
+2000173,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000174,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000176,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-6,False
+2000181,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000183,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000187,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000190,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000192,ko-sroberta-multitask·snn,dev,이슈,3-6,3-6,True
+2000193,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-4,False
+2000195,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000197,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000198,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000199,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000200,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000201,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000220,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000240,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000260,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000280,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000300,ko-sroberta-multitask·snn,test,이슈,3-3,4-5,False
+2000301,ko-sroberta-multitask·snn,test,이슈,3-3,3-3,True
+2000302,ko-sroberta-multitask·snn,test,이슈,2-4,1-3,False
+2000304,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000321,ko-sroberta-multitask·snn,test,이슈,2-4,3-3,False
+2000322,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000323,ko-sroberta-multitask·snn,dev,이슈,2-2,2-2,True
+2000324,ko-sroberta-multitask·snn,dev,이슈,2-2,없음,False
+2000340,ko-sroberta-multitask·snn,dev,이슈,2-2,2-2,True
+2000341,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000342,ko-sroberta-multitask·snn,test,이슈,3-3,3-3,True
+2000343,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000345,ko-sroberta-multitask·snn,dev,이슈,2-3,없음,False
+2000347,ko-sroberta-multitask·snn,test,이슈,2-3,1-1,False
+2000348,ko-sroberta-multitask·snn,dev,이슈,2-2,2-2,True
+2000349,ko-sroberta-multitask·snn,test,이슈,2-2,없음,False
+2000351,ko-sroberta-multitask·snn,test,이슈,2-2,3-3,False
+2000355,ko-sroberta-multitask·snn,test,이슈,2-3,없음,False
+2000356,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000357,ko-sroberta-multitask·snn,test,이슈,2-3,2-3,True
+2000359,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000361,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000363,ko-sroberta-multitask·snn,dev,이슈,2-2,없음,False
+2000364,ko-sroberta-multitask·snn,test,이슈,2-2,2-4,False
+2000367,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000368,ko-sroberta-multitask·snn,test,이슈,2-2,3-4,False
+2000369,ko-sroberta-multitask·snn,dev,이슈,2-2,없음,False
+2000370,ko-sroberta-multitask·snn,dev,이슈,3-3,5-8,False
+2000371,ko-sroberta-multitask·snn,test,이슈,2-2,없음,False
+2000372,ko-sroberta-multitask·snn,test,이슈,2-2,없음,False
+2000373,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000374,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-5,False
+2000375,ko-sroberta-multitask·snn,test,이슈,2-3,1-3,False
+2000376,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000377,ko-sroberta-multitask·snn,test,이슈,2-4,1-3,False
+2000378,ko-sroberta-multitask·snn,dev,이슈,2-6,없음,False
+2000379,ko-sroberta-multitask·snn,dev,이슈,2-2,없음,False
+2000382,ko-sroberta-multitask·snn,test,이슈,2-3,1-3,False
+2000383,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000384,ko-sroberta-multitask·snn,dev,이슈,2-2,2-2,True
+2000386,ko-sroberta-multitask·snn,dev,이슈,2-2,2-2,True
+2000387,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000388,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000390,ko-sroberta-multitask·snn,dev,이슈,2-2,없음,False
+2000391,ko-sroberta-multitask·snn,test,이슈,2-2,2-3,False
+2000392,ko-sroberta-multitask·snn,test,이슈,2-3,없음,False
+2000393,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000394,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000397,ko-sroberta-multitask·snn,test,이슈,2-2,1-1,False
+2000398,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000399,ko-sroberta-multitask·snn,test,이슈,2-2,없음,False
+2000400,ko-sroberta-multitask·snn,test,이슈,2-2,1-2,False
+2000401,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000402,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000403,ko-sroberta-multitask·snn,test,이슈,2-2,없음,False
+2000404,ko-sroberta-multitask·snn,test,이슈,2-4,2-3,False
+2000405,ko-sroberta-multitask·snn,test,이슈,2-2,없음,False
+2000406,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000407,ko-sroberta-multitask·snn,dev,이슈,2-2,3-4,False
+2000408,ko-sroberta-multitask·snn,dev,이슈,2-2,없음,False
+2000409,ko-sroberta-multitask·snn,test,이슈,2-2,3-3,False
+2000410,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000411,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000412,ko-sroberta-multitask·snn,test,이슈,2-2,1-2,False
+2000414,ko-sroberta-multitask·snn,dev,이슈,3-4,3-3,False
+2000415,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000417,ko-sroberta-multitask·snn,test,이슈,2-2,4-4,False
+2000418,ko-sroberta-multitask·snn,test,이슈,2-2,없음,False
+2000419,ko-sroberta-multitask·snn,test,이슈,2-2,1-2,False
+2000420,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000421,ko-sroberta-multitask·snn,test,이슈,2-2,없음,False
+2000422,ko-sroberta-multitask·snn,test,이슈,2-2,없음,False
+2000423,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000424,ko-sroberta-multitask·snn,dev,이슈,2-2,없음,False
+2000425,ko-sroberta-multitask·snn,dev,이슈,2-2,1-2,False
+2000426,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000427,ko-sroberta-multitask·snn,test,이슈,2-2,없음,False
+2000428,ko-sroberta-multitask·snn,dev,이슈,2-2,1-1,False
+2000429,ko-sroberta-multitask·snn,dev,정기 시황,3-3,없음,False
+2000430,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-4,False
+2000432,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000433,ko-sroberta-multitask·snn,test,이슈,2-2,1-1,False
+2000434,ko-sroberta-multitask·snn,test,이슈,2-2,5-5,False
+2000435,ko-sroberta-multitask·snn,dev,정기 시황,3-3,4-4,False
+2000436,ko-sroberta-multitask·snn,dev,이슈,2-3,없음,False
+2000437,ko-sroberta-multitask·snn,test,이슈,2-2,1-1,False
+2000438,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000439,ko-sroberta-multitask·snn,dev,이슈,2-2,없음,False
+2000440,ko-sroberta-multitask·snn,test,이슈,2-2,없음,False
+2000441,ko-sroberta-multitask·snn,test,이슈,2-2,없음,False
+2000442,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+2000443,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+2000445,ko-sroberta-multitask·snn,test,이슈,2-2,1-3,False
+2000446,ko-sroberta-multitask·snn,test,이슈,2-2,없음,False
+2000447,ko-sroberta-multitask·snn,dev,정기 시황,3-3,없음,False
+2000449,ko-sroberta-multitask·snn,dev,이슈,2-2,2-2,True
+2000451,ko-sroberta-multitask·snn,dev,이슈,2-2,2-2,True
+2000452,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+2000453,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+2000454,ko-sroberta-multitask·snn,test,이슈,2-2,1-1,False
+2000455,ko-sroberta-multitask·snn,test,이슈,2-2,1-2,False
+2000456,ko-sroberta-multitask·snn,dev,정기 시황,3-3,없음,False
+2000457,ko-sroberta-multitask·snn,dev,이슈,2-2,2-2,True
+2000458,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+2000459,ko-sroberta-multitask·snn,test,이슈,2-3,2-2,False
+2000460,ko-sroberta-multitask·snn,test,이슈,2-3,2-7,False
+2000462,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000464,ko-sroberta-multitask·snn,dev,정기 시황,3-3,없음,False
+2000465,ko-sroberta-multitask·snn,test,이슈,2-2,없음,False
+2000466,ko-sroberta-multitask·snn,test,이슈,2-2,없음,False
+2000467,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+2000468,ko-sroberta-multitask·snn,test,이슈,2-2,없음,False
+2000469,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+2000470,ko-sroberta-multitask·snn,test,이슈,2-2,1-1,False
+2000471,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000472,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+2000473,ko-sroberta-multitask·snn,test,이슈,2-2,3-3,False
+2000480,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+2000481,ko-sroberta-multitask·snn,test,이슈,2-2,없음,False
+2000482,ko-sroberta-multitask·snn,test,이슈,2-2,1-1,False
+2000483,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000485,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+2000486,ko-sroberta-multitask·snn,test,이슈,2-2,없음,False
+2000487,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+2000488,ko-sroberta-multitask·snn,dev,정기 시황,3-3,없음,False
+2000489,ko-sroberta-multitask·snn,dev,정기 시황,3-3,없음,False
+2000495,ko-sroberta-multitask·snn,test,이슈,2-2,없음,False
+2000496,ko-sroberta-multitask·snn,test,이슈,2-2,4-4,False
+2000497,ko-sroberta-multitask·snn,test,이슈,2-3,3-3,False
+2000499,ko-sroberta-multitask·snn,test,정기 시황,3-3,없음,False
+2000500,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+2000501,ko-sroberta-multitask·snn,test,이슈,2-2,1-1,False
+2000502,ko-sroberta-multitask·snn,test,이슈,2-2,1-1,False
+2000503,ko-sroberta-multitask·snn,dev,이슈,2-2,1-1,False
+2000504,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+2000506,ko-sroberta-multitask·snn,test,이슈,2-2,없음,False
+2000507,ko-sroberta-multitask·snn,test,이슈,2-2,1-2,False
+2000508,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+2000509,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000510,ko-sroberta-multitask·snn,test,이슈,2-2,5-5,False
+2000511,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+2000513,ko-sroberta-multitask·snn,test,이슈,2-2,1-2,False
+2000514,ko-sroberta-multitask·snn,test,이슈,2-2,없음,False
+2000515,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+2000517,ko-sroberta-multitask·snn,test,이슈,2-2,2-4,False
+2000518,ko-sroberta-multitask·snn,test,이슈,2-2,1-1,False
+2000519,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+2000520,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000521,ko-sroberta-multitask·snn,test,이슈,2-3,1-3,False
+2000522,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000523,ko-sroberta-multitask·snn,test,이슈,2-2,3-3,False
+2000525,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000526,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000527,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000528,ko-sroberta-multitask·snn,test,이슈,2-2,없음,False
+2000529,ko-sroberta-multitask·snn,test,이슈,2-2,2-4,False
+2000530,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000533,ko-sroberta-multitask·snn,test,이슈,2-2,없음,False
+2000534,ko-sroberta-multitask·snn,test,이슈,2-2,1-2,False
+2000535,ko-sroberta-multitask·snn,test,이슈,2-2,없음,False
+2000536,ko-sroberta-multitask·snn,test,이슈,2-2,5-5,False
+2000537,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000538,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000539,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000540,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000541,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+2000542,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000543,ko-sroberta-multitask·snn,test,이슈,2-2,1-2,False
+2000545,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000546,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+2000547,ko-sroberta-multitask·snn,test,이슈,2-2,5-5,False
+2000548,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2000549,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000550,ko-sroberta-multitask·snn,dev,이슈,2-2,없음,False
+2000553,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+2000554,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000555,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+2000558,ko-sroberta-multitask·snn,test,이슈,2-3,3-3,False
+2000559,ko-sroberta-multitask·snn,dev,정기 시황,3-3,없음,False
+2000560,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000561,ko-sroberta-multitask·snn,test,이슈,2-2,없음,False
+2000562,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+2000563,ko-sroberta-multitask·snn,test,이슈,2-3,3-4,False
+2000564,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+2000565,ko-sroberta-multitask·snn,test,이슈,2-3,2-2,False
+2000566,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2000567,ko-sroberta-multitask·snn,test,이슈,2-3,2-3,True
+2000568,ko-sroberta-multitask·snn,test,이슈,2-2,5-5,False
+2000569,ko-sroberta-multitask·snn,dev,정기 시황,3-3,없음,False
+2001338,ko-sroberta-multitask·snn,dev,이슈,2-2,3-3,False
+2001339,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2001340,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2001341,ko-sroberta-multitask·snn,test,이슈,2-2,2-3,False
+2001342,ko-sroberta-multitask·snn,test,이슈,2-3,3-4,False
+2001343,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2001344,ko-sroberta-multitask·snn,test,이슈,2-2,5-7,False
+2001345,ko-sroberta-multitask·snn,test,이슈,2-3,2-3,True
+2001346,ko-sroberta-multitask·snn,test,이슈,2-2,2-2,True
+2001360,ko-sroberta-multitask·snn,test,이슈,2-2,없음,False
+2001361,ko-sroberta-multitask·snn,test,이슈,2-2,2-3,False
+2001362,ko-sroberta-multitask·snn,test,정기 시황,3-3,3-3,True
+2001365,ko-sroberta-multitask·snn,dev,이슈,2-4,2-3,False
+2001366,ko-sroberta-multitask·snn,test,이슈,2-3,없음,False
+2001367,ko-sroberta-multitask·snn,dev,정기 시황,3-3,3-3,True
+1002941,위치만,dev,정기 시황,3-3,없음,False
+1002956,위치만,dev,정기 시황,3-3,3-3,True
+1002980,위치만,dev,정기 시황,3-3,3-3,True
+1003003,위치만,dev,정기 시황,3-3,3-3,True
+1003019,위치만,dev,정기 시황,3-3,3-3,True
+1003037,위치만,dev,정기 시황,3-3,3-3,True
+1003055,위치만,dev,정기 시황,3-3,3-3,True
+1003059,위치만,dev,이슈,2-2,1-1,False
+1003063,위치만,dev,이슈,2-2,1-1,False
+1003157,위치만,dev,정기 시황,3-3,3-3,True
+1003168,위치만,dev,이슈,2-2,1-1,False
+1003176,위치만,dev,정기 시황,3-3,3-3,True
+1003195,위치만,dev,정기 시황,3-3,3-3,True
+1003211,위치만,dev,정기 시황,12-12,3-3,False
+1003223,위치만,dev,이슈,2-2,1-1,False
+1003227,위치만,dev,정기 시황,11-11,3-3,False
+1003243,위치만,dev,정기 시황,12-12,3-3,False
+1003261,위치만,dev,정기 시황,3-3,없음,False
+1003262,위치만,dev,이슈,1-1,1-1,True
+1003285,위치만,dev,이슈,2-2,1-1,False
+1003287,위치만,dev,정기 시황,3-3,3-3,True
+1003288,위치만,dev,이슈,1-1,1-1,True
+1003303,위치만,dev,정기 시황,3-3,3-3,True
+1003304,위치만,dev,이슈,1-1,1-2,False
+1003319,위치만,dev,정기 시황,3-3,3-3,True
+1003320,위치만,dev,이슈,1-1,1-2,False
+1003336,위치만,dev,정기 시황,3-3,3-3,True
+1003340,위치만,dev,이슈,2-2,1-1,False
+1003428,위치만,dev,이슈,2-2,1-1,False
+1003649,위치만,dev,정기 시황,3-3,3-3,True
+1003658,위치만,dev,정기 시황,3-3,3-3,True
+1003666,위치만,dev,정기 시황,3-3,3-3,True
+1003674,위치만,dev,이슈,2-2,1-1,False
+1003679,위치만,dev,정기 시황,3-3,3-3,True
+1003690,위치만,dev,정기 시황,3-3,3-3,True
+1003699,위치만,dev,정기 시황,3-3,없음,False
+1003701,위치만,dev,이슈,4-10,3-7,False
+1003704,위치만,dev,정기 시황,3-3,3-4,False
+1003717,위치만,dev,정기 시황,3-3,3-3,True
+1003726,위치만,dev,정기 시황,3-3,3-3,True
+1003739,위치만,dev,정기 시황,3-3,3-3,True
+1003750,위치만,dev,정기 시황,3-3,3-3,True
+1003762,위치만,dev,이슈,2-2,1-1,False
+1003767,위치만,dev,정기 시황,3-3,없음,False
+1003774,위치만,dev,정기 시황,3-3,3-3,True
+1003788,위치만,dev,정기 시황,3-3,3-3,True
+1003803,위치만,dev,이슈,2-2,1-1,False
+1003807,위치만,dev,정기 시황,3-3,3-3,True
+1003816,위치만,dev,정기 시황,3-3,3-3,True
+1003832,위치만,dev,이슈,2-2,1-1,False
+1003839,위치만,dev,정기 시황,3-3,3-3,True
+1003847,위치만,dev,이슈,2-2,1-2,False
+1003850,위치만,dev,정기 시황,3-3,3-3,True
+1003864,위치만,dev,정기 시황,3-3,3-3,True
+1003869,위치만,dev,이슈,2-2,1-1,False
+1003872,위치만,dev,정기 시황,3-3,없음,False
+1003878,위치만,dev,이슈,3-13,2-6,False
+2000022,위치만,dev,정기 시황,3-3,3-3,True
+2000023,위치만,dev,정기 시황,3-3,없음,False
+2000025,위치만,dev,이슈,2-2,1-1,False
+2000026,위치만,dev,이슈,2-2,1-1,False
+2000027,위치만,dev,이슈,2-2,1-1,False
+2000028,위치만,dev,이슈,2-2,1-2,False
+2000029,위치만,dev,이슈,2-2,1-3,False
+2000030,위치만,dev,정기 시황,3-3,3-3,True
+2000032,위치만,dev,이슈,2-2,1-1,False
+2000077,위치만,dev,정기 시황,3-3,3-3,True
+2000102,위치만,test,정기 시황,3-3,없음,False
+2000104,위치만,dev,이슈,2-2,1-2,False
+2000105,위치만,test,정기 시황,3-3,없음,False
+2000106,위치만,test,정기 시황,3-3,3-3,True
+2000108,위치만,dev,이슈,2-2,없음,False
+2000111,위치만,test,정기 시황,3-3,없음,False
+2000112,위치만,test,정기 시황,3-3,없음,False
+2000113,위치만,test,이슈,2-2,1-1,False
+2000115,위치만,test,정기 시황,3-3,3-3,True
+2000117,위치만,test,이슈,2-2,1-1,False
+2000120,위치만,dev,이슈,2-2,1-2,False
+2000122,위치만,test,정기 시황,3-3,3-3,True
+2000123,위치만,test,정기 시황,3-3,3-3,True
+2000125,위치만,test,이슈,2-2,1-1,False
+2000127,위치만,dev,이슈,2-2,1-3,False
+2000128,위치만,dev,이슈,2-2,1-2,False
+2000129,위치만,test,정기 시황,3-3,없음,False
+2000130,위치만,test,정기 시황,3-3,3-3,True
+2000132,위치만,test,정기 시황,3-3,3-3,True
+2000140,위치만,test,정기 시황,3-3,3-3,True
+2000161,위치만,test,정기 시황,3-3,3-3,True
+2000171,위치만,test,정기 시황,3-3,없음,False
+2000172,위치만,test,이슈,2-2,1-1,False
+2000173,위치만,test,정기 시황,3-3,없음,False
+2000174,위치만,test,정기 시황,3-3,없음,False
+2000176,위치만,test,정기 시황,3-3,3-3,True
+2000181,위치만,test,정기 시황,3-3,3-3,True
+2000183,위치만,test,정기 시황,3-3,없음,False
+2000187,위치만,test,정기 시황,3-3,3-3,True
+2000190,위치만,test,정기 시황,3-3,없음,False
+2000192,위치만,dev,이슈,3-6,3-4,False
+2000193,위치만,test,정기 시황,3-3,3-3,True
+2000195,위치만,test,정기 시황,3-3,없음,False
+2000197,위치만,test,정기 시황,3-3,없음,False
+2000198,위치만,test,이슈,2-2,1-2,False
+2000199,위치만,test,이슈,2-2,1-2,False
+2000200,위치만,test,정기 시황,3-3,없음,False
+2000201,위치만,test,정기 시황,3-3,없음,False
+2000220,위치만,test,정기 시황,3-3,3-3,True
+2000240,위치만,test,정기 시황,3-3,3-3,True
+2000260,위치만,test,정기 시황,3-3,3-3,True
+2000280,위치만,test,정기 시황,3-3,없음,False
+2000300,위치만,test,이슈,3-3,2-3,False
+2000301,위치만,test,이슈,3-3,3-3,True
+2000302,위치만,test,이슈,2-4,1-3,False
+2000304,위치만,test,이슈,2-2,1-2,False
+2000321,위치만,test,이슈,2-4,1-1,False
+2000322,위치만,test,정기 시황,3-3,3-3,True
+2000323,위치만,dev,이슈,2-2,1-3,False
+2000324,위치만,dev,이슈,2-2,없음,False
+2000340,위치만,dev,이슈,2-2,1-2,False
+2000341,위치만,test,정기 시황,3-3,없음,False
+2000342,위치만,test,이슈,3-3,없음,False
+2000343,위치만,test,정기 시황,3-3,없음,False
+2000345,위치만,dev,이슈,2-3,없음,False
+2000347,위치만,test,이슈,2-3,1-1,False
+2000348,위치만,dev,이슈,2-2,1-2,False
+2000349,위치만,test,이슈,2-2,1-1,False
+2000351,위치만,test,이슈,2-2,1-1,False
+2000355,위치만,test,이슈,2-3,1-1,False
+2000356,위치만,test,정기 시황,3-3,없음,False
+2000357,위치만,test,이슈,2-3,1-2,False
+2000359,위치만,test,이슈,2-2,1-2,False
+2000361,위치만,test,정기 시황,3-3,없음,False
+2000363,위치만,dev,이슈,2-2,2-2,True
+2000364,위치만,test,이슈,2-2,1-2,False
+2000367,위치만,test,이슈,2-2,1-1,False
+2000368,위치만,test,이슈,2-2,2-2,True
+2000369,위치만,dev,이슈,2-2,1-1,False
+2000370,위치만,dev,이슈,3-3,5-7,False
+2000371,위치만,test,이슈,2-2,1-2,False
+2000372,위치만,test,이슈,2-2,1-1,False
+2000373,위치만,test,이슈,2-2,1-1,False
+2000374,위치만,test,정기 시황,3-3,없음,False
+2000375,위치만,test,이슈,2-3,1-2,False
+2000376,위치만,test,이슈,2-2,1-2,False
+2000377,위치만,test,이슈,2-4,1-2,False
+2000378,위치만,dev,이슈,2-6,1-1,False
+2000379,위치만,dev,이슈,2-2,1-2,False
+2000382,위치만,test,이슈,2-3,1-3,False
+2000383,위치만,test,이슈,2-2,1-1,False
+2000384,위치만,dev,이슈,2-2,2-2,True
+2000386,위치만,dev,이슈,2-2,2-3,False
+2000387,위치만,test,이슈,2-2,1-2,False
+2000388,위치만,test,정기 시황,3-3,없음,False
+2000390,위치만,dev,이슈,2-2,없음,False
+2000391,위치만,test,이슈,2-2,2-3,False
+2000392,위치만,test,이슈,2-3,1-1,False
+2000393,위치만,test,정기 시황,3-3,없음,False
+2000394,위치만,test,이슈,2-2,1-1,False
+2000397,위치만,test,이슈,2-2,1-2,False
+2000398,위치만,test,이슈,2-2,1-3,False
+2000399,위치만,test,이슈,2-2,1-1,False
+2000400,위치만,test,이슈,2-2,1-2,False
+2000401,위치만,test,이슈,2-2,2-2,True
+2000402,위치만,test,이슈,2-2,1-2,False
+2000403,위치만,test,이슈,2-2,1-1,False
+2000404,위치만,test,이슈,2-4,1-2,False
+2000405,위치만,test,이슈,2-2,1-1,False
+2000406,위치만,test,이슈,2-2,1-2,False
+2000407,위치만,dev,이슈,2-2,1-1,False
+2000408,위치만,dev,이슈,2-2,없음,False
+2000409,위치만,test,이슈,2-2,1-1,False
+2000410,위치만,test,이슈,2-2,1-2,False
+2000411,위치만,test,정기 시황,3-3,없음,False
+2000412,위치만,test,이슈,2-2,1-2,False
+2000414,위치만,dev,이슈,3-4,2-2,False
+2000415,위치만,test,이슈,2-2,1-1,False
+2000417,위치만,test,이슈,2-2,1-1,False
+2000418,위치만,test,이슈,2-2,1-1,False
+2000419,위치만,test,이슈,2-2,1-2,False
+2000420,위치만,test,정기 시황,3-3,없음,False
+2000421,위치만,test,이슈,2-2,1-1,False
+2000422,위치만,test,이슈,2-2,1-1,False
+2000423,위치만,test,이슈,2-2,1-3,False
+2000424,위치만,dev,이슈,2-2,없음,False
+2000425,위치만,dev,이슈,2-2,1-1,False
+2000426,위치만,test,이슈,2-2,1-2,False
+2000427,위치만,test,이슈,2-2,1-1,False
+2000428,위치만,dev,이슈,2-2,1-1,False
+2000429,위치만,dev,정기 시황,3-3,없음,False
+2000430,위치만,dev,정기 시황,3-3,2-5,False
+2000432,위치만,test,이슈,2-2,1-2,False
+2000433,위치만,test,이슈,2-2,1-2,False
+2000434,위치만,test,이슈,2-2,1-2,False
+2000435,위치만,dev,정기 시황,3-3,없음,False
+2000436,위치만,dev,이슈,2-3,없음,False
+2000437,위치만,test,이슈,2-2,1-1,False
+2000438,위치만,test,이슈,2-2,1-2,False
+2000439,위치만,dev,이슈,2-2,없음,False
+2000440,위치만,test,이슈,2-2,1-2,False
+2000441,위치만,test,이슈,2-2,1-4,False
+2000442,위치만,dev,정기 시황,3-3,없음,False
+2000443,위치만,dev,정기 시황,3-3,2-2,False
+2000445,위치만,test,이슈,2-2,1-2,False
+2000446,위치만,test,이슈,2-2,1-1,False
+2000447,위치만,dev,정기 시황,3-3,없음,False
+2000449,위치만,dev,이슈,2-2,없음,False
+2000451,위치만,dev,이슈,2-2,2-2,True
+2000452,위치만,dev,정기 시황,3-3,없음,False
+2000453,위치만,dev,정기 시황,3-3,없음,False
+2000454,위치만,test,이슈,2-2,1-2,False
+2000455,위치만,test,이슈,2-2,1-2,False
+2000456,위치만,dev,정기 시황,3-3,없음,False
+2000457,위치만,dev,이슈,2-2,1-2,False
+2000458,위치만,dev,정기 시황,3-3,없음,False
+2000459,위치만,test,이슈,2-3,1-2,False
+2000460,위치만,test,이슈,2-3,1-4,False
+2000462,위치만,test,이슈,2-2,1-2,False
+2000464,위치만,dev,정기 시황,3-3,없음,False
+2000465,위치만,test,이슈,2-2,1-1,False
+2000466,위치만,test,이슈,2-2,없음,False
+2000467,위치만,dev,정기 시황,3-3,없음,False
+2000468,위치만,test,이슈,2-2,1-2,False
+2000469,위치만,dev,정기 시황,3-3,없음,False
+2000470,위치만,test,이슈,2-2,1-1,False
+2000471,위치만,test,이슈,2-2,1-1,False
+2000472,위치만,dev,정기 시황,3-3,없음,False
+2000473,위치만,test,이슈,2-2,2-2,True
+2000480,위치만,dev,정기 시황,3-3,없음,False
+2000481,위치만,test,이슈,2-2,1-1,False
+2000482,위치만,test,이슈,2-2,1-1,False
+2000483,위치만,test,이슈,2-2,1-2,False
+2000485,위치만,dev,정기 시황,3-3,없음,False
+2000486,위치만,test,이슈,2-2,1-1,False
+2000487,위치만,dev,정기 시황,3-3,없음,False
+2000488,위치만,dev,정기 시황,3-3,없음,False
+2000489,위치만,dev,정기 시황,3-3,없음,False
+2000495,위치만,test,이슈,2-2,1-2,False
+2000496,위치만,test,이슈,2-2,1-2,False
+2000497,위치만,test,이슈,2-3,1-2,False
+2000499,위치만,test,정기 시황,3-3,없음,False
+2000500,위치만,dev,정기 시황,3-3,없음,False
+2000501,위치만,test,이슈,2-2,1-1,False
+2000502,위치만,test,이슈,2-2,1-1,False
+2000503,위치만,dev,이슈,2-2,1-2,False
+2000504,위치만,dev,정기 시황,3-3,없음,False
+2000506,위치만,test,이슈,2-2,1-2,False
+2000507,위치만,test,이슈,2-2,1-2,False
+2000508,위치만,dev,정기 시황,3-3,없음,False
+2000509,위치만,test,이슈,2-2,1-2,False
+2000510,위치만,test,이슈,2-2,2-2,True
+2000511,위치만,dev,정기 시황,3-3,없음,False
+2000513,위치만,test,이슈,2-2,1-2,False
+2000514,위치만,test,이슈,2-2,1-1,False
+2000515,위치만,dev,정기 시황,3-3,없음,False
+2000517,위치만,test,이슈,2-2,1-2,False
+2000518,위치만,test,이슈,2-2,1-2,False
+2000519,위치만,dev,정기 시황,3-3,없음,False
+2000520,위치만,test,이슈,2-2,1-3,False
+2000521,위치만,test,이슈,2-3,1-2,False
+2000522,위치만,test,정기 시황,3-3,없음,False
+2000523,위치만,test,이슈,2-2,1-1,False
+2000525,위치만,test,이슈,2-2,1-2,False
+2000526,위치만,test,이슈,2-2,1-2,False
+2000527,위치만,test,이슈,2-2,1-2,False
+2000528,위치만,test,이슈,2-2,1-1,False
+2000529,위치만,test,이슈,2-2,1-2,False
+2000530,위치만,test,이슈,2-2,1-1,False
+2000533,위치만,test,이슈,2-2,1-1,False
+2000534,위치만,test,이슈,2-2,1-2,False
+2000535,위치만,test,이슈,2-2,1-1,False
+2000536,위치만,test,이슈,2-2,1-2,False
+2000537,위치만,test,정기 시황,3-3,없음,False
+2000538,위치만,test,이슈,2-2,1-2,False
+2000539,위치만,test,이슈,2-2,2-2,True
+2000540,위치만,test,이슈,2-2,1-2,False
+2000541,위치만,dev,정기 시황,3-3,없음,False
+2000542,위치만,test,이슈,2-2,1-2,False
+2000543,위치만,test,이슈,2-2,1-3,False
+2000545,위치만,test,이슈,2-2,1-2,False
+2000546,위치만,dev,정기 시황,3-3,없음,False
+2000547,위치만,test,이슈,2-2,1-1,False
+2000548,위치만,test,정기 시황,3-3,없음,False
+2000549,위치만,test,이슈,2-2,1-2,False
+2000550,위치만,dev,이슈,2-2,1-1,False
+2000553,위치만,dev,정기 시황,3-3,없음,False
+2000554,위치만,test,이슈,2-2,1-2,False
+2000555,위치만,dev,정기 시황,3-3,없음,False
+2000558,위치만,test,이슈,2-3,1-3,False
+2000559,위치만,dev,정기 시황,3-3,없음,False
+2000560,위치만,test,이슈,2-2,1-2,False
+2000561,위치만,test,이슈,2-2,1-2,False
+2000562,위치만,dev,정기 시황,3-3,없음,False
+2000563,위치만,test,이슈,2-3,1-2,False
+2000564,위치만,dev,정기 시황,3-3,없음,False
+2000565,위치만,test,이슈,2-3,1-2,False
+2000566,위치만,test,이슈,2-2,1-2,False
+2000567,위치만,test,이슈,2-3,1-2,False
+2000568,위치만,test,이슈,2-2,1-2,False
+2000569,위치만,dev,정기 시황,3-3,없음,False
+2001338,위치만,dev,이슈,2-2,1-1,False
+2001339,위치만,test,정기 시황,3-3,없음,False
+2001340,위치만,test,정기 시황,3-3,없음,False
+2001341,위치만,test,이슈,2-2,1-2,False
+2001342,위치만,test,이슈,2-3,1-2,False
+2001343,위치만,test,정기 시황,3-3,없음,False
+2001344,위치만,test,이슈,2-2,1-2,False
+2001345,위치만,test,이슈,2-3,1-2,False
+2001346,위치만,test,이슈,2-2,1-2,False
+2001360,위치만,test,이슈,2-2,1-1,False
+2001361,위치만,test,이슈,2-2,1-2,False
+2001362,위치만,test,정기 시황,3-3,없음,False
+2001365,위치만,dev,이슈,2-4,1-3,False
+2001366,위치만,test,이슈,2-3,1-2,False
+2001367,위치만,dev,정기 시황,3-3,없음,False
+1002941,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-5,False
+1002956,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+1002980,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+1003003,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+1003019,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-5,False
+1003037,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+1003055,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+1003059,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,없음,False
+1003063,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,1-1,False
+1003157,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+1003168,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,없음,False
+1003176,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-4,False
+1003195,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+1003211,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,12-12,5-5,False
+1003223,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,없음,False
+1003227,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,11-11,3-5,False
+1003243,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,12-12,5-7,False
+1003261,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,5-9,False
+1003262,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,1-1,2-5,False
+1003285,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,없음,False
+1003287,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-5,False
+1003288,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,1-1,3-6,False
+1003303,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+1003304,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,1-1,1-3,False
+1003319,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+1003320,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,1-1,5-6,False
+1003336,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-5,False
+1003340,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,없음,False
+1003428,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,3-3,False
+1003649,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,없음,False
+1003658,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+1003666,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+1003674,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,3-3,False
+1003679,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,5-6,False
+1003690,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+1003699,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,없음,False
+1003701,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,4-10,3-8,False
+1003704,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,없음,False
+1003717,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,4-5,False
+1003726,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,없음,False
+1003739,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,4-5,False
+1003750,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,5-5,False
+1003762,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,없음,False
+1003767,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+1003774,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-4,False
+1003788,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,없음,False
+1003803,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,없음,False
+1003807,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-6,False
+1003816,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,없음,False
+1003832,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,5-5,False
+1003839,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-5,False
+1003847,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,1-6,False
+1003850,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+1003864,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+1003869,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,없음,False
+1003872,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+1003878,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,3-13,2-2,False
+2000022,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+2000023,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-8,False
+2000025,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,5-8,False
+2000026,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,3-5,False
+2000027,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,1-1,False
+2000028,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,1-3,False
+2000029,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,1-4,False
+2000030,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+2000032,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,없음,False
+2000077,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,없음,False
+2000102,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,3-7,False
+2000104,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,1-2,False
+2000105,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,3-3,True
+2000106,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,4-9,False
+2000108,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,2-2,True
+2000111,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,없음,False
+2000112,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,없음,False
+2000113,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,4-4,False
+2000115,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,없음,False
+2000117,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,없음,False
+2000120,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,1-3,False
+2000122,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,3-7,False
+2000123,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,없음,False
+2000125,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,없음,False
+2000127,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,5-8,False
+2000128,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,5-8,False
+2000129,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,5-8,False
+2000130,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,4-9,False
+2000132,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,5-5,False
+2000140,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,3-3,True
+2000161,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,없음,False
+2000171,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,5-8,False
+2000172,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-1,False
+2000173,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,없음,False
+2000174,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,5-8,False
+2000176,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,4-9,False
+2000181,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,4-9,False
+2000183,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,없음,False
+2000187,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,3-4,False
+2000190,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,4-4,False
+2000192,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,3-6,5-9,False
+2000193,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,3-6,False
+2000195,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,5-7,False
+2000197,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,4-8,False
+2000198,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,2-2,True
+2000199,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-1,False
+2000200,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,4-4,False
+2000201,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,3-8,False
+2000220,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,없음,False
+2000240,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,3-4,False
+2000260,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,5-8,False
+2000280,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,5-9,False
+2000300,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,3-3,2-7,False
+2000301,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,3-3,없음,False
+2000302,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-4,1-3,False
+2000304,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-4,False
+2000321,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-4,3-3,False
+2000322,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,4-4,False
+2000323,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,5-6,False
+2000324,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,없음,False
+2000340,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,1-1,False
+2000341,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,5-5,False
+2000342,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,3-3,3-7,False
+2000343,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,5-8,False
+2000345,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-3,5-5,False
+2000347,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-3,없음,False
+2000348,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,3-6,False
+2000349,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,4-9,False
+2000351,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,3-6,False
+2000355,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-3,5-5,False
+2000356,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,5-10,False
+2000357,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-3,5-10,False
+2000359,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,4-4,False
+2000361,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,5-7,False
+2000363,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,2-7,False
+2000364,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-3,False
+2000367,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-4,False
+2000368,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,2-5,False
+2000369,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,5-10,False
+2000370,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,3-3,5-8,False
+2000371,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,4-8,False
+2000372,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,4-7,False
+2000373,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,없음,False
+2000374,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,5-7,False
+2000375,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-3,2-3,True
+2000376,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-2,False
+2000377,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-4,1-3,False
+2000378,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-6,없음,False
+2000379,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,1-4,False
+2000382,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-3,1-3,False
+2000383,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,4-4,False
+2000384,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,4-5,False
+2000386,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,2-7,False
+2000387,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-2,False
+2000388,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,4-6,False
+2000390,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,없음,False
+2000391,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,2-6,False
+2000392,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-3,1-1,False
+2000393,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,5-6,False
+2000394,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-2,False
+2000397,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,5-10,False
+2000398,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-3,False
+2000399,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-1,False
+2000400,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-1,False
+2000401,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,5-8,False
+2000402,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-5,False
+2000403,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,5-5,False
+2000404,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-4,1-3,False
+2000405,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,없음,False
+2000406,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-2,False
+2000407,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,4-6,False
+2000408,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,없음,False
+2000409,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,3-5,False
+2000410,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-2,False
+2000411,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,4-5,False
+2000412,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-6,False
+2000414,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,3-4,2-4,False
+2000415,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,4-4,False
+2000417,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,3-4,False
+2000418,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-1,False
+2000419,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,5-5,False
+2000420,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,5-7,False
+2000421,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,4-4,False
+2000422,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-1,False
+2000423,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-3,False
+2000424,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,없음,False
+2000425,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,없음,False
+2000426,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,5-9,False
+2000427,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,3-3,False
+2000428,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,1-1,False
+2000429,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,2-7,False
+2000430,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,2-5,False
+2000432,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,5-7,False
+2000433,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,5-7,False
+2000434,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,4-9,False
+2000435,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,없음,False
+2000436,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-3,4-4,False
+2000437,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-1,False
+2000438,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,4-4,False
+2000439,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,없음,False
+2000440,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-2,False
+2000441,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-4,False
+2000442,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-7,False
+2000443,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,2-3,False
+2000445,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,5-8,False
+2000446,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-5,False
+2000447,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-5,False
+2000449,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,4-4,False
+2000451,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,2-2,True
+2000452,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-5,False
+2000453,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-7,False
+2000454,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,3-8,False
+2000455,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,4-6,False
+2000456,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+2000457,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,3-8,False
+2000458,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-6,False
+2000459,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-3,4-9,False
+2000460,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-3,1-2,False
+2000462,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-4,False
+2000464,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,5-5,False
+2000465,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,3-5,False
+2000466,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,없음,False
+2000467,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-5,False
+2000468,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,4-7,False
+2000469,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,5-6,False
+2000470,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,3-5,False
+2000471,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-1,False
+2000472,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-4,False
+2000473,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,5-8,False
+2000480,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+2000481,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,3-7,False
+2000482,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,5-7,False
+2000483,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-1,False
+2000485,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+2000486,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,3-8,False
+2000487,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-5,False
+2000488,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,5-5,False
+2000489,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,5-6,False
+2000495,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-5,False
+2000496,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-1,False
+2000497,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-3,4-5,False
+2000499,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,4-6,False
+2000500,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-5,False
+2000501,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,5-7,False
+2000502,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,3-3,False
+2000503,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,1-1,False
+2000504,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+2000506,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,없음,False
+2000507,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,3-4,False
+2000508,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,없음,False
+2000509,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-1,False
+2000510,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,4-5,False
+2000511,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-4,False
+2000513,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,없음,False
+2000514,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,4-6,False
+2000515,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,5-6,False
+2000517,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-2,False
+2000518,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,5-8,False
+2000519,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,5-7,False
+2000520,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-2,False
+2000521,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-3,1-5,False
+2000522,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,3-5,False
+2000523,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,4-9,False
+2000525,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,3-4,False
+2000526,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,5-10,False
+2000527,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,2-7,False
+2000528,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,5-7,False
+2000529,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,4-8,False
+2000530,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,5-6,False
+2000533,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-4,False
+2000534,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-2,False
+2000535,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,4-6,False
+2000536,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,3-6,False
+2000537,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,5-5,False
+2000538,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-6,False
+2000539,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,2-2,True
+2000540,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-3,False
+2000541,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-4,False
+2000542,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-6,False
+2000543,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,4-4,False
+2000545,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-3,False
+2000546,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+2000547,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,3-8,False
+2000548,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,3-3,True
+2000549,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-3,False
+2000550,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,3-7,False
+2000553,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,4-5,False
+2000554,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,4-9,False
+2000555,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,4-6,False
+2000558,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-3,2-3,True
+2000559,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,없음,False
+2000560,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,2-7,False
+2000561,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-4,False
+2000562,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,4-5,False
+2000563,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-3,4-8,False
+2000564,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,없음,False
+2000565,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-3,2-7,False
+2000566,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-2,False
+2000567,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-3,1-2,False
+2000568,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,2-2,True
+2000569,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+2001338,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-2,5-6,False
+2001339,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,5-6,False
+2001340,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,4-8,False
+2001341,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,3-8,False
+2001342,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-3,1-3,False
+2001343,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,3-4,False
+2001344,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,2-6,False
+2001345,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-3,1-3,False
+2001346,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-2,False
+2001360,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-1,False
+2001361,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-2,1-1,False
+2001362,ko-sroberta-multitask·knn·클러스터 특징만,test,정기 시황,3-3,4-6,False
+2001365,ko-sroberta-multitask·knn·클러스터 특징만,dev,이슈,2-4,4-7,False
+2001366,ko-sroberta-multitask·knn·클러스터 특징만,test,이슈,2-3,4-9,False
+2001367,ko-sroberta-multitask·knn·클러스터 특징만,dev,정기 시황,3-3,5-6,False
+1002941,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,3-5,False
+1002956,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+1002980,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+1003003,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+1003019,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+1003037,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+1003055,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,3-4,False
+1003059,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,없음,False
+1003063,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,1-1,False
+1003157,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+1003168,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,1-1,False
+1003176,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,3-4,False
+1003195,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+1003211,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,12-12,5-5,False
+1003223,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,없음,False
+1003227,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,11-11,3-4,False
+1003243,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,12-12,4-7,False
+1003261,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,5-9,False
+1003262,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,1-1,2-5,False
+1003285,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,없음,False
+1003287,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,5-6,False
+1003288,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,1-1,4-6,False
+1003303,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+1003304,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,1-1,5-9,False
+1003319,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,없음,False
+1003320,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,1-1,5-6,False
+1003336,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,4-5,False
+1003340,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,없음,False
+1003428,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,3-3,False
+1003649,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,4-4,False
+1003658,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+1003666,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+1003674,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,3-3,False
+1003679,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,5-6,False
+1003690,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+1003699,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,없음,False
+1003701,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,4-10,3-7,False
+1003704,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,없음,False
+1003717,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,5-5,False
+1003726,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,없음,False
+1003739,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,5-5,False
+1003750,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,4-4,False
+1003762,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,없음,False
+1003767,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+1003774,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,4-5,False
+1003788,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,없음,False
+1003803,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,없음,False
+1003807,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,4-6,False
+1003816,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,5-6,False
+1003832,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,4-5,False
+1003839,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,5-5,False
+1003847,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,1-6,False
+1003850,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,없음,False
+1003864,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+1003869,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,없음,False
+1003872,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+1003878,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,3-13,2-2,False
+2000022,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+2000023,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,4-5,False
+2000025,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,5-8,False
+2000026,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,5-5,False
+2000027,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,1-1,False
+2000028,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,1-3,False
+2000029,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,1-4,False
+2000030,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,없음,False
+2000032,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,1-1,False
+2000077,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,4-4,False
+2000102,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,4-7,False
+2000104,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,2-2,True
+2000105,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,4-4,False
+2000106,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,4-9,False
+2000108,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,2-2,True
+2000111,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,없음,False
+2000112,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,없음,False
+2000113,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,4-4,False
+2000115,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,4-4,False
+2000117,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,없음,False
+2000120,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,1-3,False
+2000122,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,없음,False
+2000123,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,5-8,False
+2000125,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,없음,False
+2000127,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,5-8,False
+2000128,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,1-2,False
+2000129,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,5-9,False
+2000130,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,3-8,False
+2000132,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,5-5,False
+2000140,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,3-4,False
+2000161,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,없음,False
+2000171,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,4-5,False
+2000172,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-1,False
+2000173,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,5-6,False
+2000174,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,없음,False
+2000176,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,4-6,False
+2000181,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,4-4,False
+2000183,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,4-9,False
+2000187,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,3-4,False
+2000190,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,5-5,False
+2000192,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,3-6,5-10,False
+2000193,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,4-9,False
+2000195,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,5-9,False
+2000197,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,4-8,False
+2000198,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-2,False
+2000199,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-1,False
+2000200,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,4-9,False
+2000201,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,5-10,False
+2000220,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,없음,False
+2000240,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,4-8,False
+2000260,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,5-8,False
+2000280,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,5-9,False
+2000300,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,3-3,2-7,False
+2000301,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,3-3,3-3,True
+2000302,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-4,1-3,False
+2000304,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-4,False
+2000321,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-4,3-3,False
+2000322,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,4-5,False
+2000323,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,5-6,False
+2000324,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,없음,False
+2000340,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,1-1,False
+2000341,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,5-10,False
+2000342,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,3-3,3-8,False
+2000343,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,4-8,False
+2000345,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-3,5-5,False
+2000347,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-3,1-1,False
+2000348,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,3-6,False
+2000349,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,4-8,False
+2000351,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,3-8,False
+2000355,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-3,1-1,False
+2000356,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,4-7,False
+2000357,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-3,5-10,False
+2000359,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,4-4,False
+2000361,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,4-7,False
+2000363,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,2-2,True
+2000364,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-1,False
+2000367,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,4-9,False
+2000368,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,2-5,False
+2000369,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,3-7,False
+2000370,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,3-3,5-8,False
+2000371,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,5-8,False
+2000372,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,4-4,False
+2000373,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,없음,False
+2000374,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,4-7,False
+2000375,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-3,2-3,True
+2000376,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-2,False
+2000377,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-4,1-3,False
+2000378,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-6,1-1,False
+2000379,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,1-2,False
+2000382,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-3,1-3,False
+2000383,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,4-4,False
+2000384,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,4-5,False
+2000386,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,2-7,False
+2000387,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-2,False
+2000388,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,4-6,False
+2000390,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,2-2,True
+2000391,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,2-6,False
+2000392,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-3,1-1,False
+2000393,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,5-6,False
+2000394,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-2,False
+2000397,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,2-2,True
+2000398,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-3,False
+2000399,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-1,False
+2000400,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-1,False
+2000401,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,5-8,False
+2000402,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-5,False
+2000403,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,5-5,False
+2000404,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-4,1-3,False
+2000405,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-1,False
+2000406,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-2,False
+2000407,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,4-5,False
+2000408,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,3-3,False
+2000409,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,3-5,False
+2000410,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-1,False
+2000411,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,4-5,False
+2000412,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-6,False
+2000414,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,3-4,3-4,True
+2000415,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,2-4,False
+2000417,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,4-4,False
+2000418,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-1,False
+2000419,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,5-5,False
+2000420,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,4-6,False
+2000421,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,4-4,False
+2000422,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-1,False
+2000423,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-3,False
+2000424,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,없음,False
+2000425,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,4-4,False
+2000426,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,5-9,False
+2000427,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,3-3,False
+2000428,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,1-1,False
+2000429,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,2-7,False
+2000430,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,2-5,False
+2000432,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,5-7,False
+2000433,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-2,False
+2000434,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,5-10,False
+2000435,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,5-6,False
+2000436,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-3,없음,False
+2000437,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-1,False
+2000438,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,4-4,False
+2000439,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,없음,False
+2000440,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,2-2,True
+2000441,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-6,False
+2000442,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,5-8,False
+2000443,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,2-3,False
+2000445,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,5-8,False
+2000446,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,3-5,False
+2000447,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,5-5,False
+2000449,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,4-4,False
+2000451,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,없음,False
+2000452,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,5-6,False
+2000453,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,3-7,False
+2000454,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,4-8,False
+2000455,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,4-5,False
+2000456,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+2000457,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,5-9,False
+2000458,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,4-6,False
+2000459,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-3,4-9,False
+2000460,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-3,1-2,False
+2000462,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-4,False
+2000464,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,5-5,False
+2000465,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,3-5,False
+2000466,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,없음,False
+2000467,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,3-7,False
+2000468,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,4-9,False
+2000469,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+2000470,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,3-8,False
+2000471,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-1,False
+2000472,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,없음,False
+2000473,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,4-8,False
+2000480,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,없음,False
+2000481,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,3-6,False
+2000482,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,5-10,False
+2000483,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-1,False
+2000485,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,3-3,True
+2000486,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,4-8,False
+2000487,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,3-8,False
+2000488,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,5-5,False
+2000489,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,4-6,False
+2000495,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,2-5,False
+2000496,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-1,False
+2000497,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-3,4-5,False
+2000499,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,4-6,False
+2000500,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,3-5,False
+2000501,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,4-7,False
+2000502,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,3-4,False
+2000503,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,1-1,False
+2000504,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,4-8,False
+2000506,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,없음,False
+2000507,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,3-4,False
+2000508,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,없음,False
+2000509,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,5-6,False
+2000510,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,5-5,False
+2000511,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,3-5,False
+2000513,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,없음,False
+2000514,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,4-6,False
+2000515,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,없음,False
+2000517,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,5-7,False
+2000518,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,5-9,False
+2000519,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,5-8,False
+2000520,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-2,False
+2000521,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-3,3-8,False
+2000522,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,없음,False
+2000523,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,5-6,False
+2000525,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,4-4,False
+2000526,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,5-9,False
+2000527,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-3,False
+2000528,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,4-7,False
+2000529,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-2,False
+2000530,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,5-10,False
+2000533,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-4,False
+2000534,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-2,False
+2000535,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,4-6,False
+2000536,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,5-6,False
+2000537,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,5-6,False
+2000538,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-4,False
+2000539,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,2-2,True
+2000540,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-3,False
+2000541,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,5-7,False
+2000542,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-5,False
+2000543,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,4-6,False
+2000545,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-3,False
+2000546,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,5-7,False
+2000547,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,5-5,False
+2000548,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,없음,False
+2000549,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,5-8,False
+2000550,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,3-7,False
+2000553,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,4-5,False
+2000554,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,4-9,False
+2000555,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,4-4,False
+2000558,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-3,1-4,False
+2000559,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,5-6,False
+2000560,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,2-2,True
+2000561,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-4,False
+2000562,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,5-6,False
+2000563,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-3,5-8,False
+2000564,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,없음,False
+2000565,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-3,4-8,False
+2000566,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-2,False
+2000567,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-3,2-2,False
+2000568,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,2-2,True
+2000569,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,5-7,False
+2001338,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-2,5-6,False
+2001339,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,4-6,False
+2001340,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,4-7,False
+2001341,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-6,False
+2001342,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-3,1-3,False
+2001343,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,4-4,False
+2001344,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,2-7,False
+2001345,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-3,1-3,False
+2001346,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-3,False
+2001360,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-1,False
+2001361,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-2,1-4,False
+2001362,ko-sroberta-multitask·snn·클러스터 특징만,test,정기 시황,3-3,5-7,False
+2001365,ko-sroberta-multitask·snn·클러스터 특징만,dev,이슈,2-4,4-9,False
+2001366,ko-sroberta-multitask·snn·클러스터 특징만,test,이슈,2-3,2-7,False
+2001367,ko-sroberta-multitask·snn·클러스터 특징만,dev,정기 시황,3-3,5-6,False
+1002941,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1002956,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1002980,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003003,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003019,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003037,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003055,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003059,규칙 v0.3,dev,이슈,2-2,2-2,True
+1003063,규칙 v0.3,dev,이슈,2-2,2-2,True
+1003157,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003168,규칙 v0.3,dev,이슈,2-2,2-2,True
+1003176,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003195,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003211,규칙 v0.3,dev,정기 시황,12-12,12-12,True
+1003223,규칙 v0.3,dev,이슈,2-2,2-2,True
+1003227,규칙 v0.3,dev,정기 시황,11-11,11-11,True
+1003243,규칙 v0.3,dev,정기 시황,12-12,12-12,True
+1003261,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003262,규칙 v0.3,dev,이슈,1-1,1-1,True
+1003285,규칙 v0.3,dev,이슈,2-2,2-2,True
+1003287,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003288,규칙 v0.3,dev,이슈,1-1,1-1,True
+1003303,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003304,규칙 v0.3,dev,이슈,1-1,1-1,True
+1003319,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003320,규칙 v0.3,dev,이슈,1-1,1-1,True
+1003336,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003340,규칙 v0.3,dev,이슈,2-2,2-2,True
+1003428,규칙 v0.3,dev,이슈,2-2,2-2,True
+1003649,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003658,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003666,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003674,규칙 v0.3,dev,이슈,2-2,2-2,True
+1003679,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003690,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003699,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003701,규칙 v0.3,dev,이슈,4-10,4-10,True
+1003704,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003717,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003726,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003739,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003750,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003762,규칙 v0.3,dev,이슈,2-2,2-2,True
+1003767,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003774,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003788,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003803,규칙 v0.3,dev,이슈,2-2,2-2,True
+1003807,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003816,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003832,규칙 v0.3,dev,이슈,2-2,2-2,True
+1003839,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003847,규칙 v0.3,dev,이슈,2-2,2-2,True
+1003850,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003864,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003869,규칙 v0.3,dev,이슈,2-2,2-2,True
+1003872,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+1003878,규칙 v0.3,dev,이슈,3-13,3-13,True
+2000022,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000023,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000025,규칙 v0.3,dev,이슈,2-2,2-2,True
+2000026,규칙 v0.3,dev,이슈,2-2,2-2,True
+2000027,규칙 v0.3,dev,이슈,2-2,2-2,True
+2000028,규칙 v0.3,dev,이슈,2-2,2-2,True
+2000029,규칙 v0.3,dev,이슈,2-2,2-2,True
+2000030,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000032,규칙 v0.3,dev,이슈,2-2,2-2,True
+2000077,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000102,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000104,규칙 v0.3,dev,이슈,2-2,2-2,True
+2000105,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000106,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000108,규칙 v0.3,dev,이슈,2-2,2-2,True
+2000111,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000112,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000113,규칙 v0.3,test,이슈,2-2,2-2,True
+2000115,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000117,규칙 v0.3,test,이슈,2-2,2-2,True
+2000120,규칙 v0.3,dev,이슈,2-2,2-2,True
+2000122,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000123,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000125,규칙 v0.3,test,이슈,2-2,2-2,True
+2000127,규칙 v0.3,dev,이슈,2-2,2-2,True
+2000128,규칙 v0.3,dev,이슈,2-2,2-2,True
+2000129,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000130,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000132,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000140,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000161,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000171,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000172,규칙 v0.3,test,이슈,2-2,2-2,True
+2000173,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000174,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000176,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000181,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000183,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000187,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000190,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000192,규칙 v0.3,dev,이슈,3-6,3-6,True
+2000193,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000195,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000197,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000198,규칙 v0.3,test,이슈,2-2,2-2,True
+2000199,규칙 v0.3,test,이슈,2-2,2-2,True
+2000200,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000201,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000220,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000240,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000260,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000280,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000300,규칙 v0.3,test,이슈,3-3,3-3,True
+2000301,규칙 v0.3,test,이슈,3-3,3-3,True
+2000302,규칙 v0.3,test,이슈,2-4,2-4,True
+2000304,규칙 v0.3,test,이슈,2-2,2-2,True
+2000321,규칙 v0.3,test,이슈,2-4,2-4,True
+2000322,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000323,규칙 v0.3,dev,이슈,2-2,2-2,True
+2000324,규칙 v0.3,dev,이슈,2-2,2-2,True
+2000340,규칙 v0.3,dev,이슈,2-2,2-2,True
+2000341,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000342,규칙 v0.3,test,이슈,3-3,3-3,True
+2000343,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000345,규칙 v0.3,dev,이슈,2-3,2-3,True
+2000347,규칙 v0.3,test,이슈,2-3,2-3,True
+2000348,규칙 v0.3,dev,이슈,2-2,2-2,True
+2000349,규칙 v0.3,test,이슈,2-2,2-2,True
+2000351,규칙 v0.3,test,이슈,2-2,2-2,True
+2000355,규칙 v0.3,test,이슈,2-3,2-3,True
+2000356,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000357,규칙 v0.3,test,이슈,2-3,2-3,True
+2000359,규칙 v0.3,test,이슈,2-2,2-2,True
+2000361,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000363,규칙 v0.3,dev,이슈,2-2,2-2,True
+2000364,규칙 v0.3,test,이슈,2-2,2-2,True
+2000367,규칙 v0.3,test,이슈,2-2,2-2,True
+2000368,규칙 v0.3,test,이슈,2-2,2-2,True
+2000369,규칙 v0.3,dev,이슈,2-2,2-2,True
+2000370,규칙 v0.3,dev,이슈,3-3,없음,False
+2000371,규칙 v0.3,test,이슈,2-2,2-2,True
+2000372,규칙 v0.3,test,이슈,2-2,2-2,True
+2000373,규칙 v0.3,test,이슈,2-2,2-2,True
+2000374,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000375,규칙 v0.3,test,이슈,2-3,2-3,True
+2000376,규칙 v0.3,test,이슈,2-2,2-2,True
+2000377,규칙 v0.3,test,이슈,2-4,2-4,True
+2000378,규칙 v0.3,dev,이슈,2-6,2-6,True
+2000379,규칙 v0.3,dev,이슈,2-2,2-2,True
+2000382,규칙 v0.3,test,이슈,2-3,2-3,True
+2000383,규칙 v0.3,test,이슈,2-2,2-2,True
+2000384,규칙 v0.3,dev,이슈,2-2,2-2,True
+2000386,규칙 v0.3,dev,이슈,2-2,2-2,True
+2000387,규칙 v0.3,test,이슈,2-2,2-2,True
+2000388,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000390,규칙 v0.3,dev,이슈,2-2,2-2,True
+2000391,규칙 v0.3,test,이슈,2-2,2-2,True
+2000392,규칙 v0.3,test,이슈,2-3,2-3,True
+2000393,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000394,규칙 v0.3,test,이슈,2-2,2-2,True
+2000397,규칙 v0.3,test,이슈,2-2,2-2,True
+2000398,규칙 v0.3,test,이슈,2-2,2-2,True
+2000399,규칙 v0.3,test,이슈,2-2,2-2,True
+2000400,규칙 v0.3,test,이슈,2-2,2-2,True
+2000401,규칙 v0.3,test,이슈,2-2,2-2,True
+2000402,규칙 v0.3,test,이슈,2-2,2-2,True
+2000403,규칙 v0.3,test,이슈,2-2,2-2,True
+2000404,규칙 v0.3,test,이슈,2-4,2-4,True
+2000405,규칙 v0.3,test,이슈,2-2,2-2,True
+2000406,규칙 v0.3,test,이슈,2-2,2-2,True
+2000407,규칙 v0.3,dev,이슈,2-2,2-2,True
+2000408,규칙 v0.3,dev,이슈,2-2,2-2,True
+2000409,규칙 v0.3,test,이슈,2-2,2-3,False
+2000410,규칙 v0.3,test,이슈,2-2,2-2,True
+2000411,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000412,규칙 v0.3,test,이슈,2-2,2-2,True
+2000414,규칙 v0.3,dev,이슈,3-4,3-4,True
+2000415,규칙 v0.3,test,이슈,2-2,2-2,True
+2000417,규칙 v0.3,test,이슈,2-2,2-2,True
+2000418,규칙 v0.3,test,이슈,2-2,2-2,True
+2000419,규칙 v0.3,test,이슈,2-2,2-2,True
+2000420,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000421,규칙 v0.3,test,이슈,2-2,2-2,True
+2000422,규칙 v0.3,test,이슈,2-2,2-2,True
+2000423,규칙 v0.3,test,이슈,2-2,2-2,True
+2000424,규칙 v0.3,dev,이슈,2-2,2-2,True
+2000425,규칙 v0.3,dev,이슈,2-2,2-2,True
+2000426,규칙 v0.3,test,이슈,2-2,2-2,True
+2000427,규칙 v0.3,test,이슈,2-2,2-2,True
+2000428,규칙 v0.3,dev,이슈,2-2,없음,False
+2000429,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000430,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000432,규칙 v0.3,test,이슈,2-2,2-2,True
+2000433,규칙 v0.3,test,이슈,2-2,2-4,False
+2000434,규칙 v0.3,test,이슈,2-2,2-2,True
+2000435,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000436,규칙 v0.3,dev,이슈,2-3,2-3,True
+2000437,규칙 v0.3,test,이슈,2-2,2-2,True
+2000438,규칙 v0.3,test,이슈,2-2,2-2,True
+2000439,규칙 v0.3,dev,이슈,2-2,2-2,True
+2000440,규칙 v0.3,test,이슈,2-2,2-2,True
+2000441,규칙 v0.3,test,이슈,2-2,2-2,True
+2000442,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000443,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000445,규칙 v0.3,test,이슈,2-2,2-2,True
+2000446,규칙 v0.3,test,이슈,2-2,2-2,True
+2000447,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000449,규칙 v0.3,dev,이슈,2-2,2-2,True
+2000451,규칙 v0.3,dev,이슈,2-2,2-2,True
+2000452,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000453,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000454,규칙 v0.3,test,이슈,2-2,2-2,True
+2000455,규칙 v0.3,test,이슈,2-2,2-2,True
+2000456,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000457,규칙 v0.3,dev,이슈,2-2,2-2,True
+2000458,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000459,규칙 v0.3,test,이슈,2-3,2-3,True
+2000460,규칙 v0.3,test,이슈,2-3,2-3,True
+2000462,규칙 v0.3,test,이슈,2-2,2-2,True
+2000464,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000465,규칙 v0.3,test,이슈,2-2,2-2,True
+2000466,규칙 v0.3,test,이슈,2-2,2-2,True
+2000467,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000468,규칙 v0.3,test,이슈,2-2,2-2,True
+2000469,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000470,규칙 v0.3,test,이슈,2-2,2-2,True
+2000471,규칙 v0.3,test,이슈,2-2,2-2,True
+2000472,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000473,규칙 v0.3,test,이슈,2-2,2-2,True
+2000480,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000481,규칙 v0.3,test,이슈,2-2,2-2,True
+2000482,규칙 v0.3,test,이슈,2-2,2-2,True
+2000483,규칙 v0.3,test,이슈,2-2,2-2,True
+2000485,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000486,규칙 v0.3,test,이슈,2-2,2-2,True
+2000487,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000488,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000489,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000495,규칙 v0.3,test,이슈,2-2,2-2,True
+2000496,규칙 v0.3,test,이슈,2-2,2-2,True
+2000497,규칙 v0.3,test,이슈,2-3,2-3,True
+2000499,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000500,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000501,규칙 v0.3,test,이슈,2-2,2-2,True
+2000502,규칙 v0.3,test,이슈,2-2,2-2,True
+2000503,규칙 v0.3,dev,이슈,2-2,2-2,True
+2000504,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000506,규칙 v0.3,test,이슈,2-2,2-2,True
+2000507,규칙 v0.3,test,이슈,2-2,2-2,True
+2000508,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000509,규칙 v0.3,test,이슈,2-2,2-2,True
+2000510,규칙 v0.3,test,이슈,2-2,2-2,True
+2000511,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000513,규칙 v0.3,test,이슈,2-2,2-2,True
+2000514,규칙 v0.3,test,이슈,2-2,2-2,True
+2000515,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000517,규칙 v0.3,test,이슈,2-2,2-2,True
+2000518,규칙 v0.3,test,이슈,2-2,2-2,True
+2000519,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000520,규칙 v0.3,test,이슈,2-2,2-2,True
+2000521,규칙 v0.3,test,이슈,2-3,2-3,True
+2000522,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000523,규칙 v0.3,test,이슈,2-2,2-2,True
+2000525,규칙 v0.3,test,이슈,2-2,2-2,True
+2000526,규칙 v0.3,test,이슈,2-2,2-2,True
+2000527,규칙 v0.3,test,이슈,2-2,2-2,True
+2000528,규칙 v0.3,test,이슈,2-2,2-2,True
+2000529,규칙 v0.3,test,이슈,2-2,2-2,True
+2000530,규칙 v0.3,test,이슈,2-2,2-2,True
+2000533,규칙 v0.3,test,이슈,2-2,2-2,True
+2000534,규칙 v0.3,test,이슈,2-2,2-2,True
+2000535,규칙 v0.3,test,이슈,2-2,2-2,True
+2000536,규칙 v0.3,test,이슈,2-2,2-2,True
+2000537,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000538,규칙 v0.3,test,이슈,2-2,2-2,True
+2000539,규칙 v0.3,test,이슈,2-2,2-2,True
+2000540,규칙 v0.3,test,이슈,2-2,2-2,True
+2000541,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000542,규칙 v0.3,test,이슈,2-2,2-2,True
+2000543,규칙 v0.3,test,이슈,2-2,2-2,True
+2000545,규칙 v0.3,test,이슈,2-2,2-2,True
+2000546,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000547,규칙 v0.3,test,이슈,2-2,2-2,True
+2000548,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2000549,규칙 v0.3,test,이슈,2-2,2-2,True
+2000550,규칙 v0.3,dev,이슈,2-2,2-2,True
+2000553,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000554,규칙 v0.3,test,이슈,2-2,2-2,True
+2000555,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000558,규칙 v0.3,test,이슈,2-3,2-3,True
+2000559,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000560,규칙 v0.3,test,이슈,2-2,2-2,True
+2000561,규칙 v0.3,test,이슈,2-2,2-2,True
+2000562,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000563,규칙 v0.3,test,이슈,2-3,2-3,True
+2000564,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2000565,규칙 v0.3,test,이슈,2-3,2-2,False
+2000566,규칙 v0.3,test,이슈,2-2,2-2,True
+2000567,규칙 v0.3,test,이슈,2-3,2-3,True
+2000568,규칙 v0.3,test,이슈,2-2,2-2,True
+2000569,규칙 v0.3,dev,정기 시황,3-3,3-3,True
+2001338,규칙 v0.3,dev,이슈,2-2,2-2,True
+2001339,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2001340,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2001341,규칙 v0.3,test,이슈,2-2,2-2,True
+2001342,규칙 v0.3,test,이슈,2-3,2-3,True
+2001343,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2001344,규칙 v0.3,test,이슈,2-2,2-2,True
+2001345,규칙 v0.3,test,이슈,2-3,2-3,True
+2001346,규칙 v0.3,test,이슈,2-2,2-2,True
+2001360,규칙 v0.3,test,이슈,2-2,2-2,True
+2001361,규칙 v0.3,test,이슈,2-2,2-2,True
+2001362,규칙 v0.3,test,정기 시황,3-3,3-3,True
+2001365,규칙 v0.3,dev,이슈,2-4,2-4,True
+2001366,규칙 v0.3,test,이슈,2-3,2-3,True
+2001367,규칙 v0.3,dev,정기 시황,3-3,3-3,True

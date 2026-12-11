@@ -56,3 +56,4 @@ examples/kb_eval/**/topic*/cache/
 examples/kb_dataset/annotations/forms.json
 examples/kb_dataset/annotations/backup/
 examples/kb_eval/**/*_kg_*.json
+examples/kb_eval/semantic_split/cache/

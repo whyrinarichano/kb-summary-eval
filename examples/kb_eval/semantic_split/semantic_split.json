@@ -1,0 +1,241 @@
+{
+ "ko-sroberta-multitask·knn": {
+  "weights": {
+   "reappear": 0,
+   "breadth": 0,
+   "numrep": 1,
+   "early": 0
+  },
+  "tau": 0.75,
+  "dev": {
+   "n": 135,
+   "exact": 0.548,
+   "page_acc": 0.959,
+   "sum_P": 0.754,
+   "sum_R": 0.62,
+   "sum_F1": 0.68
+  },
+  "test": {
+   "n": 178,
+   "exact": 0.489,
+   "page_acc": 0.955,
+   "sum_P": 0.648,
+   "sum_R": 0.635,
+   "sum_F1": 0.642
+  },
+  "test·정기 시황": {
+   "n": 48,
+   "exact": 0.896,
+   "page_acc": 0.988,
+   "sum_P": 0.852,
+   "sum_R": 0.958,
+   "sum_F1": 0.902
+  },
+  "test·이슈": {
+   "n": 130,
+   "exact": 0.338,
+   "page_acc": 0.942,
+   "sum_P": 0.572,
+   "sum_R": 0.535,
+   "sum_F1": 0.553
+  }
+ },
+ "ko-sroberta-multitask·snn": {
+  "weights": {
+   "reappear": 0,
+   "breadth": 0,
+   "numrep": 1,
+   "early": 0
+  },
+  "tau": 0.75,
+  "dev": {
+   "n": 135,
+   "exact": 0.548,
+   "page_acc": 0.959,
+   "sum_P": 0.754,
+   "sum_R": 0.62,
+   "sum_F1": 0.68
+  },
+  "test": {
+   "n": 178,
+   "exact": 0.489,
+   "page_acc": 0.955,
+   "sum_P": 0.648,
+   "sum_R": 0.635,
+   "sum_F1": 0.642
+  },
+  "test·정기 시황": {
+   "n": 48,
+   "exact": 0.896,
+   "page_acc": 0.988,
+   "sum_P": 0.852,
+   "sum_R": 0.958,
+   "sum_F1": 0.902
+  },
+  "test·이슈": {
+   "n": 130,
+   "exact": 0.338,
+   "page_acc": 0.942,
+   "sum_P": 0.572,
+   "sum_R": 0.535,
+   "sum_F1": 0.553
+  }
+ },
+ "위치만": {
+  "weights": {
+   "reappear": 0,
+   "breadth": 0,
+   "numrep": 0,
+   "early": 1
+  },
+  "tau": 0.9,
+  "dev": {
+   "n": 135,
+   "exact": 0.274,
+   "page_acc": 0.934,
+   "sum_P": 0.54,
+   "sum_R": 0.411,
+   "sum_F1": 0.467
+  },
+  "test": {
+   "n": 178,
+   "exact": 0.124,
+   "page_acc": 0.953,
+   "sum_P": 0.449,
+   "sum_R": 0.517,
+   "sum_F1": 0.481
+  },
+  "test·정기 시황": {
+   "n": 48,
+   "exact": 0.333,
+   "page_acc": 0.941,
+   "sum_P": 1.0,
+   "sum_R": 0.333,
+   "sum_F1": 0.5
+  },
+  "test·이슈": {
+   "n": 130,
+   "exact": 0.046,
+   "page_acc": 0.958,
+   "sum_P": 0.408,
+   "sum_R": 0.574,
+   "sum_F1": 0.477
+  }
+ },
+ "ko-sroberta-multitask·knn·클러스터 특징만": {
+  "weights": {
+   "reappear": 1,
+   "breadth": 0.5,
+   "numrep": 0,
+   "early": 0
+  },
+  "tau": 1.2,
+  "dev": {
+   "n": 135,
+   "exact": 0.193,
+   "page_acc": 0.84,
+   "sum_P": 0.255,
+   "sum_R": 0.417,
+   "sum_F1": 0.316
+  },
+  "test": {
+   "n": 178,
+   "exact": 0.045,
+   "page_acc": 0.787,
+   "sum_P": 0.143,
+   "sum_R": 0.36,
+   "sum_F1": 0.204
+  },
+  "test·정기 시황": {
+   "n": 48,
+   "exact": 0.062,
+   "page_acc": 0.762,
+   "sum_P": 0.085,
+   "sum_R": 0.229,
+   "sum_F1": 0.124
+  },
+  "test·이슈": {
+   "n": 130,
+   "exact": 0.038,
+   "page_acc": 0.796,
+   "sum_P": 0.163,
+   "sum_R": 0.4,
+   "sum_F1": 0.231
+  }
+ },
+ "ko-sroberta-multitask·snn·클러스터 특징만": {
+  "weights": {
+   "reappear": 0.5,
+   "breadth": 1,
+   "numrep": 0,
+   "early": 0
+  },
+  "tau": 0.95,
+  "dev": {
+   "n": 135,
+   "exact": 0.17,
+   "page_acc": 0.817,
+   "sum_P": 0.191,
+   "sum_R": 0.301,
+   "sum_F1": 0.234
+  },
+  "test": {
+   "n": 178,
+   "exact": 0.039,
+   "page_acc": 0.778,
+   "sum_P": 0.127,
+   "sum_R": 0.32,
+   "sum_F1": 0.182
+  },
+  "test·정기 시황": {
+   "n": 48,
+   "exact": 0.0,
+   "page_acc": 0.725,
+   "sum_P": 0.021,
+   "sum_R": 0.062,
+   "sum_F1": 0.032
+  },
+  "test·이슈": {
+   "n": 130,
+   "exact": 0.054,
+   "page_acc": 0.797,
+   "sum_P": 0.168,
+   "sum_R": 0.4,
+   "sum_F1": 0.236
+  }
+ },
+ "규칙 v0.3": {
+  "dev": {
+   "n": 135,
+   "exact": 0.985,
+   "page_acc": 0.999,
+   "sum_P": 1.0,
+   "sum_R": 0.988,
+   "sum_F1": 0.994
+  },
+  "test": {
+   "n": 178,
+   "exact": 0.983,
+   "page_acc": 0.998,
+   "sum_P": 0.985,
+   "sum_R": 0.995,
+   "sum_F1": 0.99
+  },
+  "test·정기 시황": {
+   "n": 48,
+   "exact": 1.0,
+   "page_acc": 1.0,
+   "sum_P": 1.0,
+   "sum_R": 1.0,
+   "sum_F1": 1.0
+  },
+  "test·이슈": {
+   "n": 130,
+   "exact": 0.977,
+   "page_acc": 0.998,
+   "sum_P": 0.981,
+   "sum_R": 0.994,
+   "sum_F1": 0.987
+  }
+ }
+}

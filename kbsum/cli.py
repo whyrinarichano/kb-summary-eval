@@ -36,6 +36,9 @@ def build_parser() -> argparse.ArgumentParser:
     se = sub.add_parser("split-eval", help="분리 규칙 정확도: 사람 검수 정답 대비 쪽·텍스트 일치도 (모듈1)")
     se.add_argument("--config", type=Path, required=True, metavar="경로")
 
+    ss = sub.add_parser("split-semantic", help="의미 클러스터 기반 요약/본문 구분 실험: 검수 경계 대비 정답률 (모듈1)")
+    ss.add_argument("--config", type=Path, required=True, metavar="경로")
+
     pf = sub.add_parser("profile", help="요약 특징·유형 프로파일 (모듈1)")
     pf.add_argument("--config", type=Path, required=True, metavar="경로")
 
@@ -97,6 +100,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         if args.command == "fig-eval":
             from kbsum.modules.m1_dataset.figures.fig_eval import fig_eval_from_config
             return fig_eval_from_config(args.config)
+        if args.command == "split-semantic":
+            from kbsum.modules.m1_dataset.split.semantic import semantic_from_config
+            return semantic_from_config(args.config)
         if args.command == "topic-compare":
             from kbsum.modules.m2_eval.topic.compare import topic_from_config
             return topic_from_config(args.config)
