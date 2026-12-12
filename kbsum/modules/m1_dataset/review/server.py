@@ -24,7 +24,8 @@ class App:
     def __init__(self, dataset: Path, pdf_root: Path, annotations: Path, regions: Optional[Path] = None,
                  queue: Optional[Path] = None):
         self.pdf_root = pdf_root
-        self.queue = json.loads(queue.read_text(encoding="utf-8")).get("queue", {}) if queue and queue.exists() else {}
+        _q = json.loads(queue.read_text(encoding="utf-8")) if queue and queue.exists() else {}
+        self.queue, self.type_queue = _q.get("queue", {}), _q.get("type_queue", {})
         self.regions = json.loads(regions.read_text(encoding="utf-8")) if regions and regions.exists() else {}
         self.store = Store(annotations)
         recs = json.loads(dataset.read_text(encoding="utf-8"))
@@ -91,6 +92,41 @@ class App:
                         "type": t.get("type"), "summary_ok": t.get("summary_ok", True), "note": t.get("note", "")})
         return out
 
+    def label_items(self) -> list[dict]:
+        """Judge 검증 표본. Judge 판정은 가리고(blind) 사람 답만 돌려준다."""
+        p = self.store.root / "label_sample.json"
+        if not p.exists():
+            return []
+        saved = self.store.labels()
+        return [{"id": it["id"], "kind": it["kind"], "report_id": it["report_id"], "title": it["title"],
+                 "answer": saved.get(it["id"], {}).get("answer"), "memo": saved.get(it["id"], {}).get("memo", "")}
+                for it in json.loads(p.read_text(encoding="utf-8"))["items"]]
+
+    def label_detail(self, iid: str) -> dict:
+        items = {it["id"]: it for it in json.loads((self.store.root / "label_sample.json").read_text(encoding="utf-8"))["items"]}
+        it = items[iid]
+        r = self.recs[it["report_id"]]
+        out = {k: it.get(k) for k in ("id", "kind", "report_id", "title", "text", "unit_text", "importance")}
+        out["summary_text"] = r.get("summary_text") or ""
+        body = r.get("body_text") or ""
+        paras = [x.strip() for x in body.split("\n") if len(x.strip()) >= 15]
+        norm = lambda t: re.sub(r"[^0-9A-Za-z가-힣]", "", t)
+        q = norm(it["text"])
+        qb = {q[i:i + 2] for i in range(len(q) - 1)}
+        qn = set(re.findall(r"\d+(?:\.\d+)?", it["text"]))
+        def score(x: str) -> float:
+            n = norm(x)
+            b = {n[i:i + 2] for i in range(len(n) - 1)}
+            return len(qb & b) / max(1, len(qb)) + 0.3 * len(qn & set(re.findall(r"\d+(?:\.\d+)?", x)))
+        top = sorted(range(len(paras)), key=lambda i: -score(paras[i]))[:6]
+        out["passages"] = [{"i": i, "text": paras[i][:900]} for i in sorted(top)]
+        out["body_text"] = body
+        fig = [f for f in (r.get("figures") or []) if isinstance(f, dict)]
+        out["first_page"] = r.get("body_page_start") or 1
+        out["answer"] = self.store.labels().get(iid, {}).get("answer")
+        out["memo"] = self.store.labels().get(iid, {}).get("memo", "")
+        return out
+
     def qc_listing(self) -> list[dict]:
         """요약 있는 보고서 중 자동 점검에 걸린 것: 이유, 요약 전문, 본문 앞뒤."""
         from kbsum.modules.m1_dataset.split.qc import reasons
@@ -153,7 +189,7 @@ class App:
                         "status": bnd.get(rid, {}).get("status", "미검수"),
                         "n_boxes": len(fig.get(rid, {}).get("boxes", [])),
                         "n_reviewed_pages": len(fig.get(rid, {}).get("reviewed_pages", [])),
-                        "n_dla": len(self.regions.get(rid, [])), "queue": self.queue.get(rid, []),
+                        "n_dla": len(self.regions.get(rid, [])), "queue": self.queue.get(rid, []), "tq": self.type_queue.get(rid, []),
                         "rev": fig.get(rid, {}).get("reviewed_pages", [])})
         return out
 
@@ -212,7 +248,7 @@ def make_handler(app: App):
             try:
                 if p in ("/", "/index.html"):
                     return self._send(200, (STATIC / "index.html").read_bytes(), "text/html; charset=utf-8")
-                if p in ("/boundary", "/figures", "/types", "/forms", "/qc"):
+                if p in ("/boundary", "/figures", "/types", "/forms", "/qc", "/labels"):
                     return self._send(200, (STATIC / f"{p[1:]}.html").read_bytes(), "text/html; charset=utf-8")
                 if p == "/api/meta":
                     return self._json({"statuses": STATUSES, "fig_types": FIG_TYPES})
@@ -227,6 +263,11 @@ def make_handler(app: App):
                     from kbsum.modules.m1_dataset.split.qc import page_breakdown
                     r = app.recs[m.group(1)]
                     return self._json(page_breakdown(app.pdf_root / r["pdf_path"], r))
+                if p == "/api/labels":
+                    return self._json(app.label_items())
+                m = re.fullmatch(r"/api/label/([\w]+)", p)
+                if m:
+                    return self._json(app.label_detail(m.group(1)))
                 if p == "/api/qc":
                     return self._json(app.qc_listing())
                 if p == "/api/types":
@@ -266,6 +307,9 @@ def make_handler(app: App):
                 m = re.fullmatch(r"/api/form/(\w+)", p)
                 if m and self._rid(m.group(1)):
                     return self._json(app.store.save_form(m.group(1), body, FORMS))
+                m = re.fullmatch(r"/api/label/([\w]+)", p)
+                if m:
+                    return self._json(app.store.save_label(m.group(1), body))
                 m = re.fullmatch(r"/api/qc/(\w+)", p)
                 if m and self._rid(m.group(1)):
                     return self._json(app.store.save_qc(m.group(1), body))

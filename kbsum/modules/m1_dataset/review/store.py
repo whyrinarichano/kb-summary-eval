@@ -136,6 +136,18 @@ class Store:
                     w.writerow({"report_id": k, **{c: allm[k].get(c) for c in FORM_FIELDS[1:]}})
         return rec
 
+    def labels(self) -> dict[str, dict]:
+        return _load(self.root / "labels.json")
+
+    def save_label(self, iid: str, d: dict[str, Any]) -> dict:
+        rec = {"answer": d.get("answer") if d.get("answer") in ("O", "X", "?") else None,
+               "memo": str(d.get("memo") or "")[:2000], "updated_at": datetime.now().isoformat(timespec="seconds")}
+        with self.lock:
+            al = _load(self.root / "labels.json")
+            al[iid] = rec
+            _atomic_write(self.root / "labels.json", json.dumps(al, ensure_ascii=False, indent=1))
+        return rec
+
     def qc(self) -> dict[str, dict]:
         return _load(self.qp)
 

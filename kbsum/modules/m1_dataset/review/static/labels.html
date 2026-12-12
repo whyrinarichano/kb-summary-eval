@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>자동 판정 검증 (사람 라벨)</title>
+<style>
+body{font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;margin:0;color:#1a1a1a;font-size:15px;line-height:1.6}
+header{display:flex;gap:10px;align-items:center;padding:10px 16px;border-bottom:1px solid #d0d7e2;background:#f7f9fc;position:sticky;top:0}
+header a{color:#1F5C99;text-decoration:none} .sp{flex:1} #prog{color:#555;font-size:13px}
+main{display:grid;grid-template-columns:minmax(380px,44%) 1fr;gap:0;height:calc(100vh - 50px)}
+#left{padding:18px 20px;overflow:auto;border-right:1px solid #d0d7e2} #right{padding:18px 20px;overflow:auto;background:#fcfcfd}
+.q{font-size:13px;color:#a35a12;font-weight:700;margin-bottom:4px} .fact{font-size:18px;font-weight:600;background:#fff7e8;border:1px solid #f0d9ad;border-radius:8px;padding:12px 14px}
+.box{border:1px solid #d0d7e2;border-radius:8px;padding:10px 12px;margin:8px 0;background:#fff;white-space:pre-wrap}
+.btns{display:flex;gap:8px;margin:14px 0} .btns button{flex:1;padding:12px;font-size:16px;border:1px solid #b8c2d0;border-radius:8px;background:#fff;cursor:pointer}
+.btns button.on{color:#fff} .o.on{background:#1a7f37;border-color:#1a7f37}.x.on{background:#c01e2e;border-color:#c01e2e}.u.on{background:#666;border-color:#666}
+h4{margin:16px 0 4px;font-size:13px;color:#555} mark{background:#ffe58a;padding:0 1px} textarea{width:100%;height:54px;box-sizing:border-box;font:inherit;font-size:13px}
+.hint{color:#777;font-size:13px} details{margin-top:10px} #msg{font-size:13px;color:#1a7f37}
+</style></head><body>
+<header><a href="/">◀ 처음</a><b>자동 판정 검증</b>
+ <select id="f"><option value="todo">안 한 것</option><option value="all">전체</option></select>
+ <button id="prev">◀ 이전</button><button id="next">다음 ▶</button><span id="pos"></span><span class="sp"></span><span id="prog"></span><span id="msg"></span></header>
+<main><div id="left"></div><div id="right"></div></main>
+<script>
+const $=id=>document.getElementById(id);let ALL=[],VIEW=[],CUR=null,D=null;
+const api=(u,o)=>fetch(u,o).then(r=>r.json());
+const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function hl(t,q){let h=esc(t);const ks=[...new Set((q.match(/\d+(?:[.,]\d+)*%?|[가-힣A-Za-z]{2,}/g)||[]).filter(k=>k.length>=2))].sort((a,b)=>b.length-a.length).slice(0,25);
+ for(const k of ks){h=h.split(esc(k)).join('\u0001'+esc(k)+'\u0002')}return h.replace(/\u0001/g,'<mark>').replace(/\u0002/g,'</mark>')}
+function apply(){const f=$('f').value;VIEW=ALL.filter(x=>f==='all'||!x.answer);const d=ALL.filter(x=>x.answer).length;
+ $('prog').textContent=`완료 ${d}/${ALL.length} (정합성 ${ALL.filter(x=>x.kind==='faith'&&x.answer).length}/${ALL.filter(x=>x.kind==='faith').length}, 커버리지 ${ALL.filter(x=>x.kind==='cover'&&x.answer).length}/${ALL.filter(x=>x.kind==='cover').length})`}
+async function open_(id){CUR=id;D=await api('/api/label/'+id);location.hash=id;const faith=D.kind==='faith';
+ $('pos').textContent=`${ALL.findIndex(x=>x.id===id)+1}번째 · ${D.report_id}`;
+ $('left').innerHTML=`<div class="q">${faith?'질문: 이 요약 내용이 본문에 근거가 있습니까?':'질문: 본문의 이 핵심 내용이 요약에 담겨 있습니까?'}</div>
+ <div class="fact">${esc(D.text)}</div>
+ ${faith&&D.unit_text?`<h4>이 내용이 나온 요약 문장</h4><div class="box">${esc(D.unit_text)}</div>`:''}
+ <div class="btns"><button class="o ${D.answer==='O'?'on':''}" onclick="save('O')">O ${faith?'근거 있음':'담겨 있음'} (1)</button><button class="x ${D.answer==='X'?'on':''}" onclick="save('X')">X ${faith?'근거 없음·틀림':'없음'} (2)</button><button class="u ${D.answer==='?'?'on':''}" onclick="save('?')">판단 불가 (3)</button></div>
+ <div class="hint">${faith?'수치·시점·대상이 본문과 다르면 X입니다. 본문 글에는 없지만 도표에 있으면 O로 하고 메모에 "도표"라고 적어 주세요.':'표현이 달라도 같은 내용이면 O입니다. 핵심 수치가 빠졌어도 내용이 담겼으면 O로 하고 메모에 "수치 빠짐"이라고 적어 주세요.'}</div>
+ <h4>메모 (선택)</h4><textarea id="memo">${esc(D.memo)}</textarea>
+ <p class="hint">${esc(D.title)} · <a href="/figures?f=all#${D.report_id}/${D.first_page}" target="_blank">PDF 쪽 보기</a></p>`;
+ $('right').innerHTML=faith?`<h4 style="margin-top:0">본문에서 관련도가 높은 문단 (자동 검색, 노란색은 겹치는 단어)</h4>${D.passages.map(p=>`<div class="box">${hl(p.text,D.text)}</div>`).join('')}
+ <details><summary>본문 전체 보기 (Cmd+F 로 찾기)</summary><div class="box">${hl(D.body_text,D.text)}</div></details>`
+ :`<h4 style="margin-top:0">요약 전체 (노란색은 겹치는 단어)</h4><div class="box">${hl(D.summary_text,D.text)}</div>`;
+ $('right').scrollTop=0}
+async function save(a){const r=await api('/api/label/'+CUR,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({answer:a,memo:$('memo').value})});
+ const it=ALL.find(x=>x.id===CUR);it.answer=r.answer;const i=VIEW.findIndex(x=>x.id===CUR);apply();$('msg').textContent='저장됨';
+ const nx=$('f').value==='todo'?(VIEW[i]||VIEW[0]):(VIEW[i+1]||VIEW[i]);if(nx)open_(nx.id);else $('left').innerHTML='<h3>모두 끝났습니다. 수고하셨습니다.</h3>'}
+function step(d){const L=$('f').value==='todo'?ALL:VIEW;const i=L.findIndex(x=>x.id===CUR);const t=L[i+d];if(t)open_(t.id)}
+document.addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA'||e.metaKey||e.ctrlKey)return;if(e.key==='1')save('O');if(e.key==='2')save('X');if(e.key==='3')save('?');if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+$('f').onchange=()=>{apply();if(VIEW[0])open_(VIEW[0].id)};$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+(async()=>{ALL=await api('/api/labels');apply();const h=location.hash.slice(1);const s=ALL.find(x=>x.id===h)||VIEW[0]||ALL[0];if(s)open_(s.id);else $('left').textContent='표본이 없습니다.'})();
+</script></body></html>

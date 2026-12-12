@@ -23,7 +23,7 @@ from kbsum.core.io.jsonl import write_json
 from kbsum.core.logging import get_logger
 
 log = get_logger("m1.fig_refine")
-KEYS = {"dataset", "pdf_root", "regions", "out", "queue", "table_min_score", "low_score", "random_pages", "seed"}
+KEYS = {"dataset", "pdf_root", "regions", "out", "queue", "table_min_score", "low_score", "random_pages", "seed", "human"}
 CAP_RE = re.compile(r"^\s*[\[<〈【(]?\s*(그림|표|도표|차트|Figure|Table)\s*[\dⅠ-Ⅹ\-.]*\s*[\]>〉】)]?", re.I)
 
 
@@ -71,14 +71,51 @@ def build_queue(dataset: list[dict], pdf_root: Path, regions: dict[str, list[dic
             "rule": {"low_score": low, "random_pages": n_random, "seed": seed}, "queue": queue}
 
 
+def type_queue(dataset: list[dict], pdf_root: Path, raw: dict[str, list[dict]], human: dict[str, dict]) -> dict[str, list[dict]]:
+    """2차 검수: 사람이 정한 종류가 DLA 종류나 캡션과 엇갈리는 상자가 있는 쪽."""
+    import pymupdf
+    from kbsum.modules.m1_dataset.figures.dla import find_caption, iou
+    recs = {r["report_id"]: r for r in dataset}
+    out: dict[str, dict[int, list[str]]] = defaultdict(lambda: defaultdict(list))
+    for rid, h in human.items():
+        if not h.get("boxes") or rid not in recs:
+            continue
+        doc = pymupdf.open(pdf_root / recs[rid]["pdf_path"])
+        for n, b in enumerate(h["boxes"], 1):
+            pg = doc[b["page"] - 1]
+            cands = [g for g in raw.get(rid, []) if g["page"] == b["page"]]
+            m = max(cands, key=lambda g: iou(g["bbox"], b["bbox"]), default=None)
+            dk = m["kind"] if m and iou(m["bbox"], b["bbox"]) >= 0.5 else None
+            cap = find_caption(pg, b["bbox"]) or ""
+            ck = "표" if re.match(r"^\s*[\[<〈【(]?\s*(표|Table)", cap, re.I) else \
+                "그림" if re.match(r"^\s*[\[<〈【(]?\s*(그림|Figure|Fig)", cap, re.I) else None
+            t, why = b.get("type"), []
+            if dk == "표" and t != "표":
+                why.append("DLA는 표")
+            if dk == "그림" and t == "표":
+                why.append("DLA는 그림")
+            if ck == "표" and t != "표":
+                why.append("캡션은 표")
+            if ck == "그림" and t == "표":
+                why.append("캡션은 그림")
+            if why:
+                out[rid][b["page"]].append(f"{t}({', '.join(why)})")
+        doc.close()
+    return {rid: [{"page": p, "why": w} for p, w in sorted(v.items())] for rid, v in out.items()}
+
+
 def run_refine(dataset: Path, pdf_root: Path, regions_path: Path, out: Path, queue_out: Path,
-               table_min: float, low: float, n_random: int, seed: int) -> dict:
+               table_min: float, low: float, n_random: int, seed: int, human_path: Path | None = None) -> dict:
     regions = json.loads(regions_path.read_text(encoding="utf-8"))
     ref = refine(regions, table_min)
     write_json(out, ref)
     q = build_queue(json.loads(dataset.read_text(encoding="utf-8")), pdf_root, ref, low, n_random, seed)
     q["refine"] = {"table_min_score": table_min, "regions_before": sum(map(len, regions.values())),
                    "regions_after": sum(map(len, ref.values()))}
+    if human_path and human_path.exists():
+        q["type_queue"] = type_queue(json.loads(dataset.read_text(encoding="utf-8")), pdf_root, regions,
+                                     json.loads(human_path.read_text(encoding="utf-8")))
+        log.info("종류 확인(2차) %d쪽", sum(len(v) for v in q["type_queue"].values()))
     write_json(queue_out, q)
     log.info("보정 %d → %d개 영역, 검수 대기 %d/%d쪽 %s → %s", q["refine"]["regions_before"], q["refine"]["regions_after"],
              q["pages_queued"], q["pages_total"], q["by_reason"], queue_out)
@@ -96,5 +133,5 @@ def refine_from_config(path: Path) -> int:
         return Path(x) if Path(x).is_absolute() else (path.parent / x).resolve()
     run_refine(rp(d["dataset"]), rp(d["pdf_root"]), rp(d["regions"]), rp(d["out"]), rp(d["queue"]),
                float(d.get("table_min_score", 0.65)), float(d.get("low_score", 0.5)),
-               int(d.get("random_pages", 60)), int(d.get("seed", 7)))
+               int(d.get("random_pages", 60)), int(d.get("seed", 7)), rp(d["human"]) if d.get("human") else None)
     return 0

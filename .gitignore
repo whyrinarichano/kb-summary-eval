@@ -63,3 +63,5 @@ examples/kb_dataset/annotations/qc.json
 remote/kb_summary_eval*/
 examples/kb_dataset/figures/layout_*.json
 examples/kb_dataset/figures/review_queue.json
+examples/kb_dataset/annotations/label_sample.json
+examples/kb_dataset/annotations/labels.json

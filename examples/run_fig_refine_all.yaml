@@ -8,3 +8,4 @@ table_min_score: 0.65   # 이 값 미만 '표' 상자 제거 (검수 5건 dev �
 low_score: 0.5          # 남은 상자 중 이 값 미만이 있으면 검수 대기
 random_pages: 60        # 자동 채택 쪽 정확도 추정용 무작위 표본
 seed: 7
+human: ./kb_dataset/annotations/figures.json                 # 있으면 종류 확인(2차) 대기열도 만든다
