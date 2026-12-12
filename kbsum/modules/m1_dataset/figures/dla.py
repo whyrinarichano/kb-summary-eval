@@ -22,12 +22,16 @@ from kbsum.core.io.jsonl import write_json
 from kbsum.core.logging import get_logger
 
 log = get_logger("m1.dla")
-KEYS = {"dataset", "pdf_root", "out", "ids", "detector", "dpi", "conf", "device", "model_path", "pages"}
+KEYS = {"dataset", "pdf_root", "out", "ids", "detector", "dpi", "conf", "device", "model_path", "pages", "layout"}
 CAPTION_RE = re.compile(r"^\s*[\[<〈【(]?\s*(그림|표|도표|차트|Figure|Table)\s*[\dⅠⅡⅢⅣⅤ\-\.]*\s*[\]>〉】)]?", re.I)
 NUM_RE = re.compile(r"-?\d+(?:,\d{3})*(?:\.\d+)?")
 YOLO_REPO = "juliozhao/DocLayout-YOLO-DocStructBench"
 YOLO_FILE = "doclayout_yolo_docstructbench_imgsz1024.pt"
 YOLO_KIND = {"figure": "그림", "table": "표"}
+# layout: all 일 때 쓰는 전체 클래스 (요약 쪽 소제목 상자·읽는 순서 복원용)
+YOLO_KIND_ALL = {**YOLO_KIND, "title": "제목", "plain text": "텍스트", "abandon": "머리말·꼬리말",
+                 "figure_caption": "그림 캡션", "table_caption": "표 캡션", "table_footnote": "표 주석",
+                 "isolate_formula": "수식", "formula_caption": "수식 캡션"}
 
 
 # ── 공통 ────────────────────────────────────────────────────────────────
@@ -157,7 +161,9 @@ def _caption_says_table(page, r: list[float]) -> bool:
 
 # ── 탐지기 2: DocLayout-YOLO ───────────────────────────────────────────
 class YoloDetector:
-    def __init__(self, model_path: Optional[str], conf: float, device: Optional[str], dpi: int, imgsz: int = 1024):
+    def __init__(self, model_path: Optional[str], conf: float, device: Optional[str], dpi: int, imgsz: int = 1024,
+                 kinds: Optional[dict] = None):
+        self.kinds = kinds or YOLO_KIND
         try:
             from doclayout_yolo import YOLOv10
         except ImportError as e:
@@ -180,7 +186,7 @@ class YoloDetector:
         for r in res:
             names = r.names
             for (x0, y0, x1, y1), c, k in zip(r.boxes.xyxy.cpu().tolist(), r.boxes.conf.cpu().tolist(), r.boxes.cls.cpu().tolist()):
-                kind = YOLO_KIND.get(str(names.get(int(k), "")).lower())
+                kind = self.kinds.get(str(names.get(int(k), "")).lower())
                 if kind:
                     boxes.append(([x0 * sx, y0 * sy, x1 * sx, y1 * sy], kind, float(c)))
         return _finish(page, rid, pno, boxes, "yolo")
@@ -189,11 +195,11 @@ class YoloDetector:
 # ── 실행 ────────────────────────────────────────────────────────────────
 def run_dla(dataset: Path, pdf_root: Path, out: Path, ids: Optional[list[str]], detector: str, dpi: int = 150,
             conf: float = 0.25, device: Optional[str] = None, model_path: Optional[str] = None,
-            pages: str = "body") -> dict[str, list[dict]]:
+            pages: str = "body", layout: str = "figures") -> dict[str, list[dict]]:
     import pymupdf
     from tqdm import tqdm
     recs = [r for r in json.loads(dataset.read_text(encoding="utf-8")) if not ids or r["report_id"] in ids]
-    yolo = YoloDetector(model_path, conf, device, dpi) if detector == "yolo" else None
+    yolo = YoloDetector(model_path, conf, device, dpi, kinds=YOLO_KIND_ALL if layout == "all" else None) if detector == "yolo" else None
     res: dict[str, list[dict]] = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
     todo = [r for r in recs if r["report_id"] not in res]          # 이어하기: 이미 끝난 보고서는 건너뛴다
     if len(todo) < len(recs):
@@ -203,6 +209,9 @@ def run_dla(dataset: Path, pdf_root: Path, out: Path, ids: Optional[list[str]], 
         doc = pymupdf.open(pdf_root / r["pdf_path"])
         lo = 1 if pages == "all" else (r.get("summary_page_start") or r.get("body_page_start") or 1)
         hi = len(doc) if pages == "all" else (r.get("body_page_end") or len(doc))
+        if pages == "summary":                                     # 요약 쪽만
+            lo = r.get("summary_page_start") or 0
+            hi = (r.get("summary_page_end") or lo) if lo else -1
         regs = []
         for pno in range(lo, min(hi, len(doc)) + 1):
             page = doc[pno - 1]
@@ -230,5 +239,5 @@ def dla_from_config(path: Path) -> int:
     if det not in ("vector", "yolo"):
         raise ConfigError(f"{path}: detector 는 vector 또는 yolo")
     run_dla(rp(d["dataset"]), rp(d["pdf_root"]), rp(d["out"]), None if ids in (None, "all") else [str(x) for x in ids],
-            det, int(d.get("dpi", 150)), float(d.get("conf", 0.25)), d.get("device"), d.get("model_path"), d.get("pages", "body"))
+            det, int(d.get("dpi", 150)), float(d.get("conf", 0.25)), d.get("device"), d.get("model_path"), d.get("pages", "body"), d.get("layout", "figures"))
     return 0

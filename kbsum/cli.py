@@ -56,6 +56,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     fe = sub.add_parser("fig-eval", help="도표 정제 품질: 탐지 P/R(사람 상자 대비), 수치 정확도(PDF 글자층 대비) (모듈1)")
     fe.add_argument("--config", type=Path, required=True, metavar="경로")
+    fr = sub.add_parser("fig-refine", help="DLA 결과 보정(낮은 신뢰도 표 제거)과 사람 검수 대기열 (모듈1)")
+    fr.add_argument("--config", type=Path, required=True)
 
     ev = sub.add_parser("eval", help="요약 평가: 사실 정합성, 핵심 커버리지, 간결성, 정보 쏠림 (모듈2)")
     ev.add_argument("--config", type=Path, required=True, metavar="경로")
@@ -97,6 +99,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         if args.command == "figures-vlm":
             from kbsum.modules.m1_dataset.figures.vlm import vlm_from_config
             return vlm_from_config(args.config)
+        if args.command == "fig-refine":
+            from kbsum.modules.m1_dataset.figures.refine import refine_from_config
+            return refine_from_config(args.config)
         if args.command == "fig-eval":
             from kbsum.modules.m1_dataset.figures.fig_eval import fig_eval_from_config
             return fig_eval_from_config(args.config)

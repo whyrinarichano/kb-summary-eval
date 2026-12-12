@@ -22,7 +22,7 @@ details{margin:2px 0} summary{cursor:pointer;color:#245} .rm{font-size:11.5px;co
 </style></head><body>
 <header>
  <a href="/">⌂</a><b>④ 정제 결과 확인</b>
- <select id="f"><option value="todo">미확인</option><option value="all">전체</option><option value="x">문제(X)만</option><option value="o">정상(O)만</option></select>
+ <select id="f"><option value="fix">정정본 미입력(X)</option><option value="todo">미확인</option><option value="all">전체</option><option value="x">문제(X)만</option><option value="o">정상(O)만</option></select>
  <select id="pick"></select><button id="prev">◀</button><button id="next">▶</button>
  <span class="sp"></span><span id="stat"></span>
 </header>
@@ -32,7 +32,7 @@ const PROB=['경계','글자 깨짐','띄어쓰기','요약 속 표·수치 누�
 const $=id=>document.getElementById(id); let ALL=[],VIEW=[],CUR=null;
 const api=async(u,o)=>{const r=await fetch(u,o);return r.json()};
 async function load(){ALL=await api('/api/qc');apply();open_((VIEW[0]||ALL[0]||{}).report_id)}
-function apply(){const f=$('f').value;VIEW=ALL.filter(r=>f==='all'||(f==='todo'&&r.ok==null)||(f==='x'&&r.ok===false)||(f==='o'&&r.ok===true));
+function apply(){const f=$('f').value;VIEW=ALL.filter(r=>f==='all'||(f==='fix'&&r.ok===false&&!(r.summary_fix||'').trim())||(f==='todo'&&r.ok==null)||(f==='x'&&r.ok===false)||(f==='o'&&r.ok===true));
  $('pick').innerHTML=VIEW.map(r=>`<option value="${r.report_id}">${r.ok==null?'·':r.ok?'O':'X'} ${r.report_id} [${r.type||''}] ${r.title||''}</option>`).join('');
  const d=ALL.filter(r=>r.ok!=null).length;$('stat').textContent=`확인 ${d}/${ALL.length} · 문제 ${ALL.filter(r=>r.ok===false).length} · 목록 ${VIEW.length}`}
 const esc=s=>(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));

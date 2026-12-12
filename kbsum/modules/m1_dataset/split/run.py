@@ -235,6 +235,10 @@ def run_split(cfg: SplitConfig) -> int:
         records.append(rec)
         if cfg.write_individual:
             write_json(cfg.out / "reports" / f"{rid}.json", rec)
+    from kbsum.modules.m1_dataset.split.glyph import fix_records
+    glyph = fix_records(records)                                   # 한글 받침 깨짐 자동 교정 (정답 없이 학습)
+    if glyph["fixed_chars"]:
+        log.info("글자 깨짐 교정 %d건, %d자, 받침 대응 %s", len(glyph["fixed_chars"]), sum(glyph["fixed_chars"].values()), glyph["jong_map"])
     records.sort(key=lambda r: (r.get("pub_date") or "", r["report_id"]))
     write_json(cfg.out / "dataset.json", records)
     with (cfg.out / "review.csv").open("w", encoding="utf-8-sig", newline="") as f:
@@ -245,6 +249,7 @@ def run_split(cfg: SplitConfig) -> int:
     st = _stats(records)
     st["auto_vs_human"] = agreement(records, overrides)
     st["review_priority"] = sum(1 for r in records if r.get("review_reasons"))
+    st["glyph_fix"] = glyph
     st["errors"] = errors
     st["missing_pdf"] = missing
     write_json(cfg.out / "stats.json", st)

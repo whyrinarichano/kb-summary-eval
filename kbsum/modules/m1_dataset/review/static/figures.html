@@ -21,11 +21,11 @@ main{flex:1;display:flex;min-height:0}
 </style></head><body>
 <header>
   <a href="/">◀ 처음</a>
-  <select id="filter"><option value="dla">DLA 대표 20건</option><option value="all">전체</option><option value="sum">요약 있음</option><option value="none">상자 없음</option><option value="some">상자 있음</option></select>
+  <select id="filter"><option value="q">의심 쪽 검수 대기</option><option value="dla">DLA 있음</option><option value="all">전체</option><option value="sum">요약 있음</option><option value="none">상자 없음</option><option value="some">상자 있음</option></select>
   <select id="pick" style="max-width:420px"></select>
   <button id="prevR">◀ 보고서</button><button id="nextR">보고서 ▶</button>
   <button id="prevP">◀ 쪽</button><input id="pg" type="number" min="1" style="width:56px"><span id="np"></span><button id="nextP">쪽 ▶</button>
-  <span class="sp"></span><span class="prog" id="prog"></span><span id="msg"></span>
+  <span id="qwhy" style="color:#b35c00;font-weight:600;font-size:13px"></span><span class="sp"></span><span class="prog" id="prog"></span><span id="msg"></span>
 </header>
 <main>
   <div id="stage"><div id="wrap"><img id="img" draggable="false"><div id="ov"></div></div></div>
@@ -52,15 +52,21 @@ async function init(){
   TYPES=(await api('/api/meta')).fig_types;
   $('types').innerHTML=TYPES.map((t,i)=>`<label><input type="radio" name="ty" value="${t}" ${i===0?'checked':''}> ${i+1} ${t}</label>`).join('');
   document.querySelectorAll('[name=ty]').forEach(r=>r.onchange=()=>TYPE=r.value);
-  LIST=await api('/api/reports');applyFilter();const h=location.hash.slice(1).split('/');open_(h[0]&&LIST.find(x=>x.report_id===h[0])?h[0]:VIEW[0].report_id,+h[1]||1);
+  LIST=await api('/api/reports');applyFilter();const h=location.hash.slice(1).split('/');open_(h[0]&&LIST.find(x=>x.report_id===h[0])?h[0]:VIEW[0].report_id,+h[1]||null);
 }
-function applyFilter(){const f=$('filter').value;VIEW=LIST.filter(x=>f==='all'||(f==='dla'&&x.n_dla)||(f==='sum'&&x.has_summary)||(f==='none'&&!x.n_boxes)||(f==='some'&&x.n_boxes));
+const WHY={low:'신뢰도 낮은 상자',cap:'캡션 수≠상자 수',ppt:'PPT형 보고서',random:'무작위 표본(정확도 추정용)'};
+function qLeft(x){const r=x.report_id===CUR?REVIEWED:null;return (x.queue||[]).filter(q=>!(r?r.has(q.page):(x.rev||[]).includes(q.page)))}
+function qNext(){const it=LIST.find(x=>x.report_id===CUR);const l=(it.queue||[]).filter(q=>!REVIEWED.has(q.page)&&q.page!==PAGE);return l.length?l[0].page:null}
+function applyFilter(){const f=$('filter').value;VIEW=LIST.filter(x=>(f==='q'&&qLeft(x).length)||f==='all'||(f==='dla'&&x.n_dla)||(f==='sum'&&x.has_summary)||(f==='none'&&!x.n_boxes)||(f==='some'&&x.n_boxes));
   $('pick').innerHTML=VIEW.map(x=>`<option value="${x.report_id}">${x.report_id} ${x.pub_date||''} ${x.title||''} (${x.n_dla?'DLA '+x.n_dla+', ':''}상자 ${x.n_boxes}, 검수 ${x.n_reviewed_pages}/${x.n_pages}쪽)</option>`).join('');if(CUR)$('pick').value=CUR;
-  const done=LIST.filter(x=>x.n_reviewed_pages>0).length;$('prog').textContent=`검수 시작 ${done}/${LIST.length} · 상자 ${LIST.reduce((a,x)=>a+x.n_boxes,0)}개`}
+  const done=LIST.filter(x=>x.n_reviewed_pages>0).length;const qt=LIST.reduce((a,x)=>a+(x.queue||[]).length,0),ql=LIST.reduce((a,x)=>a+qLeft(x).length,0);
+  $('prog').textContent=(qt?`의심 쪽 ${qt-ql}/${qt} 완료 · `:'')+`검수 시작 ${done}/${LIST.length} · 상자 ${LIST.reduce((a,x)=>a+x.n_boxes,0)}개`}
 async function open_(rid,page){CUR=rid;$('pick').value=rid;REC=await api('/api/report/'+rid);const s=REC.figures_saved||{};
-  BOXES=(s.boxes||[]).map(b=>({...b}));DLA=await api('/api/regions/'+rid);REVIEWED=new Set(s.reviewed_pages||[]);$('np').textContent='/ '+REC.n_pages;go(page||1)}
+  BOXES=(s.boxes||[]).map(b=>({...b}));DLA=await api('/api/regions/'+rid);REVIEWED=new Set(s.reviewed_pages||[]);$('np').textContent='/ '+REC.n_pages;
+  const it=LIST.find(x=>x.report_id===rid);it.rev=[...REVIEWED];if(!page&&$('filter').value==='q'){const l=qLeft(it);page=l.length?l[0].page:1}go(page||1)}
 async function go(p){PAGE=Math.min(Math.max(1,p),REC.n_pages);$('pg').value=PAGE;location.hash=CUR+'/'+PAGE;SEL=-1;
-  const info=await api(`/api/pageinfo/${CUR}/${PAGE}`);PW=info.width;PH=info.height;$('img').src=`/page/${CUR}/${PAGE}.png?dpi=110`;$('rev').checked=REVIEWED.has(PAGE)}
+  const info=await api(`/api/pageinfo/${CUR}/${PAGE}`);PW=info.width;PH=info.height;$('img').src=`/page/${CUR}/${PAGE}.png?dpi=110`;$('rev').checked=REVIEWED.has(PAGE);
+  const q=((LIST.find(x=>x.report_id===CUR)||{}).queue||[]).find(q=>q.page===PAGE);$('qwhy').textContent=q?'검수 대상: '+q.why.map(w=>WHY[w]||w).join(', '):''}
 $('img').onload=draw;
 function scale(){const r=$('img').getBoundingClientRect();return{w:r.width,h:r.height}}
 function draw(){const {w,h}=scale();const ov=$('ov');ov.innerHTML='';
@@ -97,14 +103,17 @@ $('takeDla').onclick=takeDla;
 $('rev').onchange=()=>{$('rev').checked?REVIEWED.add(PAGE):REVIEWED.delete(PAGE);save()};
 function save(){clearTimeout(timer);msg('저장 중…');timer=setTimeout(async()=>{try{const r=await api('/api/figures/'+CUR,{method:'POST',headers:{'Content-Type':'application/json'},
   body:JSON.stringify({boxes:BOXES,reviewed_pages:[...REVIEWED]})});BOXES=r.boxes.map(b=>({...b}));msg('저장됨 '+r.updated_at.slice(11),'ok');
-  const it=LIST.find(x=>x.report_id===CUR);it.n_boxes=BOXES.length;it.n_reviewed_pages=REVIEWED.size;applyFilter();draw()}catch(e){msg('저장 실패: '+e.message,'err')}},300)}
+  const it=LIST.find(x=>x.report_id===CUR);it.n_boxes=BOXES.length;it.n_reviewed_pages=REVIEWED.size;it.rev=[...REVIEWED];applyFilter();draw()}catch(e){msg('저장 실패: '+e.message,'err')}},300)}
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.target.type!=='radio'||e.target.tagName==='SELECT')return;
   if(['1','2','3'].includes(e.key)){const t=TYPES[+e.key-1];if(t){TYPE=t;document.querySelector(`[name=ty][value="${t}"]`).checked=true}}
   if((e.key==='Delete'||e.key==='Backspace')&&SEL>=0){BOXES.splice(SEL,1);SEL=-1;draw();save()}
-  if(e.key==='Enter'){e.preventDefault();takeDla();if(PAGE<REC.n_pages)setTimeout(()=>go(PAGE+1),350);else stepR(1)}
+  if(e.key==='Enter'){e.preventDefault();takeDla();
+    if($('filter').value==='q'){const n=qNext();setTimeout(()=>n?go(n):stepR(1),350)}
+    else if(PAGE<REC.n_pages)setTimeout(()=>go(PAGE+1),350);else stepR(1)}
   if(e.key==='ArrowRight')go(PAGE+1); if(e.key==='ArrowLeft')go(PAGE-1)});
-function stepR(d){const i=VIEW.findIndex(x=>x.report_id===CUR);const t=VIEW[i+d];if(t)open_(t.report_id,1)}
-$('filter').onchange=applyFilter;$('pick').onchange=e=>open_(e.target.value,1);$('prevR').onclick=()=>stepR(-1);$('nextR').onclick=()=>stepR(1);
+function stepR(d){const q=$('filter').value==='q';let i=VIEW.findIndex(x=>x.report_id===CUR);let t=VIEW[i+d];
+  while(q&&t&&!qLeft(t).length){i+=d;t=VIEW[i+d]}if(t)open_(t.report_id,q?null:1)}
+$('filter').onchange=applyFilter;$('pick').onchange=e=>open_(e.target.value,$('filter').value==='q'?null:1);$('prevR').onclick=()=>stepR(-1);$('nextR').onclick=()=>stepR(1);
 $('prevP').onclick=()=>go(PAGE-1);$('nextP').onclick=()=>go(PAGE+1);$('pg').onchange=e=>go(+e.target.value);window.onresize=draw;
 init().then(()=>{if(!VIEW.length){$('filter').value='all';applyFilter()}}).catch(e=>msg('불러오기 실패: '+e.message,'err'));
 </script></body></html>

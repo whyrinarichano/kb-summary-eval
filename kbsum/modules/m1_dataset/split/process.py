@@ -76,6 +76,59 @@ def _spacing_lost(text: str) -> bool:
     return hangul > 200 and spaces / hangul < 0.08
 
 
+def _reorder_label_layout(lines: list[Line], width: float) -> tuple[list[Line], int]:
+    """요약 쪽 '왼쪽 소제목 상자 + 오른쪽 항목' 구조를 '【소제목】 → 항목' 순서로 다시 묶는다.
+
+    PDF 글자층은 y 좌표 순이라 왼쪽 소제목 글자가 오른쪽 문장 사이에 끼어든다.
+    쪽마다 왼쪽 짧은 줄(소제목)과 오른쪽 줄(항목)을 나누고, 오른쪽 줄 사이의 큰 간격(소제목 수 - 1개)을
+    구역 경계로 본다. 소제목 중심이 구역 밖이면 가장 가까운 구역에 붙인다.
+    """
+    out: list[Line] = []
+    n_lab = 0
+    for pno in sorted({L.page for L in lines}):
+        pg = [L for L in lines if L.page == pno]
+        left = [L for L in pg if L.x1 < 0.30 * width and len(L.text) <= 25 and not _BULLET_START.match(L.text)]
+        right = [L for L in pg if L.x0 > 0.22 * width and L not in left]
+        if len(left) < 2 or len(right) < 2 or len(left) > len(right):
+            out += pg
+            continue
+        labels: list[list[Line]] = []
+        for L in sorted(left, key=lambda x: x.y0):
+            if labels and L.y0 - labels[-1][-1].y1 < max(L.y1 - L.y0, 6) * 1.5:
+                labels[-1].append(L)
+            else:
+                labels.append([L])
+        right.sort(key=lambda x: x.y0)
+        gaps = sorted(range(1, len(right)), key=lambda i: right[i].y0 - right[i - 1].y1, reverse=True)
+        cuts = sorted(gaps[:len(labels) - 1])
+        groups = [right[a:b] for a, b in zip([0] + cuts, cuts + [len(right)])]
+        # 오탐 방지: 소제목 2~8개, 소제목이 문장으로 끝나지 않음, 구역 대부분이 불릿으로 시작
+        if not (2 <= len(labels) <= 8) \
+                or any(re.search(r"(다|음|함|됨|임|\.|자료)\s*$", " ".join(x.text for x in lab)) for lab in labels) \
+                or sum(bool(_BULLET_START.match(g[0].text)) for g in groups) < 0.6 * len(groups):
+            out += pg
+            continue
+        assign: dict[int, list[str]] = {}
+        for lab in labels:
+            cy = (lab[0].y0 + lab[-1].y1) / 2
+            gi = min(range(len(groups)), key=lambda i: 0 if groups[i][0].y0 - 4 <= cy <= groups[i][-1].y1 + 4
+                     else min(abs(cy - groups[i][0].y0), abs(cy - groups[i][-1].y1)))
+            t = lab[0].text
+            for prev, x in zip(lab, lab[1:]):       # 한글-한글 줄바꿈에 원문 공백이 없으면 단어 중간으로 본다
+                t += ("" if not prev.raw_end_space and re.match(r"[가-힣]", t[-1:]) and re.match(r"[가-힣]", x.text[:1]) else " ") + x.text
+            assign.setdefault(gi, []).append(t)
+        rest = [L for L in pg if L not in left and L not in right]
+        out += rest
+        for i, g in enumerate(groups):
+            if i in assign:
+                h = g[0]
+                out.append(Line(pno, h.y0 - 0.01, h.y0 - 0.005, h.x0, h.x1, h.size, True,
+                                "【" + " · ".join(assign[i]) + "】", False))
+                n_lab += len(assign[i])
+            out += g
+    return out, n_lab
+
+
 def process_pdf(path: Path, meta: dict[str, Any], override: Optional[dict] = None) -> dict[str, Any]:
     doc = extract(path)
     pages, n_margin = strip_margins(doc)
@@ -101,7 +154,12 @@ def process_pdf(path: Path, meta: dict[str, Any], override: Optional[dict] = Non
         s_lines = [L for L in _select(pages, s_start, s_end) if L.text != b.summary_heading]
         if b.method == "manual":       # 사람이 쪽만 지정한 경우, 첫머리의 요약 제목 줄을 뺀다
             s_lines = [L for i, L in enumerate(s_lines) if not (i < 3 and len(L.text) <= 40 and SUMMARY_HEAD_RE.search(L.text))]
-        summary_text, s_cls, k = _section(s_lines, base, doc.height)
+        r_lines, n_lab = _reorder_label_layout(s_lines, doc.width)
+        summary_text, s_cls, k = _section(r_lines if n_lab else s_lines, base, doc.height)
+        if n_lab and summary_text.count("【") >= 2:
+            flags.append("summary_label_layout")
+        elif n_lab:                     # 소제목이 2개 미만으로 남으면 원래 순서로 되돌린다
+            summary_text, s_cls, k = _section(s_lines, base, doc.height)
         n_pua += k
         summary_text = _drop_trailing_chart_titles(summary_text, s_cls)
     body_start = (b.body_start, b.body_start_y if b.body_start_y is not None else -1.0)

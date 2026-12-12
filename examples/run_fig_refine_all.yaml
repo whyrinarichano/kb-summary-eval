@@ -1,0 +1,10 @@
+# 모듈1 ⑦ DLA 보정 + 사람 검수 대기열 · 요약 있는 313건.  kbsum fig-refine --config examples/run_fig_refine_all.yaml
+dataset: ./kb_dataset/all/dataset.json
+pdf_root: ./kb_reports
+regions: ./kb_dataset/figures/regions_yolo_all.json          # Colab DLA 원본
+out: ./kb_dataset/figures/regions_yolo_all_refined.json      # 보정본 (검수 화면과 이후 단계가 쓰는 파일)
+queue: ./kb_dataset/figures/review_queue.json                # 사람이 볼 쪽 목록과 이유
+table_min_score: 0.65   # 이 값 미만 '표' 상자 제거 (검수 5건 dev 에서 정함)
+low_score: 0.5          # 남은 상자 중 이 값 미만이 있으면 검수 대기
+random_pages: 60        # 자동 채택 쪽 정확도 추정용 무작위 표본
+seed: 7
