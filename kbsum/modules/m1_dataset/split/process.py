@@ -9,7 +9,7 @@ from typing import Any, Optional
 
 from kbsum.modules.m1_dataset.split.boundary import APPLY_STATUSES, SUMMARY_HEAD_RE, Boundary, apply_override, find_boundary
 from kbsum.modules.m1_dataset.split.clean import (
-    Classified, body_font_size, classify, fix_pua, join_lines, strip_margins,
+    Classified, body_font_size, classify, fix_pua, is_chart_line, join_lines, strip_margins,
 )
 from kbsum.modules.m1_dataset.split.extract import Line, extract
 
@@ -47,8 +47,63 @@ def _select(pages: list[list[Line]], start: tuple[int, float], end: tuple[int, f
     return out
 
 
-def _section(lines: list[Line], base: float, height: float) -> tuple[str, Classified, int]:
-    c = classify(lines, base, height)
+def _overlap(L: Line, bb: list[float]) -> float:
+    ix = max(0.0, min(L.x1, bb[2]) - max(L.x0, bb[0]))
+    iy = max(0.0, min(L.y1, bb[3]) - max(L.y0, bb[1]))
+    return ix * iy / max(1e-6, (L.x1 - L.x0) * (L.y1 - L.y0))
+
+
+_LAYOUT_DROP = {"그림 캡션", "표 캡션", "머리말·꼬리말", "표 주석", "수식 캡션"}
+
+
+def _layout_filter(lines: list[Line], layout: Optional[dict], summary: bool = False) -> tuple[list[Line], set[int], dict[str, int]]:
+    """레이아웃 탐지 결과로 줄을 거른다 (DLA 기반 정제).
+
+    - 도표 상자 안의 줄은 본문에서 뺀다. 사람이 검수한 쪽은 사람 상자, 나머지 쪽은 탐지 상자(낮은 신뢰도 표 제외).
+    - 캡션·주석·머리말 영역의 줄도 뺀다.
+    - 본문 글·제목 영역의 줄은 '차트 조각' 규칙에 걸려도 남기도록 표시한다(force).
+    - 어느 영역에도 속하지 않는 줄은 기존 규칙에 맡긴다.
+    요약 구간(summary=True)은 보수적으로 다룬다. 소제목 상자형 요약은 탐지기가 통째로 표로 보기 때문에,
+    요약에서는 그래프·이미지 안의 줄만 빼고 표와 캡션·주석 영역은 건드리지 않는다.
+    검수 548쪽 기준: 도표 안 글자의 본문 혼입 15.7% → 2.1%, 도표 밖 글자 유지 82.7% → 81.8%.
+    """
+    stat = {"figure_chars": 0, "aux_chars": 0, "rescued_lines": 0}
+    if not layout:
+        return lines, set(), stat
+    human = layout.get("human") or {}
+    reviewed = set(human.get("reviewed_pages", []))
+    tmin = layout.get("table_min", 0.65)
+    byp: dict[int, list[dict]] = {}
+    for g in layout.get("regions", []):
+        byp.setdefault(g["page"], []).append(g)
+    hb: dict[int, list[list[float]]] = {}
+    for b in human.get("boxes", []):
+        if not (summary and b.get("type") == "표"):
+            hb.setdefault(b["page"], []).append(b["bbox"])
+    keep, force = [], set()
+    for L in lines:
+        regs = [g for g in byp.get(L.page, []) if _overlap(L, g["bbox"]) >= 0.5]
+        kinds = {g["kind"] for g in regs if not (g["kind"] == "표" and g["score"] < tmin)}
+        if L.page in reviewed:
+            in_fig = any(_overlap(L, bb) >= 0.5 for bb in hb.get(L.page, []))
+        elif summary:
+            in_fig = any(g["kind"] == "그림" and g["score"] >= 0.5 for g in regs)
+        else:
+            in_fig = bool(kinds & {"그림", "표"})
+        n = _chars(L.text)
+        if in_fig:
+            stat["figure_chars"] += n
+        elif not summary and kinds & _LAYOUT_DROP and not kinds & {"텍스트", "제목"}:
+            stat["aux_chars"] += n
+        else:
+            keep.append(L)
+            if kinds & {"텍스트", "제목"} and (len(re.findall(r"[가-힣]", L.text)) >= 2 or len(L.text) >= 8):
+                force.add(id(L))
+    return keep, force, stat
+
+
+def _section(lines: list[Line], base: float, height: float, force: Optional[set[int]] = None) -> tuple[str, Classified, int]:
+    c = classify(lines, base, height, force)
     text = join_lines(c.text, base)
     text, n_pua = fix_pua(text)
     return text, c, n_pua
@@ -129,7 +184,8 @@ def _reorder_label_layout(lines: list[Line], width: float) -> tuple[list[Line], 
     return out, n_lab
 
 
-def process_pdf(path: Path, meta: dict[str, Any], override: Optional[dict] = None) -> dict[str, Any]:
+def process_pdf(path: Path, meta: dict[str, Any], override: Optional[dict] = None,
+                layout: Optional[dict] = None) -> dict[str, Any]:
     doc = extract(path)
     pages, n_margin = strip_margins(doc)
     base = body_font_size([L for pg in pages[1:] for L in pg]) if len(pages) > 1 else 10.0
@@ -154,12 +210,13 @@ def process_pdf(path: Path, meta: dict[str, Any], override: Optional[dict] = Non
         s_lines = [L for L in _select(pages, s_start, s_end) if L.text != b.summary_heading]
         if b.method == "manual":       # 사람이 쪽만 지정한 경우, 첫머리의 요약 제목 줄을 뺀다
             s_lines = [L for i, L in enumerate(s_lines) if not (i < 3 and len(L.text) <= 40 and SUMMARY_HEAD_RE.search(L.text))]
+        s_lines, s_force, s_lay = _layout_filter(s_lines, layout, summary=True)
         r_lines, n_lab = _reorder_label_layout(s_lines, doc.width)
-        summary_text, s_cls, k = _section(r_lines if n_lab else s_lines, base, doc.height)
+        summary_text, s_cls, k = _section(r_lines if n_lab else s_lines, base, doc.height, s_force)
         if n_lab and summary_text.count("【") >= 2:
             flags.append("summary_label_layout")
         elif n_lab:                     # 소제목이 2개 미만으로 남으면 원래 순서로 되돌린다
-            summary_text, s_cls, k = _section(s_lines, base, doc.height)
+            summary_text, s_cls, k = _section(s_lines, base, doc.height, s_force)
         n_pua += k
         summary_text = _drop_trailing_chart_titles(summary_text, s_cls)
     body_start = (b.body_start, b.body_start_y if b.body_start_y is not None else -1.0)
@@ -170,7 +227,11 @@ def process_pdf(path: Path, meta: dict[str, Any], override: Optional[dict] = Non
         pre = [L for L in _select(pages, (b.pre_body_start, -1.0), (b.summary_start, -1.0))
                if L.page not in b.toc_pages]
         body_lines = pre + body_lines
-    body_text, b_cls, k = _section(body_lines, base, doc.height)
+    body_lines, b_force, b_lay = _layout_filter(body_lines, layout)
+    b_lay["rescued_lines"] = len([L for L in body_lines if id(L) in b_force and is_chart_line(L, base)])
+    body_text, b_cls, k = _section(body_lines, base, doc.height, b_force)
+    if layout:
+        flags.append("layout_clean")
     n_pua += k
     references_text = None
     if b.ref_start:
@@ -235,6 +296,7 @@ def process_pdf(path: Path, meta: dict[str, Any], override: Optional[dict] = Non
         "references_text": references_text,
         "n_figures": sum(1 for c in b_cls.captions if re.search(r"그림|Figure|Fig|차트|그래프|Chart", c)),
         "n_tables": sum(1 for c in b_cls.captions if re.search(r"표|Table", c)),
+        "layout_clean": ({"body": b_lay} if layout else None),
         "n_removed": {"margin": n_margin, "chart_lines": len(b_cls.chart) + (len(s_cls.chart) if s_cls else 0),
                       "pua_replaced": n_pua},
         "split_method": b.method,

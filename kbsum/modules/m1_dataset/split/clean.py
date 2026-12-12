@@ -117,7 +117,8 @@ def is_chart_line(L: Line, base: float) -> bool:
     return False
 
 
-def classify(lines: list[Line], base: float, page_height: float) -> Classified:
+def classify(lines: list[Line], base: float, page_height: float, force_text: set[int] | None = None) -> Classified:
+    """force_text: 레이아웃 탐지가 본문 글 영역으로 본 줄(id). 차트 조각 규칙에 걸려도 본문으로 남긴다."""
     c = Classified()
     for L in lines:
         t = L.text
@@ -130,7 +131,7 @@ def classify(lines: list[Line], base: float, page_height: float) -> Classified:
             c.footnotes.append(t)
         elif L.size <= base * 0.82 and L.y0 > page_height * 0.6 and c.footnotes and c.footnotes[-1] and SENT_END_RE.search(t) is None and not BULLET_RE.match(t):
             c.footnotes[-1] += " " + t                # 각주 둘째 줄
-        elif is_chart_line(L, base):
+        elif is_chart_line(L, base) and not (force_text and id(L) in force_text):
             c.chart.append(t)
         else:
             c.text.append(L)

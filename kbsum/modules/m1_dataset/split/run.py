@@ -204,6 +204,9 @@ def run_split(cfg: SplitConfig) -> int:
     cat = load_catalog(cfg.reports_dir)
     overrides, figs, desc = _load_opt(cfg.overrides), _load_opt(cfg.figures), _load_opt(cfg.figure_descriptions)
     qc = _load_opt(cfg.overrides.parent / "qc.json") if cfg.overrides else {}
+    lay = _load_opt(cfg.layout)
+    if lay:
+        log.info("레이아웃 탐지 결과 %d건으로 DLA 기반 정제를 적용합니다", len(lay))
     if any(v.get("summary_fix") for v in qc.values()):
         log.info("요약 정정본 %d건을 적용합니다 (qc.json)", sum(1 for v in qc.values() if v.get("summary_fix")))
     if overrides:
@@ -224,7 +227,8 @@ def run_split(cfg: SplitConfig) -> int:
     for rid in tqdm([i for i in ids if i not in missing], desc="분리", unit="건"):
         meta = cat[rid]
         try:
-            rec = process_pdf(Path(meta["pdf_abs"]), meta, overrides.get(rid))
+            rec = process_pdf(Path(meta["pdf_abs"]), meta, overrides.get(rid),
+                              {"regions": lay[rid], "human": figs.get(rid), "table_min": cfg.layout_table_min_score} if rid in lay else None)
             attach_figures(rec, figs, desc)
             apply_summary_fix(rec, qc.get(rid))
         except Exception as e:

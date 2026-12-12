@@ -7,3 +7,6 @@ write_individual: true
 overrides: ./kb_dataset/annotations/boundary.json
 figures: ./kb_dataset/annotations/figures.json
 figure_descriptions: ./kb_dataset/annotations/figures_described.json
+# 레이아웃 탐지 결과 (kbsum dla --config run_dla_layout_all.yaml). 있으면 DLA 기반 정제: 도표 안 글자 제거, 본문 글 영역 보존
+layout: ./kb_dataset/figures/layout_all_yolo.json
+layout_table_min_score: 0.65
