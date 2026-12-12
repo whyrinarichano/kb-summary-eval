@@ -69,3 +69,4 @@ examples/kb_dataset/rule/
 examples/kb_dataset/fig/
 examples/kb_dataset/figdesc/
 remote/result/
+examples/kb_eval/skew_map/emb/

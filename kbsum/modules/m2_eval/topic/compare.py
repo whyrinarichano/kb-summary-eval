@@ -36,7 +36,7 @@ from kbsum.modules.m2_eval.topic import neighbors as nb
 from kbsum.modules.m2_eval.topic import triples as tr
 
 log = get_logger("m2.topic")
-KEYS = {"results", "out", "model", "concurrency", "timeout_s", "encoders", "k", "alphas", "measures",
+KEYS = {"extractor", "results", "out", "model", "concurrency", "timeout_s", "encoders", "k", "alphas", "measures",
         "tau", "ids", "human", "plots", "resolution", "plot_reports", "labels"}
 TYPE_KO = {"periodic_brief": "정기 시황", "issue_digest": "이슈 정리", "issue_insight": "이슈 제언"}
 
@@ -78,16 +78,18 @@ def load_points(results: Path, ids: list[str] | None, labels: dict[str, str] | N
 
 
 # ── 트리플 ─────────────────────────────────────────────────────────────
-async def _extract(pts: list[dict], reps: list[dict], llm, conc: int) -> dict[str, list[dict]]:
+async def _extract(pts: list[dict], reps: list[dict], llm, conc: int, extractor: str = "inline") -> dict[str, list[dict]]:
     sem = asyncio.Semaphore(conc)
     out: dict[str, list[dict]] = {}
     cost = [0.0]
+    system = tr.official_system() if extractor == "official" else tr.SYSTEM
+    mk = tr.official_prompt if extractor == "official" else tr.prompt
 
     async def one(rep):
         idx = rep["K"] + rep["F"]
         items = [(pts[i]["id"], pts[i]["text"]) for i in idx]
         async with sem:
-            res = await llm.call(tr.SYSTEM, tr.prompt(items), tr.SCHEMA, tag=f"{rep['report_id']}_kg")
+            res = await llm.call(system, mk(items), tr.SCHEMA, tag=f"{rep['report_id']}_kg")
         cost[0] += res.cost_usd
         got = {x["id"]: x["triples"] for x in res.data.get("items", [])}
         for i in idx:
@@ -269,7 +271,7 @@ def run_compare(cfg: dict, results: Path, out: Path, human: Path | None, ids: li
     log.info("보고서 %d건, 문장 %d개 (nugget %d, 요약 사실 %d)", len(reps), len(pts),
              sum(p["kind"] == "K" for p in pts), sum(p["kind"] == "F" for p in pts))
     llm = ClaudeCLI(model=cfg["model"], cache_dir=out / "cache", timeout_s=cfg["timeout_s"])
-    raw = asyncio.run(_extract(pts, reps, llm, cfg["concurrency"]))
+    raw = asyncio.run(_extract(pts, reps, llm, cfg["concurrency"], cfg.get("extractor", "inline")))
     (out / "triples_local.json").write_text(json.dumps(raw, ensure_ascii=False, indent=0), encoding="utf-8")
     T = [tr.to_set(raw.get(f"{p['rid']}/{p['id']}", [])) for p in pts]
     texts = [p["text"] for p in pts]
@@ -309,8 +311,8 @@ def run_compare(cfg: dict, results: Path, out: Path, human: Path | None, ids: li
     n_tr = [len(t) for t in T]
     summary = {"n_reports": len(reps), "n_points": len(pts), "triples_per_sentence": round(float(np.mean(n_tr)), 2),
                "sentences_without_triples": int(sum(x == 0 for x in n_tr)),
-               "config": {k: cfg[k] for k in ("encoders", "k", "alphas", "measures", "tau", "resolution", "model")},
-               "prompt_version": tr.PROMPT_VERSION, "cluster_quality": quality, "method_agreement": agree}
+               "config": {k: cfg[k] for k in ("encoders", "k", "alphas", "measures", "tau", "resolution", "model", "extractor")},
+               "prompt_version": tr.OFFICIAL_VERSION if cfg.get("extractor") == "official" else tr.PROMPT_VERSION, "cluster_quality": quality, "method_agreement": agree}
     (out / "compare.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
     with (out / "per_report.csv").open("w", encoding="utf-8-sig") as f:
         f.write("report_id,type," + ",".join(metrics) + "\n")
@@ -344,7 +346,7 @@ def topic_from_config(path: Path) -> int:
 
     def rp(x):
         return Path(x) if Path(x).is_absolute() else (path.parent / x).resolve()
-    cfg = {"model": d.get("model", "sonnet"), "concurrency": int(d.get("concurrency", 6)),
+    cfg = {"extractor": d.get("extractor", "inline"), "model": d.get("model", "sonnet"), "concurrency": int(d.get("concurrency", 6)),
            "timeout_s": int(d.get("timeout_s", 600)),
            "encoders": list(d.get("encoders", ["jhgan/ko-sroberta-multitask"])),
            "k": int(d.get("k", 15)), "alphas": [float(x) for x in d.get("alphas", [0.1, 0.3, 0.5, 0.7, 1.0])],

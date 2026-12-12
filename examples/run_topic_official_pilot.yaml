@@ -1,0 +1,13 @@
+# 요약 포함량 방법 비교 파일럿: 유형별 몇 건으로 트리플 품질부터 확인
+# kbsum topic-compare --config examples/run_topic_official_pilot.yaml
+results: ./kb_eval/reviewed/results.jsonl
+out: ./kb_eval/reviewed/topic_official_pilot
+model: opus
+extractor: official   # 공식 kg_extractor 3단계 프롬프트
+concurrency: 3
+encoders: [jhgan/ko-sroberta-multitask]
+k: 10
+alphas: [0.3, 0.7]
+measures: [overlap]
+plots: false
+ids: ["1002941", "1002956", "1003063", "1003262", "1003059", "1003168"]

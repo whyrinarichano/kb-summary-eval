@@ -7,7 +7,9 @@
 
 from __future__ import annotations
 
+import json
 import re
+from pathlib import Path
 
 PROMPT_VERSION = "kg0.1"
 PREDICATES = ["유형", "추세", "지역", "원인", "영향", "전망", "대상", "주체", "시행", "포함", "비교", "제언"]
@@ -71,3 +73,45 @@ def to_set(triples: list[dict], drop_type: bool = False) -> set[tuple[str, str, 
         if s and o:
             out.add((s, t["p"], o))
     return out
+
+
+# ── 공식 추출기(selectstar-ai/KG_Neighbor 의 kg_extractor) 방식 ───────────────────
+# 공식 저장소의 AGENT.md 와 3개 SKILLS.md(개체 추출 → 관계 연결 → 비평)를 설치된 저장소에서 읽어 그대로 시스템 프롬프트로 쓴다.
+# 우리가 쓴 것은 공식 형식의 도메인 명세(kb_research_report.json)뿐이다.
+# 공식과 다른 점 두 가지(비용 때문): ① 문장마다 따로 부르지 않고 보고서 한 건의 문장들을 한 번에 넣는다(문장 하나하나를 독립 문서로 처리하라고 지시)
+#                                  ② 출력은 공식의 "(S, p, O)" 줄 대신 같은 내용을 JSON 스키마로 받는다(CLI 스키마 강제).
+OFFICIAL_VERSION = "kg-official-1.0"
+DOMAIN_SPEC = Path(__file__).with_name("kb_research_report.json")
+
+
+def extractor_dir() -> Path:
+    import kg_neighbor
+    d = Path(kg_neighbor.__file__).resolve().parent.parent / "kg_extractor"
+    if not (d / "AGENT.md").exists():
+        raise FileNotFoundError(f"공식 kg_extractor 를 찾지 못했습니다: {d} (pip install -e <KG_Neighbor 저장소>)")
+    return d
+
+
+def official_system() -> str:
+    d = extractor_dir()
+    parts = [(d / "AGENT.md").read_text(encoding="utf-8")]
+    for sub in ("entity_extraction", "relation_linking", "critique_knowledge_triple"):
+        parts.append((d / sub / "SKILLS.md").read_text(encoding="utf-8"))
+    return "\n\n---\n\n".join(parts)
+
+
+def official_prompt(items: list[tuple[str, str]]) -> str:
+    spec = DOMAIN_SPEC.read_text(encoding="utf-8")
+    docs = "\n".join(f"[{i}] {t}" for i, t in items)
+    return f"""domain_spec:
+{spec}
+
+Input documents. Each line below is ONE short document (a sentence from the same Korean research report), given as [id] text.
+Run the full 3-pass pipeline (entity extraction -> relation linking -> critique) for EACH document independently, as AGENT.md requires,
+while keeping canonical names identical across documents. Entity names and predicates follow the domain spec (Korean, closed predicate vocabulary).
+
+Output adaptation for this call only: instead of plain "(S, p, O)" lines, return the post-critique triples of every document in the JSON schema
+(items[].id = document id, items[].triples[] = {{s, p, o}}). Answer every id. No commentary.
+
+{docs}
+"""
