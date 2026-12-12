@@ -70,3 +70,9 @@ examples/kb_dataset/fig/
 examples/kb_dataset/figdesc/
 remote/result/
 examples/kb_eval/skew_map/emb/
+
+# 행동 기반 중요도: KB 본문에서 나온 요약·답·주장은 올리지 않는다
+examples/kb_eval/salience*/*
+!examples/kb_eval/salience/salience.md
+!examples/kb_eval/salience/salience.json
+!examples/kb_eval/salience/salience_map.png
