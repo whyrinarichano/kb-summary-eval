@@ -17,8 +17,8 @@ def test_kgn_alpha_zero_is_knn_and_shrinks_shared():
     Z = rng.normal(size=(20, 8))
     D = nb.cosine_distance(Z)
     S = np.zeros_like(D); S[0, 5] = S[5, 0] = 1.0
-    assert np.allclose(nb.kgn_distance(D, S, 0.0), D)
-    assert nb.kgn_distance(D, S, 1.0)[0, 5] == 0.0
+    assert np.allclose(nb.kgn_distance(Z, S, 0.0), D, atol=1e-5)
+    assert nb.kgn_distance(Z, S, 1.0)[0, 5] == 0.0
     assert nb.retention(nb.topk(D, 5), nb.topk(D, 5)) == 1.0
 
 

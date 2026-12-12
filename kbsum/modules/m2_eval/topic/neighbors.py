@@ -1,5 +1,6 @@
-"""이웃 구성 방법. KG-Neighbor(WSDM 2027) 논문의 식을 이 과제에 맞게 다시 쓴 것이다.
-공식 저장소(CC BY-NC-ND 4.0)의 코드는 복사하지 않았다.
+"""이웃 구성 방법. KG-Neighbor(WSDM 2027) 의 트리플 유사도·KG 유도 거리·이웃 선택·이웃 유지율은
+셀렉트스타 공식 구현(github.com/selectstar-ai/KG_Neighbor 의 kg_neighbor 패키지)을 그대로 불러 쓴다.
+이 파일이 직접 구현하는 것은 공식 저장소에 없는 비교 기준(SNN), 주제 클러스터(Louvain), 분포 비교(JS)뿐이다.
 
 - knn          임베딩 코사인 거리 top-k
 - snn          공유 최근접 이웃 수(|N_k(i) ∩ N_k(j)| / k)로 후보를 다시 순위화
@@ -16,58 +17,33 @@ import numpy as np
 Triple = tuple[str, str, str]
 
 
-# ── 트리플 유사도 S_kg (논문 식 1~3) ─────────────────────────────────────
-def _binary(triples: list[set[Triple]]):
-    vocab = {t: j for j, t in enumerate(sorted(set().union(*triples)))} if triples else {}
-    X = np.zeros((len(triples), len(vocab)), dtype=np.float32)
-    for i, T in enumerate(triples):
-        for t in T:
-            X[i, vocab[t]] = 1.0
-    return X
-
-
+# ── 공식 구현(selectstar-ai/KG_Neighbor, kg_neighbor 패키지) 호출 ─────────────
+# 설치: pip install -e <KG_Neighbor 저장소>  (저장소 코드는 이 저장소에 복사하지 않고 패키지로 불러 쓴다)
 def kg_similarity(triples: list[set[Triple]], measure: str = "overlap") -> np.ndarray:
-    X = _binary(triples)
-    n = len(triples)
-    if X.shape[1] == 0:
-        return np.zeros((n, n), dtype=np.float32)
-    inter = X @ X.T
-    size = X.sum(1)
-    with np.errstate(divide="ignore", invalid="ignore"):
-        if measure == "overlap":
-            S = inter / np.minimum(size[:, None], size[None, :])
-        elif measure == "jaccard":
-            S = inter / (size[:, None] + size[None, :] - inter)
-        elif measure == "idf_cosine":
-            df = X.sum(0)
-            W = X * np.log(n / np.maximum(df, 1))[None, :]
-            nr = np.linalg.norm(W, axis=1)
-            S = (W @ W.T) / (nr[:, None] * nr[None, :])
-        elif measure == "adamic_adar":
-            df = X.sum(0)
-            w = np.where(df > 1, 1.0 / np.log(np.maximum(df, 2)), 0.0)
-            S = (X * w[None, :]) @ X.T
-            S = S / S.max() if S.max() > 0 else S
-        else:
-            raise ValueError(f"모르는 유사도 {measure}")
-    S = np.nan_to_num(S, nan=0.0, posinf=0.0).astype(np.float32)
-    np.fill_diagonal(S, 0.0)
-    return np.clip(S, 0.0, 1.0)
+    """트리플 집합 유사도 S_kg (논문 식 1~3). 공식 kg_neighbor.similarity.kg_similarity."""
+    from kg_neighbor.similarity import kg_similarity as _official
+    if not triples or not set().union(*triples):
+        return np.zeros((len(triples), len(triples)), dtype=np.float32)
+    return np.asarray(_official(triples, measure), dtype=np.float32)
 
 
-# ── 거리와 이웃 ─────────────────────────────────────────────────────────
 def cosine_distance(Z: np.ndarray) -> np.ndarray:
-    Zn = Z / np.maximum(np.linalg.norm(Z, axis=1, keepdims=True), 1e-12)
-    D = 1.0 - Zn @ Zn.T
+    from sklearn.metrics.pairwise import cosine_distances
+    D = cosine_distances(Z).astype(np.float32)
     np.fill_diagonal(D, 0.0)
-    return np.maximum(D, 0.0).astype(np.float32)
+    return np.maximum(D, 0.0)
 
 
-def kgn_distance(D_emb: np.ndarray, S_kg: np.ndarray, alpha: float) -> np.ndarray:
-    D = D_emb * (1.0 - alpha * S_kg)
-    D = (D + D.T) / 2
-    np.fill_diagonal(D, 0.0)
-    return D
+def kgn_distance(Z: np.ndarray, S_kg: np.ndarray, alpha: float) -> np.ndarray:
+    """D_kgn = D_emb · (1 − α · S_kg) (논문 식 4~6). 공식 kg_neighbor.neighbors.kg_guided_distance. 입력은 임베딩 Z."""
+    from kg_neighbor.neighbors import kg_guided_distance
+    return kg_guided_distance(Z, S_kg, alpha)
+
+
+def kgn_neighbors(Z: np.ndarray, S_kg: np.ndarray, alpha: float, k: int) -> np.ndarray:
+    """공식 KGNeighbors 로 top-k 이웃(자기 자신 제외)."""
+    from kg_neighbor import KGNeighbors
+    return KGNeighbors(n_neighbors=k, alpha=alpha, S_kg=S_kg).fit(Z).kneighbors(return_distance=False)
 
 
 def topk(D: np.ndarray, k: int) -> np.ndarray:
@@ -91,8 +67,9 @@ def snn_neighbors(D_emb: np.ndarray, k: int, pool: int = 50) -> np.ndarray:
 
 
 def retention(idx: np.ndarray, base: np.ndarray) -> float:
-    k = idx.shape[1]
-    return float(np.mean([len(set(a) & set(b)) / k for a, b in zip(idx, base)]))
+    """kNN 이웃 유지율. 공식 kg_neighbor.metrics.neighbor_retention."""
+    from kg_neighbor.metrics import neighbor_retention
+    return float(neighbor_retention(np.asarray(idx), np.asarray(base)))
 
 
 # ── 클러스터 (이웃 그래프의 Louvain 커뮤니티) ────────────────────────────

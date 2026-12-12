@@ -152,13 +152,14 @@ def sentence_scores(pts, reps, Z_by_enc: dict[str, np.ndarray], taus: list[float
 
 
 # ── 주제(클러스터) 단위 ────────────────────────────────────────────────
-def topic_methods(D_emb: np.ndarray, Tsub: list[set], k: int, alphas: list[float], measures: list[str]):
-    """{방법 이름: 이웃 idx}. 같은 거리 행렬로 지도도 그리도록 거리도 돌려준다."""
+def topic_methods(D_emb: np.ndarray, Tsub: list[set], k: int, alphas: list[float], measures: list[str], Z: np.ndarray):
+    """{방법 이름: 이웃 idx}. 같은 거리 행렬로 지도도 그리도록 거리도 돌려준다.
+    kgn_* 은 공식 kg_neighbor 패키지(S_kg, D_kgn, 이웃 선택)로 계산한다."""
     out = {"knn": (nb.topk(D_emb, k), D_emb), "snn": (nb.snn_neighbors(D_emb, k), None)}
     for m in measures:
         S = nb.kg_similarity(Tsub, m)
         for a in alphas:
-            D = nb.kgn_distance(D_emb, S, a)
+            D = nb.kgn_distance(Z, S, a)
             out[f"kgn_{m}_a{a}"] = (nb.topk(D, k), D)
     return out
 
@@ -169,7 +170,7 @@ def evaluate_group(pts, reps, idx_g: list[int], Z: np.ndarray, T: list[set], cfg
     D_emb = nb.cosine_distance(Z[idx_g])
     Tsub = [T[g] for g in idx_g]
     k = min(cfg["k"], len(idx_g) - 1)
-    methods = topic_methods(D_emb, Tsub, k, cfg["alphas"], cfg["measures"])
+    methods = topic_methods(D_emb, Tsub, k, cfg["alphas"], cfg["measures"], Z[idx_g])
     base = methods["knn"][0]
     quality, per_rep, labels_all = {}, defaultdict(dict), {}
     links = [(loc[a], loc[b]) for r in reps for a, b in r["links"] if a in loc and b in loc]
