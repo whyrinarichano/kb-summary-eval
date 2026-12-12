@@ -65,3 +65,6 @@ examples/kb_dataset/figures/layout_*.json
 examples/kb_dataset/figures/review_queue.json
 examples/kb_dataset/annotations/label_sample.json
 examples/kb_dataset/annotations/labels.json
+examples/kb_dataset/rule/
+examples/kb_dataset/fig/
+examples/kb_dataset/figdesc/

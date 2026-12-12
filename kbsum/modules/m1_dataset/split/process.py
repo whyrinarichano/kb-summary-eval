@@ -67,7 +67,7 @@ def _layout_filter(lines: list[Line], layout: Optional[dict], summary: bool = Fa
     요약에서는 그래프·이미지 안의 줄만 빼고 표와 캡션·주석 영역은 건드리지 않는다.
     검수 548쪽 기준: 도표 안 글자의 본문 혼입 15.7% → 2.1%, 도표 밖 글자 유지 82.7% → 81.8%.
     """
-    stat = {"figure_chars": 0, "aux_chars": 0, "rescued_lines": 0}
+    stat: dict[str, Any] = {"figure_chars": 0, "aux_chars": 0, "rescued_lines": 0, "figures": []}
     if not layout:
         return lines, set(), stat
     human = layout.get("human") or {}
@@ -76,20 +76,31 @@ def _layout_filter(lines: list[Line], layout: Optional[dict], summary: bool = Fa
     byp: dict[int, list[dict]] = {}
     for g in layout.get("regions", []):
         byp.setdefault(g["page"], []).append(g)
-    hb: dict[int, list[list[float]]] = {}
+    hb: dict[int, list[dict]] = {}
     for b in human.get("boxes", []):
         if not (summary and b.get("type") == "표"):
-            hb.setdefault(b["page"], []).append(b["bbox"])
+            hb.setdefault(b["page"], []).append(b)
+    figs: dict[str, dict] = {}
+
+    def _fig(fid: str, page: int, bbox: list[float], typ: str, cap: str, src: str, L: Line) -> None:
+        f = figs.setdefault(fid, {"fig_id": fid, "page": page, "bbox": bbox, "type": typ, "caption": cap or "", "source": src, "lines": []})
+        f["lines"].append(L)
     keep, force = [], set()
     for L in lines:
         regs = [g for g in byp.get(L.page, []) if _overlap(L, g["bbox"]) >= 0.5]
         kinds = {g["kind"] for g in regs if not (g["kind"] == "표" and g["score"] < tmin)}
         if L.page in reviewed:
-            in_fig = any(_overlap(L, bb) >= 0.5 for bb in hb.get(L.page, []))
-        elif summary:
-            in_fig = any(g["kind"] == "그림" and g["score"] >= 0.5 for g in regs)
+            hit = next((b for b in hb.get(L.page, []) if _overlap(L, b["bbox"]) >= 0.5), None)
+            in_fig = hit is not None
+            if hit:
+                _fig(hit["fig_id"], L.page, hit["bbox"], hit.get("type") or "그래프", hit.get("label") or "", "human", L)
         else:
-            in_fig = bool(kinds & {"그림", "표"})
+            ok = [g for g in regs if (g["kind"] == "그림" and (not summary or g["score"] >= 0.5))
+                  or (g["kind"] == "표" and not summary and g["score"] >= tmin)]
+            in_fig = bool(ok)
+            if ok:
+                g = max(ok, key=lambda x: x["score"])
+                _fig(g["region_id"], L.page, g["bbox"], "표" if g["kind"] == "표" else "그래프", g.get("caption") or "", "dla", L)
         n = _chars(L.text)
         if in_fig:
             stat["figure_chars"] += n
@@ -99,7 +110,48 @@ def _layout_filter(lines: list[Line], layout: Optional[dict], summary: bool = Fa
             keep.append(L)
             if kinds & {"텍스트", "제목"} and (len(re.findall(r"[가-힣]", L.text)) >= 2 or len(L.text) >= 8):
                 force.add(id(L))
+    # 글자층이 없는 도표(이미지 차트)도 목록에 넣는다
+    pages = {L.page for L in lines}
+    for pno in pages:
+        if pno in reviewed:
+            for b in hb.get(pno, []):
+                figs.setdefault(b["fig_id"], {"fig_id": b["fig_id"], "page": pno, "bbox": b["bbox"], "type": b.get("type") or "그래프",
+                                              "caption": b.get("label") or "", "source": "human", "lines": []})
+        else:
+            for g in byp.get(pno, []):
+                if (g["kind"] == "그림" and (not summary or g["score"] >= 0.5)) or (g["kind"] == "표" and not summary and g["score"] >= tmin):
+                    figs.setdefault(g["region_id"], {"fig_id": g["region_id"], "page": pno, "bbox": g["bbox"],
+                                                     "type": "표" if g["kind"] == "표" else "그래프", "caption": g.get("caption") or "",
+                                                     "source": "dla", "lines": []})
+    for f in figs.values():
+        ls = sorted(f.pop("lines"), key=lambda x: (round(x.y0), x.x0))
+        f["text"] = " ".join(x.text for x in ls)[:1500]
+        f["text_chars"] = sum(_chars(x.text) for x in ls)
+    stat["figures"] = sorted(figs.values(), key=lambda f: (f["page"], f["bbox"][1], f["bbox"][0]))
     return keep, force, stat
+
+
+def _figure_block(f: dict, desc: Optional[dict], mode: str) -> str:
+    """본문에 끼워 넣는 도표 메타데이터 한 줄. mode: text(글자층) / described(해석 결과 우선)."""
+    head = f"[도표 {f['type']}] {f['caption']}".strip()
+    if mode == "described" and desc:
+        vals = "; ".join(f"{d.get('label', '')}={d.get('value', '')}" for d in (desc.get("data") or [])[:25])
+        body = " ‖ ".join(x for x in [desc.get("title") or "", desc.get("summary") or desc.get("description") or "", ("수치: " + vals) if vals else ""] if x)
+        return f"{head} ‖ {body}"[:900]
+    lim = 600 if f["type"] == "표" else 300
+    return (f"{head} ‖ {f['text'][:lim]}" if f["text"] else head)[:lim + 120]
+
+
+def _inline_figures(lines: list[Line], figures: list[dict], descs: dict, mode: str, base: float) -> tuple[list[Line], set[int]]:
+    """도표 메타데이터 줄을 도표가 있던 위치(쪽, y)에 끼워 넣는다."""
+    add, force = [], set()
+    for f in figures:
+        t = _figure_block(f, descs.get(f["fig_id"]), mode)
+        L = Line(f["page"], f["bbox"][1], f["bbox"][1] + 1.0, f["bbox"][0], f["bbox"][2], base, False, t, False)
+        add.append(L)
+        force.add(id(L))
+    out = sorted(lines + add, key=lambda x: (x.page, x.y0)) if add else lines
+    return out, force
 
 
 def _section(lines: list[Line], base: float, height: float, force: Optional[set[int]] = None) -> tuple[str, Classified, int]:
@@ -229,9 +281,15 @@ def process_pdf(path: Path, meta: dict[str, Any], override: Optional[dict] = Non
         body_lines = pre + body_lines
     body_lines, b_force, b_lay = _layout_filter(body_lines, layout)
     b_lay["rescued_lines"] = len([L for L in body_lines if id(L) in b_force and is_chart_line(L, base)])
+    inline = (layout or {}).get("inline") or "none"
+    if layout and inline != "none":
+        body_lines, f_force = _inline_figures(body_lines, b_lay["figures"], layout.get("descriptions") or {}, inline, base)
+        b_force |= f_force
     body_text, b_cls, k = _section(body_lines, base, doc.height, b_force)
     if layout:
         flags.append("layout_clean")
+        if inline != "none":
+            flags.append(f"figures_inline_{inline}")
     n_pua += k
     references_text = None
     if b.ref_start:
@@ -296,7 +354,8 @@ def process_pdf(path: Path, meta: dict[str, Any], override: Optional[dict] = Non
         "references_text": references_text,
         "n_figures": sum(1 for c in b_cls.captions if re.search(r"그림|Figure|Fig|차트|그래프|Chart", c)),
         "n_tables": sum(1 for c in b_cls.captions if re.search(r"표|Table", c)),
-        "layout_clean": ({"body": b_lay} if layout else None),
+        "layout_clean": ({"body": {k2: v for k2, v in b_lay.items() if k2 != "figures"}} if layout else None),
+        "figures_final": ((s_lay["figures"] if b.has_summary else []) + b_lay["figures"]) if layout else None,
         "n_removed": {"margin": n_margin, "chart_lines": len(b_cls.chart) + (len(s_cls.chart) if s_cls else 0),
                       "pua_replaced": n_pua},
         "split_method": b.method,

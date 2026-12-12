@@ -122,7 +122,9 @@ def classify(lines: list[Line], base: float, page_height: float, force_text: set
     c = Classified()
     for L in lines:
         t = L.text
-        if CAPTION_RE.match(t):
+        if t.startswith("[도표 ") and force_text and id(L) in force_text:
+            c.text.append(L)
+        elif CAPTION_RE.match(t):
             c.captions.append(t)
         elif SOURCE_RE.match(t):
             c.sources.append(t)
@@ -152,6 +154,7 @@ def join_lines(lines: list[Line], base: float) -> str:
             prev is None
             or L.page != prev.page and BULLET_RE.match(t) is not None
             or BULLET_RE.match(t) is not None
+            or prev.text.startswith("[도표 ")          # 끼워 넣은 도표 메타데이터 줄 다음은 새 문단
             or is_heading(L, base) or is_heading(prev, base)
             or (L.page == prev.page and L.y0 - prev.y1 > max(L.y1 - L.y0, 6) * 1.1)
         )

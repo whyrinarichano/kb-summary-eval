@@ -228,7 +228,8 @@ def run_split(cfg: SplitConfig) -> int:
         meta = cat[rid]
         try:
             rec = process_pdf(Path(meta["pdf_abs"]), meta, overrides.get(rid),
-                              {"regions": lay[rid], "human": figs.get(rid), "table_min": cfg.layout_table_min_score} if rid in lay else None)
+                              {"regions": lay[rid], "human": figs.get(rid), "table_min": cfg.layout_table_min_score,
+                               "inline": cfg.inline_figures, "descriptions": desc} if rid in lay else None)
             attach_figures(rec, figs, desc)
             apply_summary_fix(rec, qc.get(rid))
         except Exception as e:

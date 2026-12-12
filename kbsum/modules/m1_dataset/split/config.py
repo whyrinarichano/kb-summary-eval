@@ -9,7 +9,7 @@ from typing import Optional
 from kbsum.core.config_file import ConfigError, check_keys, load_yaml
 
 KEYS = {"reports_dir", "out", "ids", "sample", "write_individual", "overrides", "figures", "figure_descriptions",
-        "layout", "layout_table_min_score"}
+        "layout", "layout_table_min_score", "inline_figures"}
 SAMPLE_KEYS = {"n", "seed", "exclude"}
 
 
@@ -32,6 +32,7 @@ class SplitConfig:
     figure_descriptions: Optional[Path] = None   # 상자 해석 결과 (kbsum figures 출력)
     layout: Optional[Path] = None                # 레이아웃 탐지 결과 (kbsum dla, layout: all). 있으면 DLA 기반 정제
     layout_table_min_score: float = 0.65         # 이 값 미만 표 상자는 쓰지 않는다 (fig-refine 과 같은 기준)
+    inline_figures: str = "none"                 # 본문에 도표 메타데이터 줄을 끼워 넣기: none / text(글자층) / described(해석 결과)
 
 
 def _abs(base: Path, p: str) -> Path:
@@ -65,4 +66,5 @@ def split_config_from_file(path: Path) -> SplitConfig:
         figure_descriptions=_abs(base, d["figure_descriptions"]) if d.get("figure_descriptions") else None,
         layout=_abs(base, d["layout"]) if d.get("layout") else None,
         layout_table_min_score=float(d.get("layout_table_min_score", 0.65)),
+        inline_figures=str(d.get("inline_figures", "none")),
     )
