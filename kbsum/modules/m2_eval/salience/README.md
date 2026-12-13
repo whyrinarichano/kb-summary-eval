@@ -17,7 +17,7 @@
 | 진단 루프 (`agent_loop.py`) | 개발 문서에서 요약 → 질문별 채점 → 낮은 질문을 진단 → 지시문 재작성. 시험 문서에서 처음 지시문과 비교 |
 | 그룹별 에이전트 (`profile_agents.py`) | 그룹(세부 유형, 작성자)의 기존 요약에서 프로파일(길이, 본문 위치 비중, 형식, 사실 종류, 주제 구역)을 계산하고 요약 예시 3개와 함께 지시문을 작성. 시험 문서에서 간단한 지시문, 그 그룹 에이전트, 다른 그룹 에이전트를 비교 |
 | 균등성 조절 (`profile_agents.py --stage control`) | 같은 문서에 위치 배분 지시만 바꿔(앞쪽 중심, 균등, 뒤쪽 강조) 요약이 놓이는 본문 위치를 계산 |
-| 자동 최적화 비교 (`optimizers.py`) | GEPA(공식 `gepa` 패키지), OPRO와 진단 루프를 같은 예산으로 비교하는 코드 |
+| 자동 최적화 비교 (`optimizers.py`) | GEPA(공식 `gepa` 패키지), OPRO와 진단 루프를 같은 예산으로 비교. **추후 실험 예정** |
 
 그룹별 에이전트의 지표는 같은 문서의 담당자 요약과의 거리이며, 임베딩과 코드로만 계산합니다(판정 모델 없음).
 
@@ -32,7 +32,7 @@
 python -m kbsum.modules.m2_eval.salience.agent_loop --config examples/run_agent_loop.yaml --stage all
 # 그룹별 에이전트와 균등성 조절 (select: 시험 문서 분리 → build: 지시문 → gen: 요약 → control → report)
 python -m kbsum.modules.m2_eval.salience.profile_agents --config examples/run_profile_agents.yaml --stage all
-# 확대판 설정 (시험 73건, 분야 그룹 추가): examples/run_profile_agents_large.yaml
+# 확대판 설정 (시험 73건, 분야 그룹 추가, 추후 실험 예정): examples/run_profile_agents_large.yaml
 ```
 
 - 호출은 모두 `opus`이고 캐시에 저장되어 중간에 멈춰도 이어서 실행됩니다.
@@ -74,6 +74,13 @@ python -m kbsum.modules.m2_eval.salience.profile_agents --config examples/run_pr
 ## 6. 추가 설명
 
 - 진단 루프는 채점 질문을 지시문에 넣은 것이므로 그 질문의 점수가 오르는 것은 구조상 예상되는 결과입니다. 요약이 36어절 길어졌고 요약과 판정이 같은 모델입니다.
-- 그룹별 에이전트 실험은 그룹당 시험 8건, 1회 분할이며 에이전트 요약의 정합성은 확인하지 않았습니다. 그룹 에이전트의 요약이 더 길었습니다(226어절 대 320어절).
-- GEPA와 OPRO는 코드만 있고 유효한 실행 결과가 없습니다. 첫 실행에서 개발 문서의 문구가 지시문에 들어가는 문제가 있어 피드백에서 원문을 제거했습니다.
+- 그룹별 에이전트 실험은 그룹당 시험 8건, 1회 분할입니다. 그룹 에이전트의 요약이 더 길었습니다(226어절 대 320어절).
 - 담당자 요약에 가깝다는 것은 관례를 따랐다는 뜻이며, 더 좋은 요약이라는 뜻과는 구분됩니다.
+
+**추후 실험 예정**
+
+| 실험 | 내용 | 준비 상태 |
+|---|---|---|
+| GEPA, OPRO 비교 | 진단 루프와 같은 채점 예산으로 지시문 자동 최적화 방법을 비교 | 코드와 설정 준비 (`optimizers.py`, `run_agent_loop.yaml`). 채점 피드백에 원문이 들어가지 않도록 구성 |
+| 그룹별 에이전트 확대 | 시험 73건, 작성자 6명, 분야 5종 그룹 추가. 에이전트 요약의 정합성 확인과 길이를 맞춘 비교 포함 | 설정 준비 (`run_profile_agents_large.yaml`) |
+| 도구 호출 에이전트 평가 | 금융 분야별 도구 호출 구성에 대한 평가와 루프 엔지니어링 개선 | 설계 예정 |

@@ -81,3 +81,13 @@ python -m kbsum.modules.m2_eval.salience.run --config examples/run_salience.yaml
 - 주제 구역은 검수가 확정된 135건에서 계산했습니다.
 - KG-Neighbor 계산은 셀렉트스타 공식 `kg_neighbor` 패키지를 호출합니다.
 - 작성자별 점수와 원문 문장이 들어간 결과 파일은 저장소에서 제외합니다.
+
+**추후 실험 예정**
+
+| 실험 | 내용 | 준비 상태 |
+|---|---|---|
+| 판정 모델 교체 재평가 | 313건의 정합성과 커버리지를 Opus 판정으로 다시 산출 | 설정 준비 (`run_eval_all.yaml`) |
+| 도표 해석 모델과 지시문 비교 | 같은 그래프를 Sonnet, Opus(기존 지시문), Opus(구간별 추세 지시문)로 읽고 정합성과 커버리지 변화를 비교 | 설정 준비 (`run_figures_opus_plain.yaml`, `run_figures_opus_dense.yaml`, `run_eval_fig_*.yaml`) |
+| 주제 구역 313건 확대 | 사실 구조 추출을 요약 있는 전체 문서로 확대 | 코드 준비 |
+| 주제 구역 기준과 핵심 사실 기준의 비교 | 두 기준 중 어느 쪽이 사람 판단과 더 일치하는지 계산 | 사람 검수 완료 후 |
+| 검수 반영 재정제와 재평가 | 사람 검수 결과를 정제에 반영한 뒤 평가 재실행 | 사람 검수 완료 후 |
