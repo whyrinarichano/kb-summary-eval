@@ -99,10 +99,26 @@ data_kb_reports/kb_dataset/annotations/review2/
 module4_loop_engineering/results/profile_agents/*
 !module4_loop_engineering/results/profile_agents/stats.json
 module2_evaluation/results/reviewed/topic_official/per_report_topics*.json
-module4_loop_engineering/results/profile_agents_large/
 module2_evaluation/results/reviewed/topic_official/report_topics.*
 module2_evaluation/results/all/backup_*/
 module4_loop_engineering/results/gepa_author/*
 !module4_loop_engineering/results/gepa_author/*/
 module4_loop_engineering/results/gepa_author/*/*
 !module4_loop_engineering/results/gepa_author/*/stats.json
+
+# 2026-12-14 추가 실험: 본문에서 나온 글이 든 중간 산출물
+data_kb_reports/kb_dataset/fig_opus/
+data_kb_reports/kb_dataset/fig_dense/
+module2_evaluation/results/fig_dense/*
+!module2_evaluation/results/fig_dense/eval_stats.json
+!module2_evaluation/results/fig_dense/scores.csv
+module2_evaluation/results/fig_opus/*
+!module2_evaluation/results/fig_opus/eval_stats.json
+!module2_evaluation/results/fig_opus/scores.csv
+module2_evaluation/results/*_opus15/*
+!module2_evaluation/results/*_opus15/eval_stats.json
+!module2_evaluation/results/*_opus15/scores.csv
+module4_loop_engineering/results/profile_agents_large/*
+!module4_loop_engineering/results/profile_agents_large/stats.json
+remote_inputs_*.zip
+remote_results_*.zip

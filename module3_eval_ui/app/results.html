@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>평가·개선 결과</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<style>
+  body { overflow: auto; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 24px 60px; }
+  .wrap h1 { font-size: 22px; margin: 0 0 6px; }
+  .wrap .lead { color: var(--muted); margin: 0 0 22px; }
+  .sec { background: #fff; border: 1px solid var(--line, #e3e7ef); border-radius: 12px; padding: 18px 20px; margin: 0 0 16px; }
+  .sec h2 { font-size: 16px; margin: 0 0 4px; }
+  .sec p { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th, td { padding: 7px 10px; border-bottom: 1px solid var(--line, #e3e7ef); text-align: left; white-space: nowrap; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .up { color: #0f8a4f; font-weight: 600; } .down { color: #b4411f; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>평가·개선 결과</h1>
+  <p class="lead">실제 실험의 집계 수치입니다. <code>python module3_eval_ui/export_results.py</code> 로 갱신합니다. 평가 과정을 보여 주는 시연 화면은 <a href="index.html">index.html</a> 입니다.</p>
+  <div id="root"></div>
+</div>
+<script src="results.js"></script>
+<script>
+(function () {
+  const R = window.RESULTS, root = document.getElementById("root");
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const fmt = (v, h) => {
+    if (v === null || v === undefined || (typeof v === "number" && isNaN(v))) return "-";
+    if (typeof v !== "number") return esc(v);
+    if (h === "p") return v < 0.001 ? "< 0.001" : v.toFixed(3);
+    if (/문서 수|후보 수|사실 수/.test(h)) return String(Math.round(v));
+    if (/어절/.test(h) || Math.abs(v) >= 20) return v.toFixed(0);
+    return (/차/.test(h) && v > 0 ? "+" : "") + v.toFixed(3);
+  };
+  if (!R || !R.sections.length) { root.innerHTML = '<div class="sec"><h2>결과 파일이 없습니다</h2><p>실험을 실행한 뒤 export_results.py 를 실행해 주세요.</p></div>'; return; }
+  root.innerHTML = R.sections.map((s) => `<div class="sec"><h2>${esc(s.title)}</h2><p>${esc(s.note || "")}</p><div class="scroll"><table>
+    <tr>${s.head.map((h, i) => `<th class="${i && typeof s.rows[0][i] === "number" ? "num" : ""}">${esc(h)}</th>`).join("")}</tr>
+    ${s.rows.map((r) => `<tr>${r.map((v, i) => `<td class="${typeof v === "number" ? "num" : ""}">${fmt(v, s.head[i])}</td>`).join("")}</tr>`).join("")}
+  </table></div></div>`).join("");
+})();
+</script>
+</body>
+</html>

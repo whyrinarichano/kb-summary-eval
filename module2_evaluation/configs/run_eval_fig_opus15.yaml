@@ -1,0 +1,10 @@
+# 도표 해석 비교의 기준선: 기존 도표 해석(Sonnet, 기본 지시문)을 같은 15건에 대해 opus 로 판정한다.
+#   kbsum eval --config module2_evaluation/configs/run_eval_fig_opus15.yaml
+dataset: ../../data_kb_reports/kb_dataset/fig/dataset.json
+profile: ../../data_kb_reports/kb_dataset/all/profile.csv
+pdf_root: ../../data_kb_reports/kb_reports
+out: ../results/fig_opus15
+model: opus
+concurrency: 4
+timeout_s: 600
+ids: ["1003261", "1003003", "2000443", "2000420", "1003788", "2000513", "2000117", "2000399", "1003168", "1003340", "1003262", "2000568", "2001344", "2000526", "1003832"]
