@@ -1,0 +1,13 @@
+# 모듈1 ② 분리·정제 — 도표 메타데이터(글자층: 캡션+도표 안 글자)를 본문 위치에 끼워 넣은 판.  kbsum split --config module1_dataset_build/configs/run_split_fig.yaml
+reports_dir: ../../data_kb_reports/kb_reports
+out: ../../data_kb_reports/kb_dataset/fig_all_plain
+ids: all
+write_individual: false
+# 사람 검수 결과 (없으면 무시). 상태가 '확인'·'수정'인 경계만 덮어쓴다
+overrides: ../../data_kb_reports/kb_dataset/annotations/boundary.json
+figures: ../../data_kb_reports/kb_dataset/annotations/figures.json
+figure_descriptions: ../../data_kb_reports/kb_dataset/figures/described_all_opus_plain.json   # opus 해석 (전체 보고서)
+# 레이아웃 탐지 결과 (kbsum dla --config run_dla_layout_all.yaml). 있으면 DLA 기반 정제: 도표 안 글자 제거, 본문 글 영역 보존
+layout: ../../data_kb_reports/kb_dataset/figures/layout_all_yolo.json
+layout_table_min_score: 0.65
+inline_figures: described

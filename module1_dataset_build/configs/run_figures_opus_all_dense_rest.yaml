@@ -1,0 +1,11 @@
+# 모듈1 ⑦ 도표 해석 전체판: 도표가 있는 보고서 312건의 구간별 추세판의 나머지: 표와 이미지 1,279개를 opus 로 해석 (기본 지시문, 같은 출력 파일에 합침)
+#   kbsum figures-vlm --config module1_dataset_build/configs/run_figures_opus_all_dense_rest.yaml
+dataset: ../../data_kb_reports/kb_dataset/all/dataset.json
+pdf_root: ../../data_kb_reports/kb_reports
+regions: ../../data_kb_reports/kb_dataset/figures/regions_all_final.json
+out: ../../data_kb_reports/kb_dataset/figures/described_all_opus_dense.json
+backend: claude
+model: opus
+concurrency: 6
+kinds: ["표", "이미지"]
+timeout_s: 600

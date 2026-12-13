@@ -1,0 +1,10 @@
+# 모듈1 ⑦ 도표 해석 전체판: 도표가 있는 보고서 312건의 최종 도표 8,977개를 opus 로 해석 (기본 지시문)
+#   kbsum figures-vlm --config module1_dataset_build/configs/run_figures_opus_all_plain.yaml
+dataset: ../../data_kb_reports/kb_dataset/all/dataset.json
+pdf_root: ../../data_kb_reports/kb_reports
+regions: ../../data_kb_reports/kb_dataset/figures/regions_all_final.json
+out: ../../data_kb_reports/kb_dataset/figures/described_all_opus_plain.json
+backend: claude
+model: opus
+concurrency: 6
+timeout_s: 600

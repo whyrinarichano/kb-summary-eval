@@ -17,6 +17,7 @@ unzip -q -o remote_inputs_1214.zip                # 입력 묶음 (저장소에 
 
 ```bash
 bash remote/runbook/50_opus_figures.sh 2>&1 | tee log_50.txt     # ① 그래프 324개 해석 2종 + 15건 × 4조건 평가
+bash remote/runbook/55_figures_all.sh   2>&1 | tee log_55.txt     # ①-2 전체 보고서 도표 8,977개 해석 (FIG_DETAIL=plain|dense, ①의 결과를 보고 고름)
 bash remote/runbook/60_expand_eval.sh  2>&1 | tee log_60.txt     # ② 확대 평가
 bash remote/runbook/70_gepa.sh         2>&1 | tee log_70.txt     # ③ GEPA: A1 → A2 → 정리형 → 제언형
 bash remote/runbook/80_export_ui.sh                              # 결과를 화면에 반영 (module3_eval_ui/app/results.html)
@@ -29,6 +30,7 @@ claude 호출은 한 번에 한 스크립트씩 순서대로 실행합니다. �
 | 실험 | 결과 파일 |
 |---|---|
 | ① 도표 해석 비교 | `module2_evaluation/results/compare/fig_opus_compare.md`, `.json` |
+| ①-2 전체 도표 해석 | `data_kb_reports/kb_dataset/figures/described_all_opus_<지시문>.json`, `data_kb_reports/kb_dataset/fig_all_<지시문>/dataset.json` |
 | ② 확대 평가 | `module4_loop_engineering/results/profile_agents_large/profile_agents.md`, `stats.json` |
 | ③ GEPA | `module4_loop_engineering/results/gepa_author/<그룹>/gepa_author.md`, `stats.json` |
 | 화면 | `module3_eval_ui/app/results.js` |
