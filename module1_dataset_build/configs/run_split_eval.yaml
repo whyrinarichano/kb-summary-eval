@@ -1,0 +1,8 @@
+# 모듈1 분리 규칙 평가.  kbsum split-eval --config module1_dataset_build/configs/run_split_eval.yaml
+# 정답 = 검수 화면에서 '확인'·'수정'으로 저장한 쪽 범위. 예측 = 같은 PDF를 자동 규칙만으로 분리한 결과
+# dev = 규칙을 만들 때 본 보고서(rule_dev_ids.json, 처음 실행 때 고정). 그 뒤 검수한 보고서가 test
+reports_dir: ../../data_kb_reports/kb_reports
+annotations: ../../data_kb_reports/kb_dataset/annotations
+dev_ids: ../../data_kb_reports/kb_dataset/annotations/rule_dev_ids.json
+out: ../../data_kb_reports/kb_dataset/split_eval
+ids: all

@@ -1,0 +1,16 @@
+# 요약 에이전트 + 루프 엔지니어링. 모든 호출 opus.
+#   python -m kbsum.modules.m2_eval.salience.agent_loop --config module4_loop_engineering/configs/run_agent_loop.yaml --stage all
+dataset: ../../data_kb_reports/kb_dataset/all/dataset.json
+profile: ../../data_kb_reports/kb_dataset/all/profile.csv
+salience: ../../module2_evaluation/results/salience            # 유형 공통 질문과 중요도 순서
+salience_config: ../../module2_evaluation/configs/run_salience.yaml
+out: ../results/salience_agent
+model: opus
+max_words: 300        # 모든 버전에 같은 길이 상한
+rounds: 2             # 진단 → 재작성 횟수 (v0 → v1 → v2)
+n_no_summary: 12
+seed: 0
+concurrency: 3
+gepa_metric_calls: 45   # GEPA 채점 예산 (요약 1건 채점 = 1회)
+opro_steps: 3
+opro_per_step: 2

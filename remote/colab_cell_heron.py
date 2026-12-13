@@ -1,6 +1,6 @@
 # Colab 셀 하나에 통째로 붙여 실행. 두 번째 DLA 모델(Docling heron-101)로 같은 313건을 탐지한다 (T4 약 5~10분)
 import sys
-sys.argv = ["dla_heron", "--root", "/content/kb_summary_eval/examples"]
+sys.argv = ["dla_heron", "--root", "/content/kb_summary_eval/data_kb_reports"]
 import argparse
 import json
 from pathlib import Path
@@ -19,7 +19,7 @@ KIND = {"picture": "그림", "table": "표", "title": "제목", "section-header"
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", default="/content/kb_summary_eval/examples")
+    ap.add_argument("--root", default="/content/kb_summary_eval/data_kb_reports")
     ap.add_argument("--model", default="docling-project/docling-layout-heron-101")
     ap.add_argument("--out", default=None)
     ap.add_argument("--ids", default=None, help="쉼표로 나눈 보고서 ID. 없으면 요약 있는 보고서 전체")
@@ -80,4 +80,4 @@ if __name__ == "__main__":
 
 # 끝나면 결과 내려받기
 from google.colab import files
-files.download("/content/kb_summary_eval/examples/kb_dataset/figures/regions_heron_all.json")
+files.download("/content/kb_summary_eval/data_kb_reports/kb_dataset/figures/regions_heron_all.json")

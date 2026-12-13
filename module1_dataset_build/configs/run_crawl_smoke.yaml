@@ -1,0 +1,8 @@
+# 시험 실행: 목록 2쪽(18건)만, PDF 포함.
+out: ../../out/smoke
+max_pages: 2
+download_pdf: true
+save_html: false
+verify_categories: true
+delay: 1.5
+jitter: 0.8

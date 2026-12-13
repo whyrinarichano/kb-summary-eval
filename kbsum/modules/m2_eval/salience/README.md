@@ -29,10 +29,10 @@
 
 ```bash
 # 진단 루프
-python -m kbsum.modules.m2_eval.salience.agent_loop --config examples/run_agent_loop.yaml --stage all
+python -m kbsum.modules.m2_eval.salience.agent_loop --config module4_loop_engineering/configs/run_agent_loop.yaml --stage all
 # 그룹별 에이전트와 균등성 조절 (select: 시험 문서 분리 → build: 지시문 → gen: 요약 → control → report)
-python -m kbsum.modules.m2_eval.salience.profile_agents --config examples/run_profile_agents.yaml --stage all
-# 확대판 설정 (시험 73건, 분야 그룹 추가, 추후 실험 예정): examples/run_profile_agents_large.yaml
+python -m kbsum.modules.m2_eval.salience.profile_agents --config module4_loop_engineering/configs/run_profile_agents.yaml --stage all
+# 확대판 설정 (시험 73건, 분야 그룹 추가, 추후 실험 예정): module4_loop_engineering/configs/run_profile_agents_large.yaml
 ```
 
 - 호출은 모두 `opus`이고 캐시에 저장되어 중간에 멈춰도 이어서 실행됩니다.

@@ -1,0 +1,9 @@
+# 모듈1 ⑦ 도표 해석 파일럿 — GPU 없이 claude CLI 로 소량. 오픈 VLM 결과와 같은 영역에서 비교하는 기준
+dataset: ../../data_kb_reports/kb_dataset/all/dataset.json
+pdf_root: ../../data_kb_reports/kb_reports
+regions: ../../data_kb_reports/kb_dataset/figures/regions_pilot30.json
+out: ../../data_kb_reports/kb_dataset/figures/described_claude_pilot.json
+backend: claude
+model: opus  
+concurrency: 4
+max_regions: 30   # 층화 표본: 글자층 수치 있는 영역 20 + 이미지 차트 10

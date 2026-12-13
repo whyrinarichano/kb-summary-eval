@@ -1,7 +1,7 @@
 """행동 기반 중요도 실험의 추가 지표. LLM 호출 없이 이미 나온 판정으로 계산한다.
 
-  python -m kbsum.modules.m2_eval.salience.extra --out examples/kb_eval/salience --dataset examples/kb_dataset/all/dataset.json \
-      --profile examples/kb_dataset/all/profile.csv --emb examples/kb_eval/skew_map/emb
+  python -m kbsum.modules.m2_eval.salience.extra --out module2_evaluation/results/salience --dataset data_kb_reports/kb_dataset/all/dataset.json \
+      --profile data_kb_reports/kb_dataset/all/profile.csv --emb module2_evaluation/results/skew_map/emb
 
 논문 부록의 지표 (공식 노트북과 같은 정의)
   길이 준수율 TLR          실제 길이 / 목표 길이 (부록 A)

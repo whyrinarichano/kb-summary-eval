@@ -1,312 +1,182 @@
-# kbsum — 임직원용 보고서 요약 AI 성능 평가
+# KB 경영연구소 연구보고서 요약 AI 성능 평가
 
-## 1. 기술명
+KB금융지주 경영연구소 연구보고서(418건)를 수집·정제하고, 담당자 요약과 요약 AI의 요약을 같은 기준으로 평가한 뒤, 평가 결과로 요약 AI의 지시문을 개선하는 코드와 결과입니다.
 
-**kbsum**: KB금융지주 경영연구소 연구보고서의 요약 품질을 평가하는 3단 모듈 도구
+## 1. 폴더 구성
 
-| 모듈 | 내용 | 문서 |
+| 폴더 | 내용 | 설명서 |
 |---|---|---|
-| 모듈 1 정제 | 수집, 요약·본문 분리, 도표 영역 탐지와 해석, 유형 분류 | [kbsum/modules/m1_dataset/README.md](kbsum/modules/m1_dataset/README.md) |
-| 모듈 2 평가 | 정합성, 커버리지, 위치 쏠림, 주제 구역(KG-Neighbor), 핵심 질문 | [kbsum/modules/m2_eval/README.md](kbsum/modules/m2_eval/README.md) |
-| 모듈 3 개선 | 요약 에이전트 루프, 그룹별 에이전트, 균등성 조절 | [kbsum/modules/m2_eval/salience/README.md](kbsum/modules/m2_eval/salience/README.md) |
-| 사람 검수 화면 | 경계, 도표 상자, 유형, 판정 검증, 그래프 해석 등 | [kbsum/modules/m1_dataset/review/README.md](kbsum/modules/m1_dataset/review/README.md) |
+| `data_kb_reports/` | 데이터: 수집 목록, 정제 데이터셋의 통계와 검수 결과 | [README](data_kb_reports/README.md) |
+| `module1_dataset_build/` | 모듈 1 데이터 구축: 수집, 요약·본문 분리, 도표 탐지와 해석, 유형 분류 | [README](module1_dataset_build/README.md) |
+| `module2_evaluation/` | 모듈 2 진단·평가: 정합성, 커버리지, 커버리지 맵, 유형별 평가 질문 | [README](module2_evaluation/README.md) |
+| `module3_eval_ui/` | 모듈 3 평가 화면: 평가 질문을 기준으로 등록하고 실행하는 화면(시연), 사람 검수 화면 | [README](module3_eval_ui/README.md) |
+| `module4_loop_engineering/` | 모듈 4 루프 엔지니어링: 평가 결과로 요약 AI의 지시문 개선 | [README](module4_loop_engineering/README.md) |
+| `kbsum/` | 모듈 공통 파이썬 패키지 (모든 모듈의 코드) | [상세 문서](docs/kbsum_상세.md) |
+| `tests/` | 테스트 (네트워크 없이 실행) | |
+| `remote/` | GPU 서버(Colab, RunPod)에서 도표 탐지를 돌리는 스크립트 | |
+| `docs/` | 수집·분리 방식의 상세 설명 | |
 
-설정 파일(`examples/run_*.yaml`)의 모델은 `opus`입니다.
-
-## 2. 목적
-
-고객은 보고서 요약을 임직원용 AI 서비스로 자동화하려 합니다. 지금은 보고서 작성자가 요약을 직접 씁니다.
-그런데 고객 내부에 "어떤 요약이 잘 된 요약인가"의 정의가 없습니다.
-
-이 도구는 세 가지를 합니다.
-
-1. **데이터 구축**: 연구보고서 탭의 모든 보고서를 모으고, 보고서마다 요약과 본문을 나눈 데이터셋을 만듭니다.
-2. **평가**: 좋은 요약의 기준을 정하고, 그 기준으로 요약 품질을 정량·정성으로 잽니다.
-3. **보고**: 결과와 요약 자동화 시사점을 고객 보고용으로 정리합니다.
-
-범위는 https://www.kbfg.com/kbresearch/report/reportList.do 의 **연구보고서 탭** 전체입니다.
-지식비타민 탭과 브랜드보고서 탭은 범위 밖입니다. 다만 연구보고서 탭에 함께 올라온 지식비타민은 범위 안입니다.
-
-## 3. 원리
-
-### 3-1. 구조: 공통과 모듈의 분리
+모듈 폴더에는 그 모듈의 실행 설정(`configs/`)과 결과(`results/`)가 있고, 코드는 `kbsum/modules/` 아래에 있습니다. 모듈별 README에 코드 위치를 적었습니다.
 
 ```
+data_kb_reports/
+  kb_reports/            수집 결과 (목록, 서지 정보, 파일 해시)
+  kb_dataset/            정제 결과 (통계, 요약 특징, 검수 결과)
+module1_dataset_build/configs/      수집·정제 설정
+module2_evaluation/configs/, results/
+module3_eval_ui/app/, images/
+module4_loop_engineering/configs/, results/
 kbsum/
-  cli.py                 진입점. 서브커맨드(crawl, eval, report)
-  core/                  모듈 공통
-    http.py              예의 있는 HTTP 클라이언트
-    config_file.py       YAML 설정 읽기 (모르는 키는 오류)
-    logging.py           stderr 와 파일 로그
-    io/jsonl.py          JSONL·JSON 입출력
-  modules/
-    m1_dataset/          모듈1 데이터 구축
-      crawl/             site.py(주소) · parse.py(파싱) · config.py(설정) · run.py(실행)
-      split/             extract.py(PDF 줄) · clean.py(정제) · boundary.py(경계) · process.py · run.py
-    m2_eval/             모듈2 평가
-    m3_report/           모듈3 결과 리포트
-examples/                실행 설정(YAML)과 수집 결과
-tests/                   테스트. fixtures 는 오프라인 HTML
+  cli.py                 진입점 (kbsum crawl, split, profile, eval ...)
+  core/                  공통 (HTTP, 설정 읽기, 로그, 입출력)
+  modules/m1_dataset/    모듈 1 코드
+  modules/m2_eval/       모듈 2 코드 (salience/ 아래에 모듈 4 코드)
+  modules/m3_report/     평가 결과 분해
 ```
 
-- 각 모듈은 **설정 파일 하나가 입력의 전부**입니다. 모르는 키는 오류로 멈춥니다. 오타가 조용히 기본값으로 도는 것을 막기 위해서입니다.
-- 파싱은 네트워크와 떨어진 순수 함수로 두었습니다. 저장해 둔 HTML로 오프라인 테스트를 돌릴 수 있습니다.
+## 2. 데이터 확인법
 
-### 3-2. 수집: 사이트를 어떻게 읽는가
+저장소에 있는 파일만으로 바로 볼 수 있는 것입니다.
 
-사전조사(2026-12-09)에서 확인한 사이트 구조입니다.
-
-| 항목 | 내용 |
+| 보고 싶은 것 | 파일 |
 |---|---|
-| 렌더링 | 서버 렌더링 HTML. JS 실행이 필요 없습니다 |
-| 목록 | `POST /kbresearch/report/reportList.do` · `pageIndex`, `searchCategory` · 페이지당 9건 |
-| 상세 | `GET /kbresearch/report/reportView.do?reportId=` · 메타, 웹 목차, 첨부 |
-| 첨부 | `GET /kbresearch/cmm/fms/FileDown.do?atchFileId=&fileSn=` · `fileSn` 은 0이 아닐 수 있음 |
-| 분류 코드 | 거시/경제 106, 글로벌 107, 부동산 103, 산업일반 102, 고객/디지털 105 |
-| robots.txt | `/kbresearch/` 를 막지 않음. Crawl-delay 지정 없음 |
-
-### 3-3. 탐지·차단 대응: 사람처럼 천천히
-
-우회가 아니라 **서버에 부담을 주지 않는 속도**로 차단을 피합니다.
-
-- 요청 사이 1.5초 간격 + 0~0.8초 무작위 흔들림. 일정한 박자로 두드리지 않습니다.
-- 세션 쿠키(JSESSIONID) 유지, 브라우저와 같은 헤더(User-Agent, Accept-Language, Referer).
-- 429·5xx·타임아웃은 지수 백오프로 재시도하고 `Retry-After` 를 따릅니다.
-- 403이 3번 연달아 나오면 **멈춥니다**. 프록시 회전 같은 우회는 하지 않습니다.
-- 설정에서 간격을 1.0초 미만으로 주면 거부합니다.
-
-### 3-4. 분리·정제: 요약은 손대지 않는다
-
-요약은 평가 대상입니다. 그래서 **텍스트는 PDF 텍스트 레이어에서만** 가져오고 LLM으로 고쳐 쓰지 않습니다.
-경계(어디서부터 어디까지가 요약인가)만 규칙으로 찾습니다.
-
-- 요약은 표지(와 목차 쪽) 바로 뒤에서 시작하고 **쪽 경계에서 본문과 갈린다** — 확인한 보고서 전부에서 그랬습니다.
-- 줄마다 좌표·글자 크기·굵기를 받아, 본문보다 큰 번호 제목(`1.`, `Ⅰ.`)이나 큰 대괄호 제목(`[오피스]`)을 장 제목으로 봅니다.
-- 차트가 벡터라 축 숫자·범례가 텍스트로 쏟아집니다. 본문보다 작은 짧은 조각, 숫자·기호가 대부분인 줄은 차트로 보고 뺍니다.
-
-| 판정 | 규칙 | 예 |
-|---|---|---|
-| `heading` | p2~p5 의 요약 제목 줄. 두 쪽에 있으면 불릿이 많은 쪽 | `< 요 약 >`, `[Executive Summary]`, `부동산시장 동향 <Summary>`, `상업용부동산 시장 요약` |
-| `toc_repeat` | 표지 목차 항목이 요약에 한 번, 본문 장 제목으로 또 한 번 | 알파세대 (제목 없는 요약) |
-| `overview` | p2~p4 의 "~개요" 제목 | `주택시장 개요`, `상업용 부동산시장 개요` |
-| `none` | 위 셋 모두 아님 → `has_summary=false` | CEO MEMO, FOCUS ISSUE |
-
-## 4. 상세 설명
-
-### 4-1. 설치
+| 수집한 보고서 목록 (제목, 분야, 발간일, 첨부 파일) | `data_kb_reports/kb_reports/reports.jsonl` |
+| 받은 PDF의 MD5 (같은 파일인지 확인) | `data_kb_reports/kb_reports/manifest.json` |
+| 정제 결과 요약 (건수, 요약 유무, 경계 방식) | `data_kb_reports/kb_dataset/all/stats.json` |
+| 보고서별 요약 특징 29개와 유형 | `data_kb_reports/kb_dataset/all/profile.csv` |
+| 보고서별 요약·본문 쪽 범위 | `data_kb_reports/kb_dataset/all/review.csv` |
+| 요약이 없는 보고서 105건 | `data_kb_reports/kb_dataset/all/no_summary.csv` |
+| 경계 규칙과 사람 검수의 일치도 | `data_kb_reports/kb_dataset/split_eval/split_eval.json` |
+| 평가 결과 (정합성, 커버리지) | `module2_evaluation/results/layout/eval_stats.json`, `scores.csv` |
+| 유형별 평가 질문의 결과 | `module2_evaluation/results/salience/salience.md` |
 
 ```bash
-uv venv && source .venv/bin/activate
-uv pip install -e ".[dev]"
+# 건수 확인
+python -c "import json;d=json.load(open('data_kb_reports/kb_dataset/all/stats.json'));print(json.dumps(d,ensure_ascii=False,indent=1)[:800])"
+# 요약 유형별 건수
+python -c "import csv,collections;print(collections.Counter(r['summary_type'] for r in csv.DictReader(open('data_kb_reports/kb_dataset/all/profile.csv',encoding='utf-8-sig'))))"
 ```
 
-### 4-2. 실행
+**원문과 본문 전문은 저장소에 없습니다.** KB 경영연구소의 저작권 정책(무단 복제·배포 금지)에 따라 PDF, 본문 전문이 든 `dataset.json`, 본문에서 나온 판정 캐시는 올리지 않았습니다. 3장의 순서로 다시 만들 수 있고, 받은 PDF가 같은 파일인지는 `manifest.json`의 MD5로 확인합니다.
+
+## 3. 재실행 방법
+
+### 3-1. 준비
 
 ```bash
-# 시험: 목록 2쪽(18건)
-kbsum crawl --config examples/run_crawl_smoke.yaml
-
-# 전체: 연구보고서 탭 전 페이지
-kbsum crawl --config examples/run_crawl.yaml
-
-# 분리·정제: 개발 표본 10건 → 검증 표본 30건 (개발 표본 제외 층화 추출)
-uv pip install -e ".[pdf]"
-kbsum split --config examples/run_split_dev10.yaml
-kbsum split --config examples/run_split_test30.yaml
-
-# 전수 분리 → 요약 프로파일(특징·유형)
-kbsum split --config examples/run_split_all.yaml
-kbsum profile --config examples/run_profile_all.yaml
-
-# 사람 검수(모듈1): 브라우저에서 http://127.0.0.1:8765
-#   /boundary  왼쪽 PDF, 오른쪽 분리 결과. 요약·본문 쪽 범위를 고쳐 저장 → annotations/boundary.json, .csv
-#   /figures   쪽 이미지 위에 드래그로 표·그래프·이미지 상자 → annotations/figures.json, .csv (자동 저장)
-kbsum review --config examples/run_review.yaml
-kbsum figures --config examples/run_figures.yaml   # 상자를 잘라 LLM이 해석 → figures_described.json
-kbsum split --config examples/run_split_all.yaml   # 검수 경계(상태 확인·수정)를 덮어쓰고, 그림 해석을 records.figures 에 붙임
-
-# 분리 규칙 정확도: 검수 정답(쪽 범위) vs 자동 규칙. dev(규칙을 만들 때 본 135건)와 test(이후 검수분)를 나눠 센다
-kbsum split-eval --config examples/run_split_eval.yaml   # → kb_dataset/split_eval/split_eval.json, .csv
-
-# 도표 정제(모듈1): 영역 탐지 → 해석 → 품질 측정. 계획과 GPU 선택은 00기획 밖 01기술조사/모듈1/모듈1_도표정제_실행계획.md
-kbsum dla --config examples/run_dla_vector.yaml          # 기준선(GPU 없음)
-kbsum dla --config examples/run_dla_yolo.yaml            # DocLayout-YOLO (GPU: remote/gpu_dla.sh, remote/colab_dla_pilot.ipynb)
-kbsum figures-vlm --config examples/run_figures_vlm.yaml # vLLM 서버(remote/runpod_vllm.sh)의 오픈 VLM
-kbsum fig-eval --config examples/run_fig_eval.yaml       # 탐지 P/R(사람 상자), 확정값 vs PDF 글자층
-
-# 인사이트(모듈3): 평가 결과를 유형·위치·사실 종류·오류 원인으로 분해
-kbsum insights --config examples/run_insights_reviewed.yaml
-
-# 평가(모듈2): 파일럿 3건 → 전수 305건. claude CLI 로그인 필요. 응답 캐시로 중단 후 이어서 실행
-kbsum eval --config examples/run_eval_pilot.yaml
-kbsum eval --config examples/run_eval_all.yaml
+git clone <이 저장소> && cd kb-summary-eval
+python -m venv .venv && source .venv/bin/activate      # Python 3.10 이상
+pip install -e ".[dev,pdf]"                            # 수집, 분리, 테스트
+pip install -e ".[topic]"                              # 커버리지 맵, 주제 구역, 평가 질문 (임베딩)
+pytest -q                                              # 네트워크 없이 51개 테스트
 ```
 
-### 4-3. 수집 순서
+- 평가와 개선은 Claude를 `claude` 명령(Claude Code CLI)으로 호출합니다. `claude` 로그인이 되어 있어야 합니다.
+- 모든 호출 결과는 `results/*/cache/`에 저장됩니다. 중간에 멈춰도 같은 명령을 다시 실행하면 이어서 진행합니다.
+- 설정 파일 안의 경로는 설정 파일 위치를 기준으로 한 상대 경로입니다. 명령은 저장소 루트에서 실행합니다.
+- 주제 구역(KG-Neighbor)은 셀렉트스타 공식 구현을 따로 설치합니다: `pip install -e <github.com/selectstar-ai/KG_Neighbor 를 받은 폴더>`
+- 도표 영역 탐지(DocLayout-YOLO)는 GPU 서버에서 실행합니다: `pip install -e ".[gpu]"`, `remote/` 참고.
 
-```
-  ①  목록 1페이지      총 건수(첫 행 번호)와 마지막 페이지 읽기
-         ↓
-  ②  분류별 1페이지    분류 5개의 건수 합이 총 건수와 맞는지 교차 확인
-         ↓
-  ③  목록 전 페이지    reportId 수집, 중복 제거  →  list.jsonl
-         ↓
-  ④  상세 페이지       메타, 웹 목차, 첨부 정보   →  reports.jsonl, raw_html/
-         ↓
-  ⑤  첨부 PDF          다운로드, MD5·크기 기록    →  pdf/
-         ↓
-  ⑥  검증              기대 건수 vs 실제 건수     →  manifest.json
-```
-
-- 중간에 끊겨도 다시 돌리면 이미 받은 상세와 PDF는 건너뜁니다.
-- 한 건이 실패해도 전체를 멈추지 않고 `manifest.json` 의 `errors` 에 남깁니다.
-- 목록 "번호" 열은 페이지마다 419부터 다시 시작해서 쓰지 않습니다. `reportId` 는 발간일 순서가 아니라서 ID 순회 대신 목록 전 페이지를 돕니다.
-
-### 4-4. 산출물 (`examples/kb_reports/`)
-
-| 파일 | 내용 | 저장소 |
-|---|---|---|
-| `list.jsonl` | 목록 행: report_id, category, title, author, date, views, list_page | 포함 |
-| `reports.jsonl` | 상세: 위 필드 + web_toc, url, attachments(atch_file_id, file_sn, file_name, path, bytes, md5, is_pdf) | 포함 |
-| `manifest.json` | 기대 건수, 실제 건수, 파일별 MD5, 오류, 소요 시간, 요청 수 | 포함 |
-| `crawl.log` | 실행 로그 | 포함 |
-| `pdf/` | 원문 PDF | **제외** |
-| `raw_html/` | 상세 HTML 원본 (재파싱용) | **제외** |
-
-### 4-5. 분리·정제 산출물 (`examples/kb_dataset/{dev10,test30,all}/`)
-
-| 파일 | 내용 | 저장소 |
-|---|---|---|
-| `dataset.json` | 보고서 레코드 목록 (아래 필드) | 제외 (원문 전문) |
-| `reports/{report_id}.json` | 같은 레코드, 보고서별 파일 | 제외 (원문 전문) |
-| `review.csv` | 사람 검수표: 경계 쪽, 요약 첫·끝 80자, 본문 첫 80자, 플래그, 빈 검수 칸 | 포함 |
-| `stats.json` | 분리 방법·플래그·시리즈 분포, 요약 길이·압축률 | 포함 |
-| `all/profile.csv` | 요약 1건 1행: 특징 25개(길이, 구조, 수치 밀도, 시사점 어휘, 발췌 비율 등) + 유형 | 포함 (원문 없음) |
-| `all/profile_stats.json` | 유형별 건수·시기 분포·특징 중앙값, 요약 없는 사유 분포 | 포함 |
-| `all/no_summary.csv` | 요약 없는 113건과 사유 | 포함 |
-
-레코드 필드: `report_id, title, category, series, pub_date, author, url, pdf_path, pdf_md5, n_pages, pdf_creator,
-body_font_size, web_toc, cover_text, toc_items, has_summary, summary_heading, summary_page_start/end, summary_text,
-summary_chars, body_page_start/end, body_text, body_chars, compression_ratio, captions, sources, footnotes,
-references_text, n_figures, n_tables, n_removed, split_method, split_version, quality_flags`
-
-정제 규칙: 머리글·바닥글·쪽 번호 제거(위아래 7.5% 띠, 반복 줄), 차트 내부 텍스트 제거, 캡션·출처·각주는 별도 필드,
-사설 영역 문자(Wingdings 불릿) 치환, 각주 위첨자 숫자 제거, 불릿·제목·큰 간격에서 문단을 나누고 나머지 줄은 잇기.
-글자수는 공백 제외.
-
-### 4-6. 종료코드
-
-| 코드 | 뜻 |
-|---|---|
-| 0 | 성공. 전체 수집이면 총 건수 = 목록 = 상세, 첨부 전부 수신 |
-| 1 | 실행은 끝났으나 건수가 맞지 않음. `manifest.json` 의 `errors` 확인 |
-| 2 | 설정 오류 |
-
-### 4-7. 테스트
+### 3-2. 모듈 1: 수집과 정제
 
 ```bash
-pytest -q        # 43개
+# ① 수집 (요청 간격 1.5초 이상, 418건에 약 30분). 시험은 run_crawl_smoke.yaml (18건)
+kbsum crawl --config module1_dataset_build/configs/run_crawl.yaml
+#    → data_kb_reports/kb_reports/{reports.jsonl, manifest.json, pdf/}
+
+# ② 요약·본문 분리 (규칙 기반, 언어모델 없음)
+kbsum split --config module1_dataset_build/configs/run_split_all.yaml
+#    → data_kb_reports/kb_dataset/all/{dataset.json, review.csv, stats.json}
+#    PDF가 없는 1건 때문에 종료 코드 1이 정상입니다.
+
+# ③ 요약 특징과 유형 분류
+kbsum profile --config module1_dataset_build/configs/run_profile_all.yaml
+#    → data_kb_reports/kb_dataset/all/{profile.csv, profile_stats.json}
+
+# ④ 사람 검수 화면 (경계, 도표 상자). http://127.0.0.1:8765
+kbsum review --config module1_dataset_build/configs/run_review.yaml
+
+# ⑤ 경계 규칙의 정확도 (사람 검수 결과가 있을 때)
+kbsum split-eval --config module1_dataset_build/configs/run_split_eval.yaml
+
+# ⑥ 도표 영역 탐지 (GPU 서버) → 보정 → 도표 해석 → 해석을 본문에 넣은 판
+kbsum dla --config module1_dataset_build/configs/run_dla_layout_all.yaml
+kbsum fig-refine --config module1_dataset_build/configs/run_fig_refine_all.yaml
+kbsum figures-vlm --config module1_dataset_build/configs/run_figures_claude_sample30.yaml
+kbsum split --config module1_dataset_build/configs/run_split_fig.yaml
+kbsum fig-eval --config module1_dataset_build/configs/run_fig_eval.yaml
 ```
 
-- 수집 5개: 목록 파싱(9건, 마지막 쪽 5건), 총 건수 419, 마지막 페이지 47, `fileSn=1` 첨부, 2015년 상세 페이지
-- 분리 8개: 요약 제목 변형 7종, 사설 영역 문자·불릿, 차트 줄 판정, 한글 줄 잇기, 경계(제목형·제목 없는 요약·요약 없음), 시리즈 판정
-- 프로파일 6개: 제목 계열, 발췌 비율(복사 vs 재서술), 정기 시황 판정, 제언형 vs 정리형, 측정 불가 처리, 요약 없는 사유
+사람 검수 결과(경계, 도표 상자)는 본문 일부가 들어 있어 저장소에 없습니다. ①~③은 검수 결과 없이 실행되고, 이 경우 경계는 규칙의 결과를 씁니다.
 
-## 5. 결과
+### 3-3. 모듈 2: 평가
 
-### 5-1. 시험 수집 (목록 2쪽)
+```bash
+# 정합성, 커버리지, 간결성 (요약 있는 313건. 시험은 run_eval_pilot.yaml 3건)
+kbsum eval --config module2_evaluation/configs/run_eval_layout.yaml
+#    → module2_evaluation/results/layout/{eval_stats.json, scores.csv}
 
-| 항목 | 값 |
-|---|---|
-| 사이트 총 건수 | 419 |
-| 분류별 건수 | 거시/경제 47, 글로벌 36, 부동산 206, 산업일반 43, 고객/디지털 87 (합 419) |
-| 목록 / 상세 / PDF | 18 / 18 / 18 |
-| 오류 | 0 |
-| 요청 수, 소요 시간 | 43회, 82초 |
+# 평가 결과를 유형, 위치, 사실 종류, 오류 원인으로 분해
+kbsum insights --config module2_evaluation/configs/run_insights_reviewed.yaml
 
-### 5-2. 전체 수집 (2026-12-09)
+# 커버리지 맵: 요약이 본문의 어느 위치를 담는가 (임베딩만 사용)
+python -m kbsum.modules.m2_eval.skew_map --dataset data_kb_reports/kb_dataset/all/dataset.json \
+    --profile data_kb_reports/kb_dataset/all/profile.csv --out module2_evaluation/results/skew_map
 
-| 항목 | 값 |
-|---|---|
-| 사이트 / 목록 / 상세 | 419 / 419 / 419 |
-| 첨부 | 434 / 434 수신 (PDF 424, xlsx 10) |
-| 첨부 여러 개 / 첨부 없음 | 15건 / 1건 (2000484) |
-| 요청 수, 소요 시간 | 905회, 28분 29초 |
-| 오류 | 0 |
-| PDF 용량 | 466MB (저장소 제외) |
-| 발간일 범위 | 2015-01-27 ~ 2026-11-16 |
+# 주제 구역 (kNN, SNN, KG-Neighbor 비교)
+kbsum topic-compare --config module2_evaluation/configs/run_topic_official.yaml
 
-### 5-3. 분리·정제 (split v0.1)
+# 유형별 평가 질문: 길이별 요약 → 질문 생성 → 묶기 → 문서별 답과 정답 사실 → 판정
+python -m kbsum.modules.m2_eval.salience.run --config module2_evaluation/configs/run_salience.yaml
+#    → module2_evaluation/results/salience/{questions.json, salience.md, salience_map.png}
+```
 
-| 표본 | 건수 | 요약 있음 | 경계 맞음 | 요약 글자수 (중앙값) | 요약/본문 (중앙값) |
-|---|---|---|---|---|---|
-| 개발 dev10 | 10 | 6 | 9 | 986 | 0.149 |
-| 검증 test30 | 30 | 23 | 30 | 923 | 0.145 |
+### 3-4. 모듈 3: 평가 화면
 
-- 경계 대조는 Claude Code 가 PDF 원본 쪽과 나란히 놓고 했습니다. 사람 검수는 `review.csv` 로 남아 있습니다.
-- 틀림·애매 1건, 새로 확인한 양식, 플래그 정의는 [`examples/kb_dataset/SPLIT_REVIEW.md`](examples/kb_dataset/SPLIT_REVIEW.md).
+```bash
+open module3_eval_ui/app/index.html        # 설치 없이 브라우저에서 열림
+```
 
-### 5-4. 전수 분리와 요약 유형 (2026-12-09)
+### 3-5. 모듈 4: 루프 엔지니어링
 
-| 항목 | 값 |
-|---|---|
-| 분리 대상 | 418건 (PDF 없는 1건 제외) |
-| 요약 있음 / 없음 | **305 / 113** |
-| 분리 방법 | 요약 제목 285, 「~개요」 19, 표지 목차 반복 1, 없음 113 |
-| 요약 없는 사유 | 짧은 칼럼·메모 형식 82, 본문부터 시작 11, 가이드·행사 10, 목차만 6, 제목 없는 요약 상자 3, 별도 요약 PDF 1 |
+```bash
+# 진단 기반 지시문 개선 루프 (개발 9건에서 2회 수정, 시험 24건에서 확인)
+python -m kbsum.modules.m2_eval.salience.agent_loop --config module4_loop_engineering/configs/run_agent_loop.yaml --stage all
+#    → module4_loop_engineering/results/salience_agent/agent_loop.json
 
-요약 유형은 2단계로 나눕니다. 1단계 보고서 성격은 메타데이터로, 2단계 요약의 기능은 텍스트 규칙으로 정합니다.
+# 유형별 요약 방식을 반영한 지시문과 위치 배분 지시 (시험 32건)
+python -m kbsum.modules.m2_eval.salience.profile_agents --config module4_loop_engineering/configs/run_profile_agents.yaml --stage all
+#    → module4_loop_engineering/results/profile_agents/stats.json
+```
 
-| 요약 유형 | 건수 | 글자수 | 숫자/100자 | 시사점 어휘 | 형식 |
-|---|---|---|---|---|---|
-| periodic_brief 정기 시황 브리핑 | 124 | 838 | 4.4 | 0 | 라벨 개조식 85% |
-| issue_insight 이슈 제언형 | 139 | 978 | 0.6 | 3 | 무라벨 개조식 |
-| issue_digest 이슈 정리형 | 42 | 788 | 1.8 | 0 | 무라벨 개조식 |
+모듈 4는 모듈 2의 평가 질문 결과(`module2_evaluation/results/salience/`)를 입력으로 씁니다. 모듈 1 → 모듈 2 → 모듈 4 순서로 실행합니다.
 
-(글자수, 숫자/100자, 시사점 어휘는 중앙값입니다.)
+### 3-6. 실행 순서와 소요
 
-- 보조 축인 본문과의 관계는 발췌형 66, 혼합형 116, 재서술형 111, 측정 불가 12건입니다. 기준은 글자 10-gram이 본문에 그대로 있는 비율입니다.
-- 이슈 제언형은 2015-18 2건에서 2023-24 74건으로 늘었습니다. 최근 요약일수록 끝에 시사점을 답니다.
-- 텍스트만으로 시황을 가르려던 첫 시도가 실패한 이유, 검증 표본 40건, 평가 설계에 주는 함의는 [`examples/kb_dataset/SUMMARY_TYPES.md`](examples/kb_dataset/SUMMARY_TYPES.md)에 있습니다.
-
-### 5-5. 1차 평가 (모듈2, 2026-12-10, 사람 검증 전)
-
-보고서 1건마다 판정을 3번 합니다(본문만으로 핵심 사실 추출 → 요약 원자 사실의 본문 근거 판정 → 핵심 사실의 요약 포함 판정).
-지표는 결정적으로 계산합니다. 판정 모델은 claude-sonnet-5-5, 프롬프트는 v0.2입니다. 305건을 실행했고 실패는 0건, 비용은 표시가 기준 약 $59입니다.
-
-| 지표 (평균, 95% 부트스트랩 구간) | 정기 시황 (124) | 이슈 정리형 (42) | 이슈 제언형 (139) |
+| 순서 | 단계 | 필요한 것 | 비고 |
 |---|---|---|---|
-| 사실 정합성 (차트 보정) | 0.90 (0.89~0.91) | 0.87 (0.82~0.91) | 0.91 (0.90~0.93) |
-| 핵심 커버리지 | 0.59 (0.55~0.63) | 0.56 (0.49~0.63) | 0.64 (0.62~0.67) |
-| 세부(수치·시점)까지 커버 | 0.33 | 0.30 | 0.36 |
-| 간결성 (핵심 사실 대응 단위 비율) | 0.52 | 0.65 | 0.68 |
-| 미반영 절 비율 | 0.26 | 0.23 | 0.09 |
-| 앞 1/3 쏠림 | 0.69 | 0.59 | 0.53 |
-| 결론 절 커버리지 | 0.33 | 0.51 | 0.59 |
+| 1 | 수집 | 네트워크 | 약 30분 |
+| 2 | 분리, 유형 분류 | PDF | 수 분, 언어모델 없음 |
+| 3 | 도표 탐지 | GPU 서버 | 선택. 없으면 글자층만으로 진행 |
+| 4 | 평가 | `claude` 로그인 | 313건, 캐시로 이어서 실행 |
+| 5 | 평가 질문 | `claude` 로그인, 임베딩 | 60건 |
+| 6 | 루프 엔지니어링 | `claude` 로그인 | 시험 24건, 32건 |
 
-- 정기 시황 요약은 본문 앞부분에 쏠리고 마지막 절을 거의 반영하지 않습니다. 이슈 제언형은 절을 고르게 반영합니다.
-- '본문에 없음' 판정 중 105건은 차트·표에만 있는 수치였습니다(정제에서 차트 글자를 지운 탓). `chart_check.py` 가 원문 PDF로 확인해 `faithfulness_adj` 에 반영합니다.
-- 이 숫자는 Judge 단독 판정입니다. 사람 라벨 시트(유형별 6건, 사실 640행, 핵심 사실 255행)로 일치도를 잰 뒤 확정합니다.
-- `scores.csv`, `eval_stats.json` 은 저장소에 포함하고, 원문 파생 텍스트가 든 `results.jsonl`, `cache/` 는 제외합니다.
+## 4. 주요 결과
 
-## 6. 추가 설명
+| 항목 | 값 |
+|---|---|
+| 정제 데이터셋 | 418건 (요약 있음 313, 없음 105) |
+| 요약·본문 경계 | 418건 사람 검수. 규칙과 네 경계 모두 일치 413건 (98.8%) |
+| 도표 영역 탐지 | F1 0.984 (사람 검수 548쪽) |
+| 평가 질문 세트 | 31개 (정기 시황 11, 이슈 정리형 10, 이슈 제언형 10) |
+| 지시문 개선 | 평가 질문의 답변 가능성 0.431 → 0.559 (시험 24건, 정합성 0.972 → 0.981) |
+| 요약 방식 반영 | 담당자 요약과의 위치 분포 거리 0.417 → 0.278 (시험 32건) |
 
-### 6-1. 원문 데이터 취급
+평가의 판정은 언어모델(Claude)이 사실 단위로 한 것입니다. 313건의 정합성·커버리지는 Claude Sonnet, 모듈 4의 실험은 Claude Opus로 판정했습니다.
 
-KB 경영연구소 저작권 정책은 무단 복제·배포와 파일 직접 업로드를 금지합니다.
-그래서 이 저장소는 비공개이고, 원문 PDF·HTML과 원문 전문이 든 분리 결과(`dataset.json`, `reports/`)는 `.gitignore` 로 뺐습니다.
-원문은 `kbsum crawl` 로 다시 받고, 같은 파일인지 `manifest.json` 의 MD5로 확인합니다.
+## 5. 원문 데이터 취급
 
-### 6-2. 알려진 한계
-
-- 상세 페이지에는 요약문이 없고 목차만 있습니다. 요약은 PDF 안에서 꺼냅니다.
-- 요약이 없는 형식(CEO MEMO, FOCUS ISSUE, 매뉴얼형)이 검증 표본의 7/30 입니다. 버리지 않고 `has_summary=false` 로 둡니다.
-- PowerPoint 출력 PDF는 띄어쓰기가 사라지고(`spacing_lost`), 제목 없는 요약 쪽을 규칙이 놓칠 수 있습니다(2000370).
-- 별도 요약본 PDF가 있는 보고서(2000186, 1003878)는 이번 판에서 본편 안의 요약만 씁니다.
-- 수집 중 새 글이 올라오면 페이지가 밀립니다. `reportId` 로 중복을 빼지만, 총 건수가 바뀌면 `manifest.json` 의 기대 건수와 다를 수 있습니다.
-
-### 6-3. 다음 단계
-
-1. 모듈1: 이슈 제언형/정리형 사람 라벨 20~30건과 규칙 일치도, 보류 4건(제목 없는 요약 상자 3, 별도 요약 PDF 1) 처리
-2. 모듈2: 사람 라벨로 Judge 일치도 검증, 층화 표본 AI 요약 생성·비교, CAGE 방식 슬롯 분석
-3. 모듈3 `report`: 성적표, 실패 유형, 자동화 시사점
+- KB 경영연구소 원문 PDF와 본문 전문은 저장소에 올리지 않습니다. `.gitignore`에서 막고 있습니다.
+- 작성자별 점수는 올리지 않습니다.
+- 수집은 요청 간격을 두고, 접근 거부가 반복되면 멈추며 우회하지 않습니다.

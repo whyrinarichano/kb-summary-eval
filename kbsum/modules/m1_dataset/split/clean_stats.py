@@ -1,8 +1,8 @@
 """정제율 통계: PDF 원문 글자가 정제 과정에서 어디로 갔는지 보고서·유형별로 센다.
 
-  python -m kbsum.modules.m1_dataset.split.clean_stats --rule examples/kb_dataset/rule/dataset.json \\
-      --dla examples/kb_dataset/all/dataset.json --profile examples/kb_dataset/all/profile.csv \\
-      --pdf-root examples/kb_reports --out examples/kb_dataset/clean_stats
+  python -m kbsum.modules.m1_dataset.split.clean_stats --rule data_kb_reports/kb_dataset/rule/dataset.json \\
+      --dla data_kb_reports/kb_dataset/all/dataset.json --profile data_kb_reports/kb_dataset/all/profile.csv \\
+      --pdf-root data_kb_reports/kb_reports --out data_kb_reports/kb_dataset/clean_stats
 
 본문 쪽(본문 첫 쪽~끝 쪽) 기준. 글자 수는 공백을 뺀 수.
 - pdf_chars: PDF 글자층 전체

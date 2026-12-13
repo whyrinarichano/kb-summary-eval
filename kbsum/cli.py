@@ -1,11 +1,11 @@
 """`kbsum` 진입점.
 
-  kbsum crawl   --config examples/run_crawl.yaml    (모듈1)
-  kbsum split   --config examples/run_split_dev10.yaml (모듈1)
-  kbsum profile --config examples/run_profile_all.yaml (모듈1)
-  kbsum review  --config examples/run_review.yaml     (모듈1, 검수 서버)
-  kbsum figures --config examples/run_figures.yaml    (모듈1, 그림 해석)
-  kbsum eval    --config examples/run_eval_all.yaml   (모듈2)
+  kbsum crawl   --config module1_dataset_build/configs/run_crawl.yaml    (모듈1)
+  kbsum split   --config module1_dataset_build/configs/run_split_dev10.yaml (모듈1)
+  kbsum profile --config module1_dataset_build/configs/run_profile_all.yaml (모듈1)
+  kbsum review  --config module1_dataset_build/configs/run_review.yaml     (모듈1, 검수 서버)
+  kbsum figures --config module1_dataset_build/configs/run_figures.yaml    (모듈1, 그림 해석)
+  kbsum eval    --config module2_evaluation/configs/run_eval_all.yaml   (모듈2)
   kbsum report  --config ...                        (모듈3, 예정)
 
 입력 오류는 종료코드 2, 실행 중 목표 미달은 1, 성공은 0.

@@ -1,8 +1,0 @@
-# 모듈2 평가 — DLA 기반 정제본(레이아웃 탐지로 도표 안 글자 제거). 규칙 기반 정제본 결과는 kb_eval/all.  kbsum eval --config examples/run_eval_layout.yaml
-dataset: ./kb_dataset/all/dataset.json
-profile: ./kb_dataset/all/profile.csv
-pdf_root: ./kb_reports     # 차트·표 근거 보정용 원문 PDF (없으면 보정 생략)
-out: ./kb_eval/layout
-model: opus  
-concurrency: 6
-timeout_s: 600

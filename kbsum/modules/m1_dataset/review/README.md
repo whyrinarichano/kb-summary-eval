@@ -42,9 +42,9 @@
 실행
 
 ```bash
-kbsum review --config examples/run_review.yaml                                   # http://127.0.0.1:8765
-python -m kbsum.modules.m2_eval.review2.build --config examples/run_review2.yaml  # 과제 만들기
-python -m kbsum.modules.m2_eval.review2.server --config examples/run_review2.yaml # http://127.0.0.1:8766
+kbsum review --config module1_dataset_build/configs/run_review.yaml                                   # http://127.0.0.1:8765
+python -m kbsum.modules.m2_eval.review2.build --config module2_evaluation/configs/run_review2.yaml  # 과제 만들기
+python -m kbsum.modules.m2_eval.review2.server --config module2_evaluation/configs/run_review2.yaml # http://127.0.0.1:8766
 ```
 
 | 파일 | 역할 |

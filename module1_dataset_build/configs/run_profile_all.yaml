@@ -1,0 +1,3 @@
+# 모듈1 ③ 요약 프로파일 — 전수.  kbsum profile --config module1_dataset_build/configs/run_profile_all.yaml
+dataset: ../../data_kb_reports/kb_dataset/all/dataset.json
+out: ../../data_kb_reports/kb_dataset/all

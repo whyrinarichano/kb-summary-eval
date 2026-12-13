@@ -1,6 +1,6 @@
 """행동 기반 정보 중요도(Content Salience Map). Trienes et al. (Findings of ACL 2025) 의 절차를 KB 보고서에 적용한다.
 
-  python -m kbsum.modules.m2_eval.salience.run --config examples/run_salience.yaml [--stage summarize|questions|qa|entail|rate|report|all]
+  python -m kbsum.modules.m2_eval.salience.run --config module2_evaluation/configs/run_salience.yaml [--stage summarize|questions|qa|entail|rate|report|all]
 
 논문 절차 → 여기서 한 것
   0 길이 제한 요약   10/20/50/100/200 단어, 문서·길이마다 따로 호출 (같음. 표본 수는 1, 일부 문서만 2)

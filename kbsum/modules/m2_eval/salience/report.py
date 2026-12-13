@@ -1,6 +1,6 @@
 """행동 기반 정보 중요도 결과 집계. 점수 계산은 공식 노트북 31-salience-scores 와 같다(문서×질문 주장 평균 → 질문별 문서 평균).
 
-  python -m kbsum.modules.m2_eval.salience.report --out examples/kb_eval/salience [--eval examples/kb_eval/layout/per_report.json]
+  python -m kbsum.modules.m2_eval.salience.report --out module2_evaluation/results/salience [--eval module2_evaluation/results/layout/per_report.json]
 """
 
 from __future__ import annotations

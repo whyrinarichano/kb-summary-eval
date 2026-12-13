@@ -1,4 +1,4 @@
-"""검수 대기열 만들기.  python -m kbsum.modules.m2_eval.review2.build --config examples/run_review2.yaml
+"""검수 대기열 만들기.  python -m kbsum.modules.m2_eval.review2.build --config module2_evaluation/configs/run_review2.yaml
 
 대기열 5개(03중간보고/02_검수_목록.md 의 번호):
   q_rating         8번  질문 중요도 평정 (유형별 질문, 1~5점)
@@ -115,62 +115,106 @@ def figure_reading(cfg, base):
 
 
 def glyph_fix(cfg, base):
+    """깨진 낱말 → 교정한 낱말 목록을 보고서마다 보여 준다. 낱말은 원본 PDF 글자층에서 다시 뽑는다."""
+    import fitz
+    from collections import Counter
+    from kbsum.modules.m1_dataset.split import glyph as G
     recs = {r["report_id"]: r for r in json.loads((base / cfg["dataset"]).read_text(encoding="utf-8"))}
+    st = json.loads((base / cfg["dataset"]).with_name("stats.json").read_text(encoding="utf-8"))["glyph_fix"]
+    jm = {G.JONG.index(a): G.JONG.index(b) for a, b in st["jong_map"].items()}
     items = []
     for rid, r in recs.items():
         if "glyph_fixed" not in (r.get("quality_flags") or []) or not r.get("has_summary"):
             continue
-        blocks = [{"type": "page", "label": f"원본 요약 쪽 {p}", "rid": rid, "page": p, "open": True}
-                  for p in range(r["summary_page_start"], r["summary_page_end"] + 1)]
-        items.append({"id": f"{rid}_summary", "group": "요약", "title": f"{rid} {r['title']}",
-                      "blocks": blocks + [{"type": "text", "label": "자동 교정한 요약 글", "text": r["summary_text"]}], "hidden": {"report_id": rid, "part": "summary"}})
-        items.append({"id": f"{rid}_body", "group": "본문 첫 쪽", "title": f"{rid} {r['title']}",
-                      "blocks": [{"type": "page", "label": f"원본 본문 쪽 {r['body_page_start']}", "rid": rid, "page": r["body_page_start"], "open": True},
-                                 {"type": "text", "label": "자동 교정한 본문 앞부분 (1,200자)", "text": r["body_text"][:1200]}], "hidden": {"report_id": rid, "part": "body"}})
-    items.sort(key=lambda x: (x["group"], x["id"]))
+        doc = fitz.open(str(base / cfg["pdf_root"] / r["pdf_path"]))
+        fixed_all = re.sub(r"\s", "", (r["summary_text"] or "") + r["body_text"])
+        pairs, where, ctx = Counter(), {}, {"기타": [], "ㄲ": []}
+        fixw = lambda w: "".join(G._with_jong(c, jm.get(G._jong(c), G._jong(c))) if G.is_bad(c) else c for c in w)
+        for pg in range(r["summary_page_start"], r["body_page_end"] + 1):
+            for ln in doc[pg - 1].get_text().split("\n"):           # 문맥: 깨진 글자가 있는 줄을 원문과 교정본으로 나란히
+                if not any(map(G.is_bad, ln)) or len(ln.strip()) < 8:
+                    continue
+                other = any(G.is_bad(c) and G.JONG[G._jong(c)] != "ㄲ" for c in ln)
+                mark = lambda f: re.sub(r"[가-힣A-Za-z0-9]+", lambda m: ("【" + f(m.group()) + "】") if any(map(G.is_bad, m.group())) else m.group(), ln.strip())
+                ctx["기타" if other else "ㄲ"].append(f"[{pg}쪽{' · 요약' if pg <= r['summary_page_end'] else ''}]\n  원문  {mark(lambda w: w)}\n  교정  {mark(fixw)}")
+            for w in re.findall(r"[가-힣A-Za-z0-9]+", doc[pg - 1].get_text()):
+                if not any(map(G.is_bad, w)):
+                    continue
+                f = "".join(G._with_jong(c, jm.get(G._jong(c), G._jong(c))) if G.is_bad(c) else c for c in w)
+                kind = "기타 받침" if any(G.is_bad(c) and G.JONG[G._jong(c)] != "ㄲ" for c in w) else "ㄲ→ㄴ"
+                if any(map(G.is_bad, f)) or f not in fixed_all:
+                    kind = "문맥으로 고른 글자"                     # 대응표 결과가 일반 한글이 아니어서 앞뒤 글자로 고른 경우
+                pairs[(kind, w, f)] += 1
+                where.setdefault((kind, w, f), pg)
+        def lines(kind, limit):
+            ps = sorted((x for x in pairs.items() if x[0][0] == kind), key=lambda x: -x[1])
+            return "\n".join(f"{w} → {f}   ({n}회, 처음 {where[(k, w, f)]}쪽)" for (k, w, f), n in ps[:limit]) or "(없음)", len(ps), sum(n for _, n in ps)
+        a, na, ca = lines("기타 받침", 200)
+        c, nc, cc = lines("문맥으로 고른 글자", 200)
+        b, nb, cb = lines("ㄲ→ㄴ", 60)
+        pick = ctx["ㄲ"][:: max(1, len(ctx["ㄲ"]) // 25)][:25]
+        blocks = [{"type": "page", "label": f"원본 요약 쪽 {r['summary_page_start']}", "rid": rid, "page": r["summary_page_start"], "open": True},
+                  {"type": "text", "label": f"문맥 A. ㄲ 이외 받침이 들어 있는 줄 전부 ({len(ctx['기타'])}줄). 【 】가 바뀐 낱말. 여기를 먼저 봅니다", "text": "\n\n".join(ctx["기타"]) or "(없음)"},
+                  {"type": "text", "label": f"문맥 B. ㄲ→ㄴ 만 있는 줄에서 고르게 뽑은 {len(pick)}줄 (전체 {len(ctx['ㄲ'])}줄)", "text": "\n\n".join(pick) or "(없음)"},
+                  {"type": "text", "label": f"낱말 목록 ① ㄲ 이외 받침을 바꾼 낱말 (서로 다른 낱말 {na}개, {ca}회)", "text": a},
+                  {"type": "text", "label": f"② 교정 결과가 정제본 글에 그대로 없는 낱말 ({nc}개, {cc}회). 캡션·출처처럼 본문에서 빠진 영역이거나 다르게 교정된 경우", "text": c},
+                  {"type": "text", "label": f"③ ㄲ→ㄴ 으로 바꾼 낱말, 많이 나온 순 60개 (전체 {nb}개, {cb}회)", "text": b},
+                  {"type": "text", "label": "교정한 요약 글 (전체)", "text": r["summary_text"]}]
+        items.append({"id": f"{rid}_pairs", "group": "교정 목록", "title": f"{rid} {r['title']} (교정 {r.get('glyph_fixed_chars')}자)", "blocks": blocks,
+                      "hidden": {"report_id": rid, "n_pairs": {"other": na, "context": nc, "nn": nb}}})
+    items.sort(key=lambda x: x["id"])
     return {"title": "깨진 글자 교정 검수 (검수 2번)",
-            "guide": "PDF 글꼴 문제로 받침이 바뀌어 나오던 보고서입니다. 오른쪽의 교정된 글이 왼쪽 원본 그림의 글자와 같은지 봅니다. 띄어쓰기 차이는 보지 않습니다.",
-            "fields": [{"key": "match", "label": "원본과 일치", "type": "choice", "options": ["전부 일치", "틀린 글자 1~3곳", "틀린 글자 4곳 이상", "내용 누락"]},
-                       {"key": "wrong", "label": "틀린 곳 (교정된 글 → 원본)", "type": "text"}],
+            "guide": "PDF 글꼴 문제로 받침이 바뀌어 나온 낱말과 교정 결과입니다(깨진 낱말 → 교정한 낱말). 받침 대응표: "
+                     + ", ".join(f"{a}→{b}" for a, b in st["jong_map"].items()) + ". 다수결 표: "
+                     + "; ".join(f"{a}: " + ", ".join(f"{k} {n}" for k, n in v.items()) for a, v in st["votes"].items())
+                     + ". 문맥 A(원문 줄과 교정한 줄)를 먼저 보고, 문맥 B와 낱말 목록은 훑어보기만 하면 됩니다. 틀린 교정이 있으면 '낱말 → 바른 낱말'로 적어 주세요.",
+            "fields": [{"key": "other", "label": "문맥 A (ㄲ 이외 받침) 교정", "type": "choice", "options": ["전부 맞음", "틀린 낱말 1~3개", "틀린 낱말 4개 이상", "해당 없음"]},
+                       {"key": "nn", "label": "문맥 B (ㄲ→ㄴ) 교정", "type": "choice", "options": ["전부 맞음", "틀린 낱말 1~3개", "틀린 낱말 4개 이상"]},
+                       {"key": "wrong", "label": "틀린 교정 (교정된 낱말 → 바른 낱말)", "type": "text"}],
             "items": items}
 
 
 def clean_blind(cfg, base):
+    """두 정제 방식이 서로 다르게 처리한 줄만 보여 준다. 같은 결과가 나온 쪽은 검수하지 않는다."""
+    import csv
     import fitz
     rng = random.Random(cfg["seed"])
     methods = {k: {r["report_id"]: r for r in json.loads((base / p).read_text(encoding="utf-8"))} for k, p in cfg["clean_methods"].items()}
     names = list(methods)
     first = methods[names[0]]
     pool = {t: [] for t in NAME}
-    import csv
     types = {row["report_id"]: row["summary_type"] for row in csv.DictReader((base / cfg["profile"]).open(encoding="utf-8-sig"))}
     for rid, r in first.items():
         if r.get("has_summary") and types.get(rid) in pool and "glyph_fixed" not in (r.get("quality_flags") or []):
             pool[types[rid]].append(rid)
-    items = []
+    items, same, n_pages = [], 0, 0
     for t, rids in pool.items():
         for rid in rng.sample(sorted(rids), cfg["pages_per_type"]):
             r = first[rid]
             pg = rng.randint(r["body_page_start"], r["body_page_end"])
             doc = fitz.open(str(base / cfg["pdf_root"] / r["pdf_path"]))
             lines = [x.strip() for x in doc[pg - 1].get_text().split("\n") if len(norm(x)) >= 6]
+            n_pages += 1
+            kept = {m: [x for x in lines if norm(x) in norm(methods[m][rid]["body_text"])] for m in names}
+            only = {m: [x for x in kept[m] if x not in kept[[k for k in names if k != m][0]]] for m in names}
+            if not any(only.values()):
+                same += 1
+                continue
             order = names[:]
             rng.shuffle(order)
             blocks = [{"type": "page", "label": f"원본 {pg}쪽", "rid": rid, "page": pg, "open": True}]
-            kept_n = {}
             for label, m in zip("AB", order):
-                body = norm(methods[m][rid]["body_text"])
-                kept = [x for x in lines if norm(x) in body]
-                kept_n[m] = len(kept)
-                blocks.append({"type": "text", "label": f"방식 {label}: 이 쪽에서 본문으로 남긴 줄 ({len(kept)} / {len(lines)}줄)", "text": "\n".join(kept) or "(남긴 줄 없음)"})
+                blocks.append({"type": "text", "label": f"방식 {label}만 본문으로 남긴 줄 ({len(only[m])}줄)", "text": "\n".join(only[m]) or "(없음)"})
+            both = len([x for x in kept[names[0]] if x in kept[names[1]]])
+            blocks.append({"type": "text", "label": f"참고: 두 방식이 똑같이 남긴 줄 {both}줄, 똑같이 뺀 줄 {len(lines) - both - sum(len(v) for v in only.values())}줄 (표시하지 않음)", "text": ""})
             items.append({"id": f"{rid}_p{pg}", "group": NAME[t], "title": f"{rid} {pg}쪽", "blocks": blocks,
-                          "hidden": {"report_id": rid, "page": pg, "A": order[0], "B": order[1], "n_lines": len(lines), "kept": kept_n}})
-    opts = ["정상", "본문이 빠짐", "도표·머리말 글자가 섞임", "빠짐 + 섞임"]
+                          "hidden": {"report_id": rid, "page": pg, "A": order[0], "B": order[1], "n_lines": len(lines), "only": {m: len(v) for m, v in only.items()}}})
+    opts = ["전부 본문 글", "대부분 본문 글", "반반", "대부분 도표·캡션·머리말", "전부 도표·캡션·머리말", "줄 없음"]
     return {"title": "정제 결과 블라인드 검수 (검수 4번)",
-            "guide": "원본 쪽의 글 줄 가운데 각 정제 방식이 본문으로 남긴 줄입니다. 방식 이름은 가렸고 순서는 쪽마다 섞었습니다. 본문 문장이 빠졌는지, 도표 안 글자·캡션·머리말이 섞였는지 봅니다. 줄이 통째로 남았는지만 비교하므로 띄어쓰기와 줄 순서는 보지 않습니다.",
-            "fields": [{"key": "A", "label": "방식 A", "type": "choice", "options": opts},
-                       {"key": "B", "label": "방식 B", "type": "choice", "options": opts},
-                       {"key": "better", "label": "원본 본문에 더 가까운 쪽", "type": "choice", "options": ["A", "B", "같음"]},
+            "guide": f"두 정제 방식의 결과가 서로 다른 줄만 모았습니다. 표본 {n_pages}쪽 가운데 {same}쪽은 두 방식의 결과가 같아 뺐습니다. "
+                     "각 방식만 남긴 줄이 원본 쪽에서 본문 글인지, 도표 안 글자·캡션·머리말인지 골라 주세요. 방식 이름은 가렸고 순서는 쪽마다 섞었습니다.",
+            "fields": [{"key": "A", "label": "방식 A만 남긴 줄은", "type": "choice", "options": opts},
+                       {"key": "B", "label": "방식 B만 남긴 줄은", "type": "choice", "options": opts},
                        {"key": "memo", "label": "메모", "type": "text"}],
             "items": items}
 

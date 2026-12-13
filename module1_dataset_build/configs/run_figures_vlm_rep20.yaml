@@ -1,0 +1,12 @@
+# 모듈1 ⑦ 도표 해석 — vLLM 서버의 오픈 VLM.  kbsum figures-vlm --config module1_dataset_build/configs/run_figures_vlm.yaml
+# 서버 주소는 base_url 또는 환경변수 VLM_BASE_URL (예: https://<pod-id>-8000.proxy.runpod.net/v1)
+dataset: ../../data_kb_reports/kb_dataset/all/dataset.json
+pdf_root: ../../data_kb_reports/kb_reports
+regions: ../../data_kb_reports/kb_dataset/figures/regions_yolo_rep20.json
+out: ../../data_kb_reports/kb_dataset/figures/described_rep20.json
+backend: openai
+model: Qwen/Qwen2.5-VL-7B-Instruct
+api_key_env: VLM_API_KEY
+concurrency: 32
+dpi: 200
+timeout_s: 180

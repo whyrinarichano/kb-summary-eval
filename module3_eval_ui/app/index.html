@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>요약 Agent 평가 튜토리얼</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="strip"><span class="tag warn">목데이터 시연</span>가상 업체와 준비된 결과예요. 실제 평가 결과가 아니에요. 화면 구성과 용어는 Datumo Eval 문서를 따랐어요.</div>
+<div class="layout">
+  <aside class="side">
+    <div class="brand"><span class="mark"></span>Eval 튜토리얼</div>
+    <div class="appsel" id="appsel">+ New Application</div>
+    <nav id="nav"></nav>
+    <div class="side-foot">
+      <div class="steps" id="steps"></div>
+      <button class="btn ghost sm" id="restart">처음부터 다시</button>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="top"><div><div class="crumb" id="crumb"></div><h1 id="title"></h1></div><div id="actions"></div></header>
+    <main id="content"></main>
+    <footer class="bottom"><button class="btn" id="prev">이전</button><span id="hint"></span><button class="btn" id="help">안내 다시 보기</button><button class="btn primary" id="next">다음 단계</button></footer>
+  </div>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<div class="dialog" id="dialog" hidden></div>
+<div class="g-ring" id="ring" hidden></div>
+<div class="g-bubble" id="bubble" hidden></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

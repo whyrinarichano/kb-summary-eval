@@ -40,11 +40,11 @@
 실행
 
 ```bash
-kbsum eval --config examples/run_eval_all.yaml
-python -m kbsum.modules.m2_eval.skew_map --dataset examples/kb_dataset/all/dataset.json ...
-kbsum topic-compare --config examples/run_topic_official.yaml
-python -m kbsum.modules.m2_eval.topic.finer --config examples/run_topic_official.yaml --subtypes examples/kb_eval/type_analysis/subtypes.csv
-python -m kbsum.modules.m2_eval.salience.run --config examples/run_salience.yaml
+kbsum eval --config module2_evaluation/configs/run_eval_all.yaml
+python -m kbsum.modules.m2_eval.skew_map --dataset data_kb_reports/kb_dataset/all/dataset.json ...
+kbsum topic-compare --config module2_evaluation/configs/run_topic_official.yaml
+python -m kbsum.modules.m2_eval.topic.finer --config module2_evaluation/configs/run_topic_official.yaml --subtypes module2_evaluation/results/type_analysis/subtypes.csv
+python -m kbsum.modules.m2_eval.salience.run --config module2_evaluation/configs/run_salience.yaml
 ```
 
 ## 5. 결과

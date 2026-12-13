@@ -1,5 +1,0 @@
-# 모듈3 인사이트 — 검수 확정 135건 평가 결과.  kbsum insights --config examples/run_insights_reviewed.yaml
-results: ./kb_eval/reviewed/results.jsonl
-dataset: ./kb_dataset/all/dataset.json
-profile: ./kb_dataset/all/profile.csv
-out: ./kb_eval/reviewed/insights

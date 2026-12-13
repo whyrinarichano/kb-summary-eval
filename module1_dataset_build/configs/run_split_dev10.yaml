@@ -1,0 +1,17 @@
+# 모듈1 ② 분리·정제 — 개발 표본 10건.  kbsum split --config module1_dataset_build/configs/run_split_dev10.yaml
+#
+# 규칙을 만들고 고친 표본이다. 양식이 다른 것을 일부러 골랐다.
+reports_dir: ../../data_kb_reports/kb_reports
+out: ../../data_kb_reports/kb_dataset/dev10
+ids:
+  - "1002968"   # 2015 CEO MEMO          요약 없음
+  - "1003228"   # 2016 일반              구버전 양식
+  - "1003649"   # 2018 부동산시장 리뷰    구버전 월간 리뷰
+  - "2000141"   # 2021 일반              서울 오피스 시장
+  - "2000370"   # 2022 일반(PowerPoint)  제목 없는 요약 쪽
+  - "2000411"   # 2023 부동산시장 리뷰    줄 안의 <Summary>
+  - "2000438"   # 2023 일반              [Executive Summary]
+  - "2000443"   # 2023 상업용 리뷰        "~개요" 제목
+  - "2001365"   # 2026 지식비타민         제목 없는 요약(목차 항목 반복)
+  - "2001366"   # 2026 지식비타민         < 요 약 >, 본문 앞 사례 박스
+write_individual: true

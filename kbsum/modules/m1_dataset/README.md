@@ -46,17 +46,17 @@ crawl → split(경계 규칙 + 정제) → profile(요약 특징, 유형)
 | `profile/` | `features.py`, `classify.py` | 요약 특징 계산과 유형 분류 |
 | `review/` | | 사람 검수 화면 ([review/README.md](review/README.md)) |
 
-실행 (설정 파일은 `examples/`)
+실행 (설정 파일은 `module1_dataset_build/configs/`)
 
 ```bash
-kbsum crawl --config examples/run_crawl.yaml
-kbsum split --config examples/run_split_all.yaml
-kbsum split-eval --config examples/run_split_eval.yaml
-kbsum profile --config examples/run_profile_all.yaml
-kbsum dla --config examples/run_dla_layout_all.yaml          # GPU 서버 권장
-kbsum fig-refine --config examples/run_fig_refine_all.yaml
-kbsum figures-vlm --config examples/run_figures_claude_sample30.yaml
-kbsum split --config examples/run_split_fig.yaml             # 도표 해석을 본문 위치에 삽입한 판
+kbsum crawl --config module1_dataset_build/configs/run_crawl.yaml
+kbsum split --config module1_dataset_build/configs/run_split_all.yaml
+kbsum split-eval --config module1_dataset_build/configs/run_split_eval.yaml
+kbsum profile --config module1_dataset_build/configs/run_profile_all.yaml
+kbsum dla --config module1_dataset_build/configs/run_dla_layout_all.yaml          # GPU 서버 권장
+kbsum fig-refine --config module1_dataset_build/configs/run_fig_refine_all.yaml
+kbsum figures-vlm --config module1_dataset_build/configs/run_figures_claude_sample30.yaml
+kbsum split --config module1_dataset_build/configs/run_split_fig.yaml             # 도표 해석을 본문 위치에 삽입한 판
 ```
 
 도표 해석 지시문은 두 가지입니다. 기본(0.1)은 핵심 메시지 1~3문장, `detail: dense`(0.2-dense)는 구간별 방향 전환(시점, 방향, 시작·끝 값)을 따로 받습니다.
@@ -75,6 +75,6 @@ kbsum split --config examples/run_split_fig.yaml             # 도표 해석을 
 ## 6. 추가 설명
 
 - KB 원문 PDF와 본문 전문은 저작권 때문에 저장소에 넣지 않습니다. 수집 코드와 설정으로 다시 만들 수 있습니다.
-- 사람 검수 파일(`examples/kb_dataset/annotations/`)은 원문 문장이 들어 있어 저장소에서 제외합니다.
+- 사람 검수 파일(`data_kb_reports/kb_dataset/annotations/`)은 원문 문장이 들어 있어 저장소에서 제외합니다.
 - 설정 파일의 모델은 `opus`입니다. 저장된 도표 해석 30건은 Sonnet으로 만든 것이고, 같은 영역을 Opus로 다시 읽는 설정(`run_figures_opus_plain.yaml`, `run_figures_opus_dense.yaml`)을 함께 둡니다.
 - 경계와 도표 상자의 사람 정답은 도구 결과를 보고 고친 것이어서 도구에 유리합니다.

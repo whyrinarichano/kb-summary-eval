@@ -1,0 +1,7 @@
+# 모듈1 ④ 사람 검수 서버.  kbsum review --config module1_dataset_build/configs/run_review.yaml  → http://127.0.0.1:8765
+dataset: ../../data_kb_reports/kb_dataset/all/dataset.json
+pdf_root: ../../data_kb_reports/kb_reports
+annotations: ../../data_kb_reports/kb_dataset/annotations   # boundary.json/csv, figures.json/csv 저장 위치
+port: 8765
+regions: ../../data_kb_reports/kb_dataset/figures/regions_yolo_all_refined.json   # DLA 보정본: /figures 에 점선으로 표시, 내 상자로 가져오기
+queue: ../../data_kb_reports/kb_dataset/figures/review_queue.json                # 의심 쪽 검수 대기열 (kbsum fig-refine)

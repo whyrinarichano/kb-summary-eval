@@ -1,4 +1,4 @@
-"""수집 설정. examples/run_crawl.yaml 이 입력의 전부다."""
+"""수집 설정. module1_dataset_build/configs/run_crawl.yaml 이 입력의 전부다."""
 
 from __future__ import annotations
 

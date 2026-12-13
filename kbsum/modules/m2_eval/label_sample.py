@@ -7,8 +7,8 @@
 '근거 없음' 판정은 전체의 약 10%뿐이라 그대로 뽑으면 부정 사례가 너무 적다. 그래서 층별 동수로 뽑고,
 전체 정확도를 말할 때는 층 비율로 가중한다. 항목 순서는 층을 번갈아 섞어 중간에 멈춰도 균형이 유지된다.
 
-  python -m kbsum.modules.m2_eval.label_sample --results examples/kb_eval/all/results.jsonl \\
-      --out examples/kb_dataset/annotations/label_sample.json
+  python -m kbsum.modules.m2_eval.label_sample --results module2_evaluation/results/all/results.jsonl \\
+      --out data_kb_reports/kb_dataset/annotations/label_sample.json
 """
 
 from __future__ import annotations

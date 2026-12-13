@@ -1,7 +1,7 @@
 """요약 쏠림 지도: 본문 전체를 문장 단위로 임베딩해 지도(위치 × 주제)를 만들고, 요약이 그 지도의 어디에 놓이는지 잰다. LLM 을 쓰지 않는다.
 
-  python -m kbsum.modules.m2_eval.skew_map --dataset examples/kb_dataset/all/dataset.json --profile examples/kb_dataset/all/profile.csv \\
-      --forms examples/kb_dataset/annotations/forms.json --out examples/kb_eval/skew_map [--encoder nlpai-lab/KURE-v1] [--device mps]
+  python -m kbsum.modules.m2_eval.skew_map --dataset data_kb_reports/kb_dataset/all/dataset.json --profile data_kb_reports/kb_dataset/all/profile.csv \\
+      --forms data_kb_reports/kb_dataset/annotations/forms.json --out module2_evaluation/results/skew_map [--encoder nlpai-lab/KURE-v1] [--device mps]
 
 보고서마다
   1. 본문을 문장으로 나누고 위치(0=처음, 1=끝)를 붙인다. 요약은 항목(요약 단위)으로 나눈다.

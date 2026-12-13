@@ -1,0 +1,14 @@
+# GEPA(공식 패키지)로 그룹별 요약 지시문을 작성자 요약에 맞게 개선. 모든 호출 opus.
+#   python -m kbsum.modules.m2_eval.salience.gepa_author --config module4_loop_engineering/configs/run_gepa_author.yaml --group A1,A2,정리형,제언형 --stage all
+dataset: ../../data_kb_reports/kb_dataset/all/dataset.json
+salience: ../../module2_evaluation/results/salience                    # 유형별 평가 질문 (고정)
+sets: ../results/profile_agents/sets.json        # 그룹 구성과 시험 문서(그룹당 8건). 시험 문서는 gepa 단계에서 보지 않음
+out: ../results/gepa_author
+model: opus
+seed: 0
+concurrency: 3
+n_train: 6            # D_feedback: 묶음 3건씩 뽑아 피드백
+n_val: 6              # D_pareto: 후보 채택 판정
+metric_calls: 60      # 채점 예산 (요약 1건 채점 = 1회)
+min_chars: 1500
+max_chars: 30000

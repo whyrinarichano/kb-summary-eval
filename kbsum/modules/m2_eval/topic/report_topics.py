@@ -1,8 +1,8 @@
 """보고서별 주제 목록과 그룹(세부 유형, 작성자)별 프로파일 (LLM 호출 없음).
 
-  python -m kbsum.modules.m2_eval.topic.report_topics --config examples/run_topic_official.yaml \
-      --subtypes examples/kb_eval/type_analysis/subtypes.csv --finer examples/kb_eval/reviewed/topic_official/finer.json \
-      --results-all examples/kb_eval/layout/results.jsonl --skew examples/kb_eval/skew_map/per_report.json
+  python -m kbsum.modules.m2_eval.topic.report_topics --config module2_evaluation/configs/run_topic_official.yaml \
+      --subtypes module2_evaluation/results/type_analysis/subtypes.csv --finer module2_evaluation/results/reviewed/topic_official/finer.json \
+      --results-all module2_evaluation/results/layout/results.jsonl --skew module2_evaluation/results/skew_map/per_report.json
 
 1. 세부 유형 안에서 주제 구역을 만들고(개발에서 고른 방법), 구역 이름을 붙인 뒤, 보고서마다 '이 보고서에 있는 주제'와 요약 포함 여부를 낸다.
    같은 세부 유형의 보고서는 같은 구역 이름을 공유하므로 보고서끼리, 작성자끼리 비교할 수 있다.

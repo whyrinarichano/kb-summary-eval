@@ -1,4 +1,4 @@
-"""범용 검수 서버.  python -m kbsum.modules.m2_eval.review2.server --config examples/run_review2.yaml
+"""범용 검수 서버.  python -m kbsum.modules.m2_eval.review2.server --config module2_evaluation/configs/run_review2.yaml
 
 대기열 파일(tasks/<이름>.json)마다 화면 하나. 답은 answers/<이름>.json 에 항목마다 바로 저장한다.
 hidden(모델 판정, 방식 이름)은 화면으로 보내지 않는다.

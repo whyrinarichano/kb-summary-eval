@@ -1,7 +1,7 @@
 """DLA 레이아웃만으로 요약/본문 경계를 찾을 수 있는가 — 쪽 역할 분류 실험.
 
-  python -m kbsum.modules.m1_dataset.split.dla_boundary --layout examples/kb_dataset/figures/layout_allpages_yolo.json \\
-      --boundary examples/kb_dataset/annotations/boundary.json --out examples/kb_dataset/clean_stats/dla_boundary.md
+  python -m kbsum.modules.m1_dataset.split.dla_boundary --layout data_kb_reports/kb_dataset/figures/layout_allpages_yolo.json \\
+      --boundary data_kb_reports/kb_dataset/annotations/boundary.json --out data_kb_reports/kb_dataset/clean_stats/dla_boundary.md
 
 쪽마다 DLA 상자로 특징을 만들고(종류별 개수·면적, 제목 위치, 텍스트 상자 폭, 쪽 위치), 쪽 역할(앞쪽·요약·본문·뒤쪽)을
 보고서 단위 5겹 교차검증으로 분류한 뒤, 예측 쪽 순서에서 요약 유무·요약 시작/끝·본문 시작을 뽑아 사람 경계와 비교한다.

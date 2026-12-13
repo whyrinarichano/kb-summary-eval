@@ -1,6 +1,6 @@
 """그룹(세부 유형, 작성자)의 요약 관례를 따르는 요약 에이전트와 균등성 조절 실험. 모든 호출 opus.
 
-  python -m kbsum.modules.m2_eval.salience.profile_agents --config examples/run_profile_agents.yaml --stage select|build|gen|control|report|all
+  python -m kbsum.modules.m2_eval.salience.profile_agents --config module4_loop_engineering/configs/run_profile_agents.yaml --stage select|build|gen|control|report|all
 
 1. select  그룹마다 시험 문서를 떼어 놓는다. 시험 문서는 어떤 그룹의 만들기용에도 들어가지 않는다.
 2. build   만들기용 문서의 프로파일(길이, 본문 위치 비중, 문체, 핵심 사실 종류, 주제 구역)과 요약 예시 3개를 주고 지시문을 쓰게 한다(그룹당 1회).

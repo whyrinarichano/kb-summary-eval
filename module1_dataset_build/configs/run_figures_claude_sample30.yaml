@@ -1,0 +1,9 @@
+# 모듈1 ⑦ 도표 해석 — 유형별 10건씩 표본 30건의 최종 도표(사람 검수 상자 + 보정된 DLA 상자)를 Claude 로 해석
+#   kbsum figures-vlm --config module1_dataset_build/configs/run_figures_claude_sample30.yaml
+dataset: ../../data_kb_reports/kb_dataset/all/dataset.json
+pdf_root: ../../data_kb_reports/kb_reports
+regions: ../../data_kb_reports/kb_dataset/figures/regions_sample30.json
+out: ../../data_kb_reports/kb_dataset/figures/described_sample30.json
+backend: claude
+model: opus  
+concurrency: 5

@@ -1,7 +1,7 @@
 """보고서 유형을 더 잘게 나눠 평가 지표를 비교한다. LLM 호출 없음(제목·시리즈·분야 규칙).
 
-  python -m kbsum.modules.m2_eval.type_analysis --dataset examples/kb_dataset/all/dataset.json --profile examples/kb_dataset/all/profile.csv \
-      --scores examples/kb_eval/layout/scores.csv --skew examples/kb_eval/skew_map/per_report.json --out examples/kb_eval/type_analysis
+  python -m kbsum.modules.m2_eval.type_analysis --dataset data_kb_reports/kb_dataset/all/dataset.json --profile data_kb_reports/kb_dataset/all/profile.csv \
+      --scores module2_evaluation/results/layout/scores.csv --skew module2_evaluation/results/skew_map/per_report.json --out module2_evaluation/results/type_analysis
 
 세부 유형 (규칙)
   정기 시황   A1 부동산시장 리뷰(2015~2023 초, 특집 포함)  A2 주택시장 리뷰(2023~, 월간)  A3 상업용부동산 리뷰

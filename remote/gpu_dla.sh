@@ -6,6 +6,6 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 pip install -q -e '.[pdf,gpu]'
 python -c "import torch;print('cuda', torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else '')"
-cd examples
+cd module1_dataset_build/configs
 time kbsum dla --config run_dla_yolo.yaml
-echo "결과: examples/kb_dataset/figures/regions_yolo.json → 맥으로 내려받아 kbsum fig-eval / figures-vlm 에 쓴다"
+echo "결과: data_kb_reports/kb_dataset/figures/regions_yolo.json → 맥으로 내려받아 kbsum fig-eval / figures-vlm 에 쓴다"

@@ -1,0 +1,8 @@
+# 모듈2 평가 — 파일럿 3건 (비용·시간 실측용).  kbsum eval --config module2_evaluation/configs/run_eval_pilot.yaml
+dataset: ../../data_kb_reports/kb_dataset/all/dataset.json
+profile: ../../data_kb_reports/kb_dataset/all/profile.csv
+pdf_root: ../../data_kb_reports/kb_reports     # 차트·표 근거 보정용 원문 PDF (없으면 보정 생략)
+out: ../results/pilot
+model: opus            # claude CLI 모델 별칭. 실행 기록에는 실제 모델 ID가 남는다
+concurrency: 3
+ids: ["2000197", "2000446", "2000399"]   # 정기 시황 / 이슈 제언형 / 이슈 정리형 각 1건

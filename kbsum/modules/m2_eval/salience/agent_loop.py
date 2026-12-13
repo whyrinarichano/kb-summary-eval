@@ -1,6 +1,6 @@
 """요약 에이전트 + 루프 엔지니어링 실험. 모든 호출은 한 모델(opus)로 한다.
 
-  python -m kbsum.modules.m2_eval.salience.agent_loop --config examples/run_agent_loop.yaml --stage select|qa|loop|test|report|all
+  python -m kbsum.modules.m2_eval.salience.agent_loop --config module4_loop_engineering/configs/run_agent_loop.yaml --stage select|qa|loop|test|report|all
 
   select  개발 9건(요약 있음, 유형별 3) · 시험 12건(요약 있음, 유형별 4) · 시험 12건(요약 없음) 선정, 요약 없는 문서의 유형 판별
   qa      유형 공통 질문(salience/questions.json)으로 원문에서 답 추출 → 원자 주장 분해

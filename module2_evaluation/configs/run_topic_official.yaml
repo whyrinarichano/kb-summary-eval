@@ -1,0 +1,18 @@
+# 요약 포함량 방법 비교: 검수 확정 135건, 공식 KG-Neighbor 추출기(Opus)
+#   주장(nugget V_strict, A) · 문장(임베딩·글자 일치) · 사실(트리플 재현율) · 주제(kNN / SNN / KG-Neighbor 4종 × α)
+# kbsum topic-compare --config module2_evaluation/configs/run_topic_official.yaml
+results: ../results/reviewed/results.jsonl
+labels: ../../data_kb_reports/kb_dataset/all/labels.csv        # 사람이 확정한 유형(정기 시황 / 이슈)끼리 묶는다
+out: ../results/reviewed/topic_official
+model: opus
+extractor: official   # 공식 kg_extractor(AGENT.md + SKILLS.md 3단계) 프롬프트
+concurrency: 3
+encoders: [jhgan/ko-sroberta-multitask, nlpai-lab/KURE-v1]   # 약한 / 강한 인코더 (논문: 약할수록 KG 보정 효과가 큼)
+k: 15
+alphas: [0.1, 0.3, 0.5, 0.7, 1.0]
+measures: [overlap, jaccard, idf_cosine, adamic_adar]
+tau: [0.6, 0.7, 0.8]
+resolution: 1.0
+plots: true
+plot_reports: ["1002941", "1003063"]
+# human: ./kb_eval/reviewed/human_coverage.json   # 사람 라벨이 생기면 {report_id: 커버리지}

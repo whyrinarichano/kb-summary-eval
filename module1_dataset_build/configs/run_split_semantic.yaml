@@ -1,0 +1,7 @@
+# 의미 클러스터 기반 요약/본문 구분 실험.  kbsum split-semantic --config module1_dataset_build/configs/run_split_semantic.yaml
+dataset: ../../data_kb_reports/kb_dataset/all/dataset.json
+pdf_root: ../../data_kb_reports/kb_reports
+annotations: ../../data_kb_reports/kb_dataset/annotations
+out: ../../module2_evaluation/results/semantic_split
+k: 10
+encoders: [jhgan/ko-sroberta-multitask]

@@ -1,4 +1,4 @@
-"""분리·정제 설정. examples/run_split_*.yaml 이 입력의 전부다."""
+"""분리·정제 설정. module1_dataset_build/configs/run_split_*.yaml 이 입력의 전부다."""
 
 from __future__ import annotations
 

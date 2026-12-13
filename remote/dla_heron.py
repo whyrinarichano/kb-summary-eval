@@ -3,8 +3,8 @@
 DocLayout-YOLO 와 같은 쪽을 같은 형식(regions JSON)으로 낸다. 전체 클래스(제목·텍스트·그림·표·캡션 등)를 남긴다.
 10건마다 중간 저장, 다시 돌리면 끝난 보고서는 건너뛴다.
 
-  python remote/dla_heron.py --root /content/kb_summary_eval/examples            # Colab (GPU)
-  python remote/dla_heron.py --root examples --ids 1003287,1003704 --out x.json   # 일부만
+  python remote/dla_heron.py --root /content/kb_summary_eval/data_kb_reports            # Colab (GPU)
+  python remote/dla_heron.py --root data_kb_reports --ids 1003287,1003704 --out x.json   # 일부만
 """
 
 import argparse
@@ -25,7 +25,7 @@ KIND = {"picture": "그림", "table": "표", "title": "제목", "section-header"
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", default="/content/kb_summary_eval/examples")
+    ap.add_argument("--root", default="/content/kb_summary_eval/data_kb_reports")
     ap.add_argument("--model", default="docling-project/docling-layout-heron-101")
     ap.add_argument("--out", default=None)
     ap.add_argument("--ids", default=None, help="쉼표로 나눈 보고서 ID. 없으면 요약 있는 보고서 전체")

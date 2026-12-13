@@ -3,5 +3,5 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 rm -f results_remote.zip
-zip -q -r results_remote.zip examples/kb_dataset examples/kb_eval -x '*/crops*/*.png' -x '*.DS_Store' -x 'examples/kb_dataset/*/reports/*'
+zip -q -r results_remote.zip data_kb_reports/kb_dataset module2_evaluation/results -x '*/crops*/*.png' -x '*.DS_Store' -x 'data_kb_reports/kb_dataset/*/reports/*'
 ls -la results_remote.zip

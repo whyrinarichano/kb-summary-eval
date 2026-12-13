@@ -1,6 +1,6 @@
 """루프 엔지니어링 논문의 방법으로 요약 지시문을 개선한다. 모든 호출은 한 모델(opus).
 
-  python -m kbsum.modules.m2_eval.salience.optimizers --config examples/run_agent_loop.yaml --method gepa|opro|test
+  python -m kbsum.modules.m2_eval.salience.optimizers --config module4_loop_engineering/configs/run_agent_loop.yaml --method gepa|opro|test
 
   gepa   GEPA (Agrawal et al., ICLR 2026) 공식 패키지 `gepa.optimize` 를 그대로 호출한다 (MIT, pip install gepa).
          우리가 쓴 것은 어댑터뿐: 지시문으로 요약 생성 → 답변 가능성 채점 → 질문별 누락을 피드백 글로 전달.

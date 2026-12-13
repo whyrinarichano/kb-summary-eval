@@ -1,0 +1,10 @@
+# 모듈1 ⑥ 도표 영역 탐지 · 유형별 대표 20건(정기 시황 10, 이슈 10: 도표 수 10분위에서 1건씩, PPT 1건씩 포함) — DocLayout-YOLO (GPU 서버: RunPod 또는 Colab).  kbsum dla --config module1_dataset_build/configs/run_dla_yolo.yaml
+# 준비: pip install -e '.[pdf,gpu]'  (doclayout-yolo, torch). 가중치는 처음 실행 때 Hugging Face 에서 받는다
+dataset: ../../data_kb_reports/kb_dataset/all/dataset.json
+pdf_root: ../../data_kb_reports/kb_reports
+out: ../../data_kb_reports/kb_dataset/figures/regions_yolo_rep20.json
+detector: yolo
+dpi: 150
+conf: 0.25
+pages: body
+ids: ["2000456", "2000541", "2001362", "2000023", "2000443", "1003287", "1003750", "1003739", "1003704", "2000322", "2000192", "2000451", "2000520", "2000568", "2000523", "2000410", "2000415", "2000172", "2000025", "2000386"]

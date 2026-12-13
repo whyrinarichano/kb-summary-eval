@@ -1,6 +1,6 @@
 """주제 묶음 방법을 더 잘게 비교한다 (LLM 호출 없음, topic-compare 가 만든 트리플·임베딩을 그대로 씀).
 
-  python -m kbsum.modules.m2_eval.topic.finer --config examples/run_topic_official.yaml --subtypes examples/kb_eval/type_analysis/subtypes.csv
+  python -m kbsum.modules.m2_eval.topic.finer --config module2_evaluation/configs/run_topic_official.yaml --subtypes module2_evaluation/results/type_analysis/subtypes.csv
 
 1. 묶는 단위 3가지: 유형 전체(기존) / 세부 유형 / 보고서 1건
 2. 방법: kNN, SNN, KG-Neighbor(유사도 4종 × α 5개), 투표(세 방법의 이웃 표를 합침)

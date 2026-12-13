@@ -13,4 +13,4 @@ exec vllm serve "$MODEL" \
   --max-model-len 8192 --limit-mm-per-prompt '{"image":1}' \
   --max-num-seqs 64 --gpu-memory-utilization 0.90 --dtype bfloat16
 # 맥에서: export VLM_BASE_URL=https://<pod-id>-8000.proxy.runpod.net/v1 VLM_API_KEY=<같은 키>
-#         kbsum figures-vlm --config examples/run_figures_vlm.yaml
+#         kbsum figures-vlm --config module1_dataset_build/configs/run_figures_vlm.yaml

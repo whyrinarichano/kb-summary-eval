@@ -1,0 +1,21 @@
+# 그룹(세부 유형, 작성자)별 요약 에이전트와 균등성 조절 실험. 모든 호출 opus.
+#   python -m kbsum.modules.m2_eval.salience.profile_agents --config module4_loop_engineering/configs/run_profile_agents.yaml --stage all
+dataset: ../../data_kb_reports/kb_dataset/all/dataset.json
+profile: ../../data_kb_reports/kb_dataset/all/profile.csv
+subtypes: ../../module2_evaluation/results/type_analysis/subtypes.csv
+skew: ../../module2_evaluation/results/skew_map/per_report.json                       # 작성자 요약의 본문 위치 비중
+eval_results: ../../module2_evaluation/results/layout/results.jsonl                   # 핵심 사실 종류별 포함 비율
+report_topics: ../../module2_evaluation/results/reviewed/topic_official/per_report_topics_shared.json   # 보고서별 주제 구역 (135건)
+emb_cache: ../../module2_evaluation/results/skew_map/emb
+out: ../results/profile_agents
+model: opus
+encoder: nlpai-lab/KURE-v1
+device: cpu
+seed: 0
+concurrency: 3
+n_test: 8            # 세부 유형 그룹마다 시험 문서
+n_authors: 3         # 건수가 많은 작성자
+n_test_author: 4
+min_chars: 1500
+max_chars: 30000
+control_words: 300
