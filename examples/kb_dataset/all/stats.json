@@ -3,31 +3,38 @@
   "n": 418,
   "has_summary": 313,
   "split_method": {
-    "manual": 240,
-    "heading": 178
+    "manual": 418
   },
   "quality_flags": {
-    "manual_boundary": 240,
+    "manual_boundary": 418,
     "no_summary": 105,
+    "layout_clean": 313,
     "no_cover": 58,
     "lead_box": 4,
     "manual_pages_auto_y": 15,
+    "manual_summary_text": 14,
     "spacing_lost": 30,
+    "summary_label_layout": 22,
     "multi_page_summary": 3,
     "from_powerpoint": 18,
     "multi_pdf_attachment": 5,
     "separate_summary_pdf": 2,
     "in_page_split": 11,
-    "ratio_outlier": 16,
     "broken_glyphs": 10,
+    "glyph_fixed": 10,
     "summary_continued": 17,
     "unheaded_lead": 2,
     "short_summary": 1,
     "heading_variant": 19,
+    "ratio_outlier": 17,
     "no_heading": 1
   },
-  "manual_boundary": 240,
-  "figures": {},
+  "manual_boundary": 418,
+  "figures": {
+    "표": 256,
+    "그래프": 967,
+    "이미지": 28
+  },
   "series": {
     "CEO MEMO": 4,
     "주택·부동산시장리뷰": 122,
@@ -39,24 +46,24 @@
   },
   "summary_chars": {
     "min": 160,
-    "median": 897,
-    "max": 7437
+    "median": 900,
+    "max": 6975
   },
   "compression_ratio": {
-    "min": 0.0252,
-    "median": 0.1283,
-    "max": 0.5873
+    "min": 0.0268,
+    "median": 0.1373,
+    "max": 0.5537
   },
   "auto_vs_human": {
-    "n_labeled": 240,
-    "exact": 238,
-    "exact_rate": 0.9917,
+    "n_labeled": 418,
+    "exact": 413,
+    "exact_rate": 0.988,
     "by_field": {
-      "has_summary": 238,
-      "summary_start": 238,
-      "summary_end": 238,
-      "body_start": 238,
-      "body_end": 240
+      "has_summary": 416,
+      "summary_start": 416,
+      "summary_end": 413,
+      "body_start": 413,
+      "body_end": 418
     },
     "mismatches": [
       {
@@ -84,6 +91,28 @@
         }
       },
       {
+        "report_id": "2000409",
+        "series": "일반",
+        "diff": [
+          "summary_end",
+          "body_start"
+        ],
+        "auto": {
+          "has_summary": true,
+          "summary_start": 2,
+          "summary_end": 3,
+          "body_start": 4,
+          "body_end": 19
+        },
+        "human": {
+          "has_summary": true,
+          "summary_start": 2,
+          "summary_end": 2,
+          "body_start": 3,
+          "body_end": 19
+        }
+      },
+      {
         "report_id": "2000428",
         "series": "일반",
         "diff": [
@@ -106,10 +135,109 @@
           "body_start": 3,
           "body_end": 13
         }
+      },
+      {
+        "report_id": "2000433",
+        "series": "일반",
+        "diff": [
+          "summary_end",
+          "body_start"
+        ],
+        "auto": {
+          "has_summary": true,
+          "summary_start": 2,
+          "summary_end": 4,
+          "body_start": 5,
+          "body_end": 15
+        },
+        "human": {
+          "has_summary": true,
+          "summary_start": 2,
+          "summary_end": 2,
+          "body_start": 3,
+          "body_end": 15
+        }
+      },
+      {
+        "report_id": "2000565",
+        "series": "지식비타민",
+        "diff": [
+          "summary_end",
+          "body_start"
+        ],
+        "auto": {
+          "has_summary": true,
+          "summary_start": 2,
+          "summary_end": 2,
+          "body_start": 3,
+          "body_end": 14
+        },
+        "human": {
+          "has_summary": true,
+          "summary_start": 2,
+          "summary_end": 3,
+          "body_start": 4,
+          "body_end": 14
+        }
       }
     ]
   },
-  "review_priority": 15,
+  "review_priority": 0,
+  "glyph_fix": {
+    "broken_reports": [
+      "2000323",
+      "2000324",
+      "2000353",
+      "2000369",
+      "2000379",
+      "2000407",
+      "2000425",
+      "2000436",
+      "2000550",
+      "2001338"
+    ],
+    "jong_map": {
+      "ㄲ": "ㄴ",
+      "ㄳ": "ㄹ",
+      "ㅄ": "ㅅ",
+      "ㅈ": "ㅇ",
+      "ㅊ": "ㅁ"
+    },
+    "votes": {
+      "ㄲ": {
+        "ㄴ": 1857,
+        "ㄱ": 41,
+        "ㄹ": 26
+      },
+      "ㄳ": {
+        "ㄹ": 171,
+        "ㄴ": 96,
+        "ㅇ": 10
+      },
+      "ㅄ": {
+        "ㅅ": 6
+      },
+      "ㅈ": {
+        "ㅇ": 1,
+        "ㄱ": 1
+      },
+      "ㅊ": {
+        "ㅁ": 1
+      }
+    },
+    "fixed_chars": {
+      "2000323": 507,
+      "2000324": 162,
+      "2000353": 275,
+      "2000369": 283,
+      "2000379": 211,
+      "2000407": 169,
+      "2000425": 141,
+      "2000436": 153,
+      "2000550": 247,
+      "2001338": 259
+    }
+  },
   "errors": [],
   "missing_pdf": [
     "2000484"

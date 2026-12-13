@@ -39,6 +39,23 @@ SCHEMA = {
 }
 
 
+SCHEMA_DENSE = {**SCHEMA, "properties": {**SCHEMA["properties"], "trend": {"type": "array", "items": {"type": "object", "properties": {
+    "series": {"type": "string"}, "period": {"type": "string"}, "direction": {"type": "string", "enum": ["상승", "하락", "보합", "등락"]},
+    "start": {"type": "string"}, "end": {"type": "string"}}, "required": ["series", "period", "direction", "start", "end"]}}},
+    "required": SCHEMA["required"] + ["trend"]}
+DENSE = """
+이 그래프는 한 문장으로 뭉뚱그리지 말고 구간별로 촘촘하게 읽어라.
+- summary: 첫 문장은 전체 흐름. 이어서 방향이 바뀌는 구간을 시간 순서대로 쓴다(언제부터 언제까지 상승/하락/보합이었고, 전환점의 값은 얼마인지). 계열이 여러 개면 계열끼리 엇갈리는 구간, 격차가 벌어지거나 좁혀지는 구간도 쓴다. 최대 6문장.
+- trend: 계열마다 방향이 바뀌는 구간을 나눠 적는다. series(계열 이름), period(구간: 시작~끝 시점), direction(상승/하락/보합/등락), start(구간 시작 값), end(구간 끝 값). 최대 12개. 시계열이 아닌 그래프(항목 비교 막대, 원)는 빈 배열로 둔다.
+- data: 각 계열의 시작 값, 최고점, 최저점, 전환점, 마지막 값을 반드시 포함한다. 최대 30개.
+- 눈금으로 추정한 값은 값 뒤에 '(근사치)'를 붙인다. 읽을 수 없으면 지어내지 말고 뺀다.
+"""
+
+
+def prompt_dense(img: Path, box: dict) -> str:
+    return prompt(img, box) + DENSE
+
+
 def prompt(img: Path, box: dict) -> str:
     return f"""Read 도구로 이 이미지 파일을 열어라: {img}
 
@@ -68,15 +85,16 @@ def crop(pdf: Path, box: dict, out: Path, dpi: int) -> Path:
     return p
 
 
-async def _run(jobs: list[tuple[dict, Path]], llm: ClaudeCLI, conc: int) -> tuple[dict, list]:
+async def _run(jobs: list[tuple[dict, Path]], llm: ClaudeCLI, conc: int, dense: bool = False) -> tuple[dict, list]:
     sem = asyncio.Semaphore(conc)
     out, fails = {}, []
 
     async def one(box, img):
         async with sem:
             try:
-                r = await llm.call(SYSTEM, prompt(img, box), SCHEMA, tag=box["fig_id"])
-                out[box["fig_id"]] = {**r.data, "model": r.model, "prompt_version": PROMPT_VERSION, "crop": img.name}
+                r = await (llm.call(SYSTEM, prompt_dense(img, box), SCHEMA_DENSE, tag=box["fig_id"] + "_dense") if dense
+                           else llm.call(SYSTEM, prompt(img, box), SCHEMA, tag=box["fig_id"]))
+                out[box["fig_id"]] = {**r.data, "model": r.model, "prompt_version": "0.2-dense" if dense else PROMPT_VERSION, "crop": img.name}
             except LLMError as e:
                 fails.append({"fig_id": box["fig_id"], "error": str(e)[:300]})
                 log.error("실패 %s: %s", box["fig_id"], str(e)[:200])

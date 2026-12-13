@@ -2,7 +2,7 @@
 # kbsum topic-compare --config examples/run_topic_pilot.yaml
 results: ./kb_eval/reviewed/results.jsonl
 out: ./kb_eval/reviewed/topic_pilot
-model: sonnet
+model: opus  
 concurrency: 6
 encoders: [jhgan/ko-sroberta-multitask]
 k: 10

@@ -136,8 +136,9 @@ def _figure_block(f: dict, desc: Optional[dict], mode: str) -> str:
     head = f"[도표 {f['type']}] {f['caption']}".strip()
     if mode == "described" and desc:
         vals = "; ".join(f"{d.get('label', '')}={d.get('value', '')}" for d in (desc.get("data") or [])[:25])
-        body = " ‖ ".join(x for x in [desc.get("title") or "", desc.get("summary") or desc.get("description") or "", ("수치: " + vals) if vals else ""] if x)
-        return f"{head} ‖ {body}"[:900]
+        tr = "; ".join(f"{t.get('series', '')} {t.get('period', '')} {t.get('direction', '')}({t.get('start', '')}→{t.get('end', '')})" for t in (desc.get("trend") or [])[:12])
+        body = " ‖ ".join(x for x in [desc.get("title") or "", desc.get("summary") or desc.get("description") or "", ("구간: " + tr) if tr else "", ("수치: " + vals) if vals else ""] if x)
+        return f"{head} ‖ {body}"[:1600 if "trend" in desc else 900]      # 촘촘한 해석(0.2-dense)은 구간 정보가 있어 더 길게 둔다
     lim = 600 if f["type"] == "표" else 300
     return (f"{head} ‖ {f['text'][:lim]}" if f["text"] else head)[:lim + 120]
 

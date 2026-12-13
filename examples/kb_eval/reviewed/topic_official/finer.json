@@ -1,0 +1,1128 @@
+{
+ "summary": {
+  "ko-sroberta-multitask|유형 전체(기존)|정기 시황": {
+   "n_reports": 76,
+   "n_test": 36,
+   "n_clusters": 18.0,
+   "kgn_best_dev": "kgn_overlap_a0.7",
+   "selected": "kgn_overlap_a0.7",
+   "knn": {
+    "links": 942,
+    "agree": 0.448,
+    "chance": 0.0808,
+    "lift": 5.55
+   },
+   "knn_all": 5.28,
+   "snn": {
+    "links": 942,
+    "agree": 0.3928,
+    "chance": 0.0428,
+    "lift": 9.18
+   },
+   "snn_all": 8.56,
+   "kgn_fixed": {
+    "links": 942,
+    "agree": 0.6964,
+    "chance": 0.0561,
+    "lift": 12.41
+   },
+   "kgn_fixed_all": 12.46,
+   "kgn_dev": {
+    "links": 942,
+    "agree": 0.6964,
+    "chance": 0.0561,
+    "lift": 12.41
+   },
+   "kgn_dev_all": 12.46,
+   "vote": {
+    "links": 942,
+    "agree": 0.413,
+    "chance": 0.0615,
+    "lift": 6.71
+   },
+   "vote_all": 6.28,
+   "select": {
+    "links": 942,
+    "agree": 0.6964,
+    "chance": 0.0561,
+    "lift": 12.41
+   },
+   "select_all": 12.46
+  },
+  "ko-sroberta-multitask|유형 전체(기존)|이슈": {
+   "n_reports": 59,
+   "n_test": 28,
+   "n_clusters": 17.0,
+   "kgn_best_dev": "kgn_overlap_a1.0",
+   "selected": "kgn_overlap_a1.0",
+   "knn": {
+    "links": 958,
+    "agree": 0.7662,
+    "chance": 0.0761,
+    "lift": 10.07
+   },
+   "knn_all": 10.38,
+   "snn": {
+    "links": 958,
+    "agree": 0.737,
+    "chance": 0.0617,
+    "lift": 11.95
+   },
+   "snn_all": 12.18,
+   "kgn_fixed": {
+    "links": 958,
+    "agree": 0.8215,
+    "chance": 0.0825,
+    "lift": 9.95
+   },
+   "kgn_fixed_all": 10.31,
+   "kgn_dev": {
+    "links": 958,
+    "agree": 0.8476,
+    "chance": 0.0716,
+    "lift": 11.83
+   },
+   "kgn_dev_all": 12.15,
+   "vote": {
+    "links": 958,
+    "agree": 0.7777,
+    "chance": 0.0796,
+    "lift": 9.77
+   },
+   "vote_all": 9.95,
+   "select": {
+    "links": 958,
+    "agree": 0.8476,
+    "chance": 0.0716,
+    "lift": 11.83
+   },
+   "select_all": 12.15
+  },
+  "ko-sroberta-multitask|세부 유형|A1 부동산시장 리뷰(특집 포함)": {
+   "n_reports": 42,
+   "n_test": 20,
+   "n_clusters": 14.0,
+   "kgn_best_dev": "kgn_jaccard_a1.0",
+   "selected": "kgn_jaccard_a1.0",
+   "knn": {
+    "links": 401,
+    "agree": 0.4763,
+    "chance": 0.0991,
+    "lift": 4.81
+   },
+   "knn_all": 4.61,
+   "snn": {
+    "links": 401,
+    "agree": 0.409,
+    "chance": 0.0541,
+    "lift": 7.56
+   },
+   "snn_all": 7.1,
+   "kgn_fixed": {
+    "links": 401,
+    "agree": 0.7855,
+    "chance": 0.0624,
+    "lift": 12.59
+   },
+   "kgn_fixed_all": 12.7,
+   "kgn_dev": {
+    "links": 401,
+    "agree": 0.7307,
+    "chance": 0.053,
+    "lift": 13.79
+   },
+   "kgn_dev_all": 14.03,
+   "vote": {
+    "links": 401,
+    "agree": 0.4613,
+    "chance": 0.079,
+    "lift": 5.84
+   },
+   "vote_all": 5.62,
+   "select": {
+    "links": 401,
+    "agree": 0.7307,
+    "chance": 0.053,
+    "lift": 13.79
+   },
+   "select_all": 14.03
+  },
+  "ko-sroberta-multitask|세부 유형|B 일반 · 정리형": {
+   "n_reports": 22,
+   "n_test": 15,
+   "n_clusters": 11.0,
+   "kgn_best_dev": "kgn_overlap_a0.5",
+   "selected": "snn",
+   "knn": {
+    "links": 477,
+    "agree": 0.8176,
+    "chance": 0.1124,
+    "lift": 7.27
+   },
+   "knn_all": 7.23,
+   "snn": {
+    "links": 477,
+    "agree": 0.7338,
+    "chance": 0.0831,
+    "lift": 8.83
+   },
+   "snn_all": 8.78,
+   "kgn_fixed": {
+    "links": 477,
+    "agree": 0.8637,
+    "chance": 0.1087,
+    "lift": 7.95
+   },
+   "kgn_fixed_all": 7.9,
+   "kgn_dev": {
+    "links": 477,
+    "agree": 0.8763,
+    "chance": 0.108,
+    "lift": 8.12
+   },
+   "kgn_dev_all": 8.04,
+   "vote": {
+    "links": 477,
+    "agree": 0.8239,
+    "chance": 0.1122,
+    "lift": 7.34
+   },
+   "vote_all": 7.27,
+   "select": {
+    "links": 477,
+    "agree": 0.7338,
+    "chance": 0.0831,
+    "lift": 8.83
+   },
+   "select_all": 8.78
+  },
+  "ko-sroberta-multitask|세부 유형|B 일반 · 제언형": {
+   "n_reports": 29,
+   "n_test": 11,
+   "n_clusters": 16.0,
+   "kgn_best_dev": "kgn_overlap_a0.5",
+   "selected": "snn",
+   "knn": {
+    "links": 404,
+    "agree": 0.7871,
+    "chance": 0.0737,
+    "lift": 10.68
+   },
+   "knn_all": 11.23,
+   "snn": {
+    "links": 404,
+    "agree": 0.7649,
+    "chance": 0.0627,
+    "lift": 12.2
+   },
+   "snn_all": 12.33,
+   "kgn_fixed": {
+    "links": 404,
+    "agree": 0.8837,
+    "chance": 0.0903,
+    "lift": 9.78
+   },
+   "kgn_fixed_all": 9.93,
+   "kgn_dev": {
+    "links": 404,
+    "agree": 0.8267,
+    "chance": 0.0748,
+    "lift": 11.06
+   },
+   "kgn_dev_all": 11.52,
+   "vote": {
+    "links": 404,
+    "agree": 0.8193,
+    "chance": 0.0855,
+    "lift": 9.58
+   },
+   "vote_all": 9.77,
+   "select": {
+    "links": 404,
+    "agree": 0.7649,
+    "chance": 0.0627,
+    "lift": 12.2
+   },
+   "select_all": 12.33
+  },
+  "ko-sroberta-multitask|세부 유형|B 지식비타민 · 정리형": {
+   "n_reports": 1,
+   "n_test": 0,
+   "n_clusters": 3.0,
+   "kgn_best_dev": "kgn_overlap_a0.7",
+   "selected": "kgn_overlap_a0.7",
+   "knn": {
+    "links": 0,
+    "agree": null,
+    "lift": null
+   },
+   "knn_all": 1.7,
+   "snn": {
+    "links": 0,
+    "agree": null,
+    "lift": null
+   },
+   "snn_all": 1.21,
+   "kgn_fixed": {
+    "links": 0,
+    "agree": null,
+    "lift": null
+   },
+   "kgn_fixed_all": 1.8,
+   "kgn_dev": {
+    "links": 0,
+    "agree": null,
+    "lift": null
+   },
+   "kgn_dev_all": 1.8,
+   "vote": {
+    "links": 0,
+    "agree": null,
+    "lift": null
+   },
+   "vote_all": 1.7,
+   "select": {
+    "links": 0,
+    "agree": null,
+    "lift": null
+   },
+   "select_all": 1.8
+  },
+  "ko-sroberta-multitask|세부 유형|A2 주택시장 리뷰(월간)": {
+   "n_reports": 31,
+   "n_test": 14,
+   "n_clusters": 12.0,
+   "kgn_best_dev": "kgn_overlap_a1.0",
+   "selected": "kgn_overlap_a1.0",
+   "knn": {
+    "links": 491,
+    "agree": 0.4521,
+    "chance": 0.1097,
+    "lift": 4.12
+   },
+   "knn_all": 4.1,
+   "snn": {
+    "links": 491,
+    "agree": 0.3809,
+    "chance": 0.0571,
+    "lift": 6.67
+   },
+   "snn_all": 6.82,
+   "kgn_fixed": {
+    "links": 491,
+    "agree": 0.6517,
+    "chance": 0.0758,
+    "lift": 8.59
+   },
+   "kgn_fixed_all": 8.53,
+   "kgn_dev": {
+    "links": 491,
+    "agree": 0.6619,
+    "chance": 0.0722,
+    "lift": 9.16
+   },
+   "kgn_dev_all": 9.15,
+   "vote": {
+    "links": 491,
+    "agree": 0.444,
+    "chance": 0.095,
+    "lift": 4.68
+   },
+   "vote_all": 4.68,
+   "select": {
+    "links": 491,
+    "agree": 0.6619,
+    "chance": 0.0722,
+    "lift": 9.16
+   },
+   "select_all": 9.15
+  },
+  "ko-sroberta-multitask|세부 유형|A3 상업용부동산 리뷰": {
+   "n_reports": 3,
+   "n_test": 2,
+   "n_clusters": 5.0,
+   "kgn_best_dev": "kgn_adamic_adar_a1.0",
+   "selected": "kgn_adamic_adar_a1.0",
+   "knn": {
+    "links": 50,
+    "agree": 0.7,
+    "chance": 0.2223,
+    "lift": 3.15
+   },
+   "knn_all": 3.0,
+   "snn": {
+    "links": 50,
+    "agree": 0.62,
+    "chance": 0.1708,
+    "lift": 3.63
+   },
+   "snn_all": 3.45,
+   "kgn_fixed": {
+    "links": 50,
+    "agree": 0.74,
+    "chance": 0.2331,
+    "lift": 3.17
+   },
+   "kgn_fixed_all": 3.0,
+   "kgn_dev": {
+    "links": 50,
+    "agree": 0.74,
+    "chance": 0.1935,
+    "lift": 3.83
+   },
+   "kgn_dev_all": 3.56,
+   "vote": {
+    "links": 50,
+    "agree": 0.72,
+    "chance": 0.2159,
+    "lift": 3.34
+   },
+   "vote_all": 3.09,
+   "select": {
+    "links": 50,
+    "agree": 0.74,
+    "chance": 0.1935,
+    "lift": 3.83
+   },
+   "select_all": 3.56
+  },
+  "ko-sroberta-multitask|세부 유형|B 지식비타민 · 제언형": {
+   "n_reports": 7,
+   "n_test": 2,
+   "n_clusters": 6.0,
+   "kgn_best_dev": "kgn_overlap_a0.7",
+   "selected": "snn",
+   "knn": {
+    "links": 77,
+    "agree": 0.8961,
+    "chance": 0.1976,
+    "lift": 4.54
+   },
+   "knn_all": 4.6,
+   "snn": {
+    "links": 77,
+    "agree": 0.6883,
+    "chance": 0.1275,
+    "lift": 5.4
+   },
+   "snn_all": 6.2,
+   "kgn_fixed": {
+    "links": 77,
+    "agree": 0.7532,
+    "chance": 0.1588,
+    "lift": 4.74
+   },
+   "kgn_fixed_all": 5.61,
+   "kgn_dev": {
+    "links": 77,
+    "agree": 0.7532,
+    "chance": 0.1588,
+    "lift": 4.74
+   },
+   "kgn_dev_all": 5.61,
+   "vote": {
+    "links": 77,
+    "agree": 0.8442,
+    "chance": 0.1583,
+    "lift": 5.33
+   },
+   "vote_all": 5.63,
+   "select": {
+    "links": 77,
+    "agree": 0.6883,
+    "chance": 0.1275,
+    "lift": 5.4
+   },
+   "select_all": 6.2
+  },
+  "ko-sroberta-multitask|보고서 1건|정기 시황": {
+   "n_reports": 76,
+   "n_test": 36,
+   "n_clusters": 3.7,
+   "kgn_best_dev": "kgn_overlap_a1.0",
+   "selected": "kgn_overlap_a1.0",
+   "knn": {
+    "links": 942,
+    "agree": 0.6231,
+    "chance": 0.3106,
+    "lift": 2.01
+   },
+   "knn_all": 2.08,
+   "snn": {
+    "links": 942,
+    "agree": 0.6263,
+    "chance": 0.3284,
+    "lift": 1.91
+   },
+   "snn_all": 1.94,
+   "kgn_fixed": {
+    "links": 942,
+    "agree": 0.7049,
+    "chance": 0.2958,
+    "lift": 2.38
+   },
+   "kgn_fixed_all": 2.39,
+   "kgn_dev": {
+    "links": 942,
+    "agree": 0.7038,
+    "chance": 0.2843,
+    "lift": 2.48
+   },
+   "kgn_dev_all": 2.47,
+   "vote": {
+    "links": 942,
+    "agree": 0.6423,
+    "chance": 0.3099,
+    "lift": 2.07
+   },
+   "vote_all": 2.11,
+   "select": {
+    "links": 942,
+    "agree": 0.7038,
+    "chance": 0.2843,
+    "lift": 2.48
+   },
+   "select_all": 2.47
+  },
+  "ko-sroberta-multitask|보고서 1건|이슈": {
+   "n_reports": 59,
+   "n_test": 28,
+   "n_clusters": 3.2,
+   "kgn_best_dev": "kgn_overlap_a1.0",
+   "selected": "kgn_overlap_a1.0",
+   "knn": {
+    "links": 958,
+    "agree": 0.6681,
+    "chance": 0.3498,
+    "lift": 1.91
+   },
+   "knn_all": 1.95,
+   "snn": {
+    "links": 958,
+    "agree": 0.6649,
+    "chance": 0.3639,
+    "lift": 1.83
+   },
+   "snn_all": 1.79,
+   "kgn_fixed": {
+    "links": 958,
+    "agree": 0.6733,
+    "chance": 0.3284,
+    "lift": 2.05
+   },
+   "kgn_fixed_all": 2.08,
+   "kgn_dev": {
+    "links": 958,
+    "agree": 0.6858,
+    "chance": 0.3283,
+    "lift": 2.09
+   },
+   "kgn_dev_all": 2.13,
+   "vote": {
+    "links": 958,
+    "agree": 0.6816,
+    "chance": 0.3548,
+    "lift": 1.92
+   },
+   "vote_all": 1.94,
+   "select": {
+    "links": 958,
+    "agree": 0.6858,
+    "chance": 0.3283,
+    "lift": 2.09
+   },
+   "select_all": 2.13
+  },
+  "KURE-v1|유형 전체(기존)|정기 시황": {
+   "n_reports": 76,
+   "n_test": 36,
+   "n_clusters": 19.0,
+   "kgn_best_dev": "kgn_idf_cosine_a1.0",
+   "selected": "kgn_idf_cosine_a1.0",
+   "knn": {
+    "links": 942,
+    "agree": 0.5902,
+    "chance": 0.0715,
+    "lift": 8.25
+   },
+   "knn_all": 8.33,
+   "snn": {
+    "links": 942,
+    "agree": 0.5552,
+    "chance": 0.0535,
+    "lift": 10.38
+   },
+   "snn_all": 10.45,
+   "kgn_fixed": {
+    "links": 942,
+    "agree": 0.7527,
+    "chance": 0.0606,
+    "lift": 12.42
+   },
+   "kgn_fixed_all": 11.96,
+   "kgn_dev": {
+    "links": 942,
+    "agree": 0.7017,
+    "chance": 0.0571,
+    "lift": 12.3
+   },
+   "kgn_dev_all": 12.18,
+   "vote": {
+    "links": 942,
+    "agree": 0.6146,
+    "chance": 0.0687,
+    "lift": 8.95
+   },
+   "vote_all": 8.99,
+   "select": {
+    "links": 942,
+    "agree": 0.7017,
+    "chance": 0.0571,
+    "lift": 12.3
+   },
+   "select_all": 12.18
+  },
+  "KURE-v1|유형 전체(기존)|이슈": {
+   "n_reports": 59,
+   "n_test": 28,
+   "n_clusters": 19.0,
+   "kgn_best_dev": "kgn_overlap_a0.7",
+   "selected": "snn",
+   "knn": {
+    "links": 958,
+    "agree": 0.905,
+    "chance": 0.0754,
+    "lift": 12.01
+   },
+   "knn_all": 12.11,
+   "snn": {
+    "links": 958,
+    "agree": 0.8392,
+    "chance": 0.053,
+    "lift": 15.85
+   },
+   "snn_all": 16.11,
+   "kgn_fixed": {
+    "links": 958,
+    "agree": 0.9186,
+    "chance": 0.0599,
+    "lift": 15.33
+   },
+   "kgn_fixed_all": 15.46,
+   "kgn_dev": {
+    "links": 958,
+    "agree": 0.9186,
+    "chance": 0.0599,
+    "lift": 15.33
+   },
+   "kgn_dev_all": 15.46,
+   "vote": {
+    "links": 958,
+    "agree": 0.905,
+    "chance": 0.0663,
+    "lift": 13.66
+   },
+   "vote_all": 13.62,
+   "select": {
+    "links": 958,
+    "agree": 0.8392,
+    "chance": 0.053,
+    "lift": 15.85
+   },
+   "select_all": 16.11
+  },
+  "KURE-v1|세부 유형|A1 부동산시장 리뷰(특집 포함)": {
+   "n_reports": 42,
+   "n_test": 20,
+   "n_clusters": 19.0,
+   "kgn_best_dev": "kgn_overlap_a0.5",
+   "selected": "kgn_overlap_a0.5",
+   "knn": {
+    "links": 401,
+    "agree": 0.7431,
+    "chance": 0.0808,
+    "lift": 9.2
+   },
+   "knn_all": 9.21,
+   "snn": {
+    "links": 401,
+    "agree": 0.6833,
+    "chance": 0.0587,
+    "lift": 11.64
+   },
+   "snn_all": 11.65,
+   "kgn_fixed": {
+    "links": 401,
+    "agree": 0.8504,
+    "chance": 0.0623,
+    "lift": 13.64
+   },
+   "kgn_fixed_all": 13.67,
+   "kgn_dev": {
+    "links": 401,
+    "agree": 0.8728,
+    "chance": 0.0633,
+    "lift": 13.79
+   },
+   "kgn_dev_all": 13.78,
+   "vote": {
+    "links": 401,
+    "agree": 0.7431,
+    "chance": 0.0757,
+    "lift": 9.82
+   },
+   "vote_all": 9.72,
+   "select": {
+    "links": 401,
+    "agree": 0.8728,
+    "chance": 0.0633,
+    "lift": 13.79
+   },
+   "select_all": 13.78
+  },
+  "KURE-v1|세부 유형|B 일반 · 정리형": {
+   "n_reports": 22,
+   "n_test": 15,
+   "n_clusters": 11.0,
+   "kgn_best_dev": "kgn_overlap_a1.0",
+   "selected": "snn",
+   "knn": {
+    "links": 477,
+    "agree": 0.8994,
+    "chance": 0.1076,
+    "lift": 8.36
+   },
+   "knn_all": 8.21,
+   "snn": {
+    "links": 477,
+    "agree": 0.8449,
+    "chance": 0.0887,
+    "lift": 9.52
+   },
+   "snn_all": 9.39,
+   "kgn_fixed": {
+    "links": 477,
+    "agree": 0.9413,
+    "chance": 0.1109,
+    "lift": 8.49
+   },
+   "kgn_fixed_all": 8.52,
+   "kgn_dev": {
+    "links": 477,
+    "agree": 0.9581,
+    "chance": 0.111,
+    "lift": 8.63
+   },
+   "kgn_dev_all": 8.67,
+   "vote": {
+    "links": 477,
+    "agree": 0.9245,
+    "chance": 0.1185,
+    "lift": 7.8
+   },
+   "vote_all": 7.62,
+   "select": {
+    "links": 477,
+    "agree": 0.8449,
+    "chance": 0.0887,
+    "lift": 9.52
+   },
+   "select_all": 9.39
+  },
+  "KURE-v1|세부 유형|B 일반 · 제언형": {
+   "n_reports": 29,
+   "n_test": 11,
+   "n_clusters": 17.0,
+   "kgn_best_dev": "kgn_overlap_a1.0",
+   "selected": "snn",
+   "knn": {
+    "links": 404,
+    "agree": 0.9084,
+    "chance": 0.0726,
+    "lift": 12.51
+   },
+   "knn_all": 12.73,
+   "snn": {
+    "links": 404,
+    "agree": 0.8639,
+    "chance": 0.0649,
+    "lift": 13.32
+   },
+   "snn_all": 13.65,
+   "kgn_fixed": {
+    "links": 404,
+    "agree": 0.9356,
+    "chance": 0.0735,
+    "lift": 12.72
+   },
+   "kgn_fixed_all": 12.85,
+   "kgn_dev": {
+    "links": 404,
+    "agree": 0.9381,
+    "chance": 0.0728,
+    "lift": 12.89
+   },
+   "kgn_dev_all": 12.95,
+   "vote": {
+    "links": 404,
+    "agree": 0.9035,
+    "chance": 0.074,
+    "lift": 12.2
+   },
+   "vote_all": 12.37,
+   "select": {
+    "links": 404,
+    "agree": 0.8639,
+    "chance": 0.0649,
+    "lift": 13.32
+   },
+   "select_all": 13.65
+  },
+  "KURE-v1|세부 유형|B 지식비타민 · 정리형": {
+   "n_reports": 1,
+   "n_test": 0,
+   "n_clusters": 2.0,
+   "kgn_best_dev": "kgn_adamic_adar_a0.5",
+   "selected": "kgn_adamic_adar_a0.5",
+   "knn": {
+    "links": 0,
+    "agree": null,
+    "lift": null
+   },
+   "knn_all": 1.54,
+   "snn": {
+    "links": 0,
+    "agree": null,
+    "lift": null
+   },
+   "snn_all": 1.96,
+   "kgn_fixed": {
+    "links": 0,
+    "agree": null,
+    "lift": null
+   },
+   "kgn_fixed_all": 2.24,
+   "kgn_dev": {
+    "links": 0,
+    "agree": null,
+    "lift": null
+   },
+   "kgn_dev_all": 2.41,
+   "vote": {
+    "links": 0,
+    "agree": null,
+    "lift": null
+   },
+   "vote_all": 1.54,
+   "select": {
+    "links": 0,
+    "agree": null,
+    "lift": null
+   },
+   "select_all": 2.41
+  },
+  "KURE-v1|세부 유형|A2 주택시장 리뷰(월간)": {
+   "n_reports": 31,
+   "n_test": 14,
+   "n_clusters": 14.0,
+   "kgn_best_dev": "kgn_overlap_a0.7",
+   "selected": "kgn_overlap_a0.7",
+   "knn": {
+    "links": 491,
+    "agree": 0.5479,
+    "chance": 0.081,
+    "lift": 6.77
+   },
+   "knn_all": 6.72,
+   "snn": {
+    "links": 491,
+    "agree": 0.499,
+    "chance": 0.062,
+    "lift": 8.04
+   },
+   "snn_all": 7.95,
+   "kgn_fixed": {
+    "links": 491,
+    "agree": 0.6253,
+    "chance": 0.0644,
+    "lift": 9.71
+   },
+   "kgn_fixed_all": 9.62,
+   "kgn_dev": {
+    "links": 491,
+    "agree": 0.6253,
+    "chance": 0.0644,
+    "lift": 9.71
+   },
+   "kgn_dev_all": 9.62,
+   "vote": {
+    "links": 491,
+    "agree": 0.5173,
+    "chance": 0.0702,
+    "lift": 7.37
+   },
+   "vote_all": 7.55,
+   "select": {
+    "links": 491,
+    "agree": 0.6253,
+    "chance": 0.0644,
+    "lift": 9.71
+   },
+   "select_all": 9.62
+  },
+  "KURE-v1|세부 유형|A3 상업용부동산 리뷰": {
+   "n_reports": 3,
+   "n_test": 2,
+   "n_clusters": 5.0,
+   "kgn_best_dev": "kgn_overlap_a1.0",
+   "selected": "vote",
+   "knn": {
+    "links": 50,
+    "agree": 0.76,
+    "chance": 0.2005,
+    "lift": 3.79
+   },
+   "knn_all": 3.21,
+   "snn": {
+    "links": 50,
+    "agree": 0.8,
+    "chance": 0.2346,
+    "lift": 3.41
+   },
+   "snn_all": 3.08,
+   "kgn_fixed": {
+    "links": 50,
+    "agree": 0.9,
+    "chance": 0.2025,
+    "lift": 4.45
+   },
+   "kgn_fixed_all": 3.62,
+   "kgn_dev": {
+    "links": 50,
+    "agree": 0.9,
+    "chance": 0.2011,
+    "lift": 4.48
+   },
+   "kgn_dev_all": 3.7,
+   "vote": {
+    "links": 50,
+    "agree": 0.92,
+    "chance": 0.2019,
+    "lift": 4.56
+   },
+   "vote_all": 3.85,
+   "select": {
+    "links": 50,
+    "agree": 0.92,
+    "chance": 0.2019,
+    "lift": 4.56
+   },
+   "select_all": 3.85
+  },
+  "KURE-v1|세부 유형|B 지식비타민 · 제언형": {
+   "n_reports": 7,
+   "n_test": 2,
+   "n_clusters": 8.0,
+   "kgn_best_dev": "kgn_overlap_a0.5",
+   "selected": "kgn_overlap_a0.5",
+   "knn": {
+    "links": 77,
+    "agree": 0.7922,
+    "chance": 0.1276,
+    "lift": 6.21
+   },
+   "knn_all": 6.57,
+   "snn": {
+    "links": 77,
+    "agree": 0.7532,
+    "chance": 0.1295,
+    "lift": 5.82
+   },
+   "snn_all": 6.51,
+   "kgn_fixed": {
+    "links": 77,
+    "agree": 0.7922,
+    "chance": 0.1268,
+    "lift": 6.25
+   },
+   "kgn_fixed_all": 6.82,
+   "kgn_dev": {
+    "links": 77,
+    "agree": 0.7922,
+    "chance": 0.1275,
+    "lift": 6.21
+   },
+   "kgn_dev_all": 6.85,
+   "vote": {
+    "links": 77,
+    "agree": 0.7922,
+    "chance": 0.1275,
+    "lift": 6.21
+   },
+   "vote_all": 6.78,
+   "select": {
+    "links": 77,
+    "agree": 0.7922,
+    "chance": 0.1275,
+    "lift": 6.21
+   },
+   "select_all": 6.85
+  },
+  "KURE-v1|보고서 1건|정기 시황": {
+   "n_reports": 76,
+   "n_test": 36,
+   "n_clusters": 4.0,
+   "kgn_best_dev": "kgn_overlap_a1.0",
+   "selected": "kgn_overlap_a1.0",
+   "knn": {
+    "links": 942,
+    "agree": 0.7187,
+    "chance": 0.2735,
+    "lift": 2.63
+   },
+   "knn_all": 2.59,
+   "snn": {
+    "links": 942,
+    "agree": 0.7123,
+    "chance": 0.2935,
+    "lift": 2.43
+   },
+   "snn_all": 2.37,
+   "kgn_fixed": {
+    "links": 942,
+    "agree": 0.7951,
+    "chance": 0.27,
+    "lift": 2.94
+   },
+   "kgn_fixed_all": 2.91,
+   "kgn_dev": {
+    "links": 942,
+    "agree": 0.8004,
+    "chance": 0.2685,
+    "lift": 2.98
+   },
+   "kgn_dev_all": 2.95,
+   "vote": {
+    "links": 942,
+    "agree": 0.6975,
+    "chance": 0.2679,
+    "lift": 2.6
+   },
+   "vote_all": 2.61,
+   "select": {
+    "links": 942,
+    "agree": 0.8004,
+    "chance": 0.2685,
+    "lift": 2.98
+   },
+   "select_all": 2.95
+  },
+  "KURE-v1|보고서 1건|이슈": {
+   "n_reports": 59,
+   "n_test": 28,
+   "n_clusters": 3.4,
+   "kgn_best_dev": "kgn_adamic_adar_a1.0",
+   "selected": "kgn_adamic_adar_a1.0",
+   "knn": {
+    "links": 958,
+    "agree": 0.7109,
+    "chance": 0.3223,
+    "lift": 2.21
+   },
+   "knn_all": 2.18,
+   "snn": {
+    "links": 958,
+    "agree": 0.6889,
+    "chance": 0.3392,
+    "lift": 2.03
+   },
+   "snn_all": 2.02,
+   "kgn_fixed": {
+    "links": 958,
+    "agree": 0.739,
+    "chance": 0.3314,
+    "lift": 2.23
+   },
+   "kgn_fixed_all": 2.23,
+   "kgn_dev": {
+    "links": 958,
+    "agree": 0.6994,
+    "chance": 0.3132,
+    "lift": 2.23
+   },
+   "kgn_dev_all": 2.26,
+   "vote": {
+    "links": 958,
+    "agree": 0.6785,
+    "chance": 0.3217,
+    "lift": 2.11
+   },
+   "vote_all": 2.13,
+   "select": {
+    "links": 958,
+    "agree": 0.6994,
+    "chance": 0.3132,
+    "lift": 2.23
+   },
+   "select_all": 2.26
+  }
+ },
+ "per_report_zone_stats": {
+  "정기 시황": {
+   "reports": 76,
+   "zones": 255,
+   "zones_absent": 2,
+   "zones_full": 175
+  },
+  "A1 부동산시장 리뷰(특집 포함)": {
+   "reports": 42,
+   "zones": 149,
+   "zones_absent": 2,
+   "zones_full": 85
+  },
+  "이슈": {
+   "reports": 59,
+   "zones": 173,
+   "zones_absent": 0,
+   "zones_full": 122
+  },
+  "B 일반 · 정리형": {
+   "reports": 22,
+   "zones": 61,
+   "zones_absent": 0,
+   "zones_full": 39
+  },
+  "B 일반 · 제언형": {
+   "reports": 29,
+   "zones": 88,
+   "zones_absent": 0,
+   "zones_full": 65
+  },
+  "B 지식비타민 · 정리형": {
+   "reports": 1,
+   "zones": 3,
+   "zones_absent": 0,
+   "zones_full": 2
+  },
+  "A2 주택시장 리뷰(월간)": {
+   "reports": 31,
+   "zones": 98,
+   "zones_absent": 0,
+   "zones_full": 85
+  },
+  "A3 상업용부동산 리뷰": {
+   "reports": 3,
+   "zones": 8,
+   "zones_absent": 0,
+   "zones_full": 5
+  },
+  "B 지식비타민 · 제언형": {
+   "reports": 7,
+   "zones": 21,
+   "zones_absent": 0,
+   "zones_full": 16
+  }
+ },
+ "n_dev": 71,
+ "n_test": 64
+}

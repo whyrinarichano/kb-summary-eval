@@ -1,0 +1,14 @@
+# 기존 지시문 그대로 opus 가 읽은 도표 해석을 끼워 넣은 판
+# 모듈1 ② 분리·정제 — 도표 메타데이터(글자층: 캡션+도표 안 글자)를 본문 위치에 끼워 넣은 판.  kbsum split --config examples/run_split_fig.yaml
+reports_dir: ./kb_reports
+out: ./kb_dataset/fig_opus
+ids: ["1003261", "1003003", "2000443", "2000420", "1003788", "2000513", "2000117", "2000399", "1003168", "1003340", "1003262", "2000568", "2001344", "2000526", "1003832"]
+write_individual: false
+# 사람 검수 결과 (없으면 무시). 상태가 '확인'·'수정'인 경계만 덮어쓴다
+overrides: ./kb_dataset/annotations/boundary.json
+figures: ./kb_dataset/annotations/figures.json
+figure_descriptions: ./kb_dataset/figures/described_sample30_opus_plain.json   # Claude 해석(표본 30건). 해석이 없는 도표는 글자층(캡션+도표 안 글자)으로 대신
+# 레이아웃 탐지 결과 (kbsum dla --config run_dla_layout_all.yaml). 있으면 DLA 기반 정제: 도표 안 글자 제거, 본문 글 영역 보존
+layout: ./kb_dataset/figures/layout_all_yolo.json
+layout_table_min_score: 0.65
+inline_figures: described

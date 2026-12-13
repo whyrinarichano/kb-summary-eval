@@ -4,7 +4,7 @@
 results: ./kb_eval/reviewed/results.jsonl
 labels: ./kb_dataset/all/labels.csv        # 사람이 확정한 유형(정기 시황 / 이슈)끼리 묶는다
 out: ./kb_eval/reviewed/topic
-model: sonnet
+model: opus  
 concurrency: 6
 encoders: [jhgan/ko-sroberta-multitask, nlpai-lab/KURE-v1]   # 약한 / 강한 인코더 (논문: 약할수록 KG 보정 효과가 큼)
 k: 15

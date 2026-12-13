@@ -5,6 +5,6 @@ pdf_root: ./kb_reports
 figures: ./kb_dataset/annotations/figures.json
 out: ./kb_dataset/annotations/figures_described.json
 crops_dir: ./kb_dataset/annotations/crops
-model: sonnet
+model: opus  
 concurrency: 4
 dpi: 200

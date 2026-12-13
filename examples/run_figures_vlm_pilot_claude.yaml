@@ -4,6 +4,6 @@ pdf_root: ./kb_reports
 regions: ./kb_dataset/figures/regions_pilot30.json
 out: ./kb_dataset/figures/described_claude_pilot.json
 backend: claude
-model: sonnet
+model: opus  
 concurrency: 4
 max_regions: 30   # 층화 표본: 글자층 수치 있는 영역 20 + 이미지 차트 10

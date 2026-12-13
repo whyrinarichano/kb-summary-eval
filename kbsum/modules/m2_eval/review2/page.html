@@ -1,0 +1,64 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>사람 검수 2차</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.6 -apple-system,"Apple SD Gothic Neo",sans-serif;color:#0e1630;background:#fafbfd}
+header{display:flex;gap:6px;align-items:center;padding:8px 14px;background:#fff;border-bottom:1px solid #e1e6ef;position:sticky;top:0;z-index:5;flex-wrap:wrap}
+header b{margin-right:8px}.tab{border:1px solid #e1e6ef;background:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;font:inherit}
+.tab.on{background:#2347e3;color:#fff;border-color:#2347e3}.tab small{opacity:.75;margin-left:4px}
+#wrap{display:grid;grid-template-columns:270px 1fr;height:calc(100vh - 49px)}
+#list{overflow:auto;border-right:1px solid #e1e6ef;background:#fff}
+#list .g{padding:6px 12px;font-size:12px;color:#66708c;background:#f1f4f9;position:sticky;top:0}
+#list .it{padding:6px 12px;border-bottom:1px solid #f1f4f9;cursor:pointer;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#list .it.on{background:#e9eeff}#list .it.done::before{content:"✓ ";color:#12924f}
+#main{overflow:auto;padding:16px 22px 120px}#guide{background:#e9eeff;border-radius:8px;padding:10px 14px;margin-bottom:14px}
+h2{font-size:17px;margin:0 0 10px}.blk{background:#fff;border:1px solid #e1e6ef;border-radius:8px;padding:10px 14px;margin-bottom:10px}
+.blk .l{font-size:12px;color:#66708c;margin-bottom:4px}.blk pre{margin:0;white-space:pre-wrap;font:inherit}.blk img{max-width:100%;border:1px solid #e1e6ef}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+#form{position:fixed;left:270px;right:0;bottom:0;background:#fff;border-top:1px solid #e1e6ef;padding:10px 22px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.f{display:flex;gap:5px;align-items:center}.f>span{font-size:12px;color:#66708c}
+.o{border:1px solid #e1e6ef;background:#fff;border-radius:6px;padding:4px 9px;cursor:pointer;font:inherit}.o.on{background:#2347e3;color:#fff;border-color:#2347e3}
+input[type=text]{border:1px solid #e1e6ef;border-radius:6px;padding:5px 8px;font:inherit;width:280px}
+#nav{margin-left:auto;display:flex;gap:6px}#msg{font-size:12px;color:#66708c}
+</style></head><body>
+<header><b>사람 검수 2차</b><span id="tabs"></span><span id="msg"></span></header>
+<div id="wrap"><div id="list"></div><div id="main"><div id="guide"></div><div id="item"></div></div></div>
+<div id="form"></div>
+<script>
+let T=null,name=null,idx=0;
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const need=()=>T.fields.filter(f=>f.type=="choice").map(f=>f.key);
+const isDone=it=>need().every(k=>it.answer&&it.answer[k]);
+async function tabs(){const ts=await (await fetch("/api/tasks")).json();
+  $("#tabs").innerHTML=ts.map(t=>`<button class="tab ${t.name==name?"on":""}" data-n="${t.name}">${esc(t.title)}<small>${t.done}/${t.n}</small></button>`).join("");
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>load(b.dataset.n));
+  if(!name&&ts.length)load((location.hash.slice(1)&&ts.find(t=>t.name==location.hash.slice(1))?location.hash.slice(1):ts[0].name));}
+async function load(n){name=n;location.hash=n;T=await (await fetch("/api/task/"+n)).json();
+  idx=Math.max(0,T.items.findIndex(it=>!isDone(it)));$("#guide").textContent=T.guide;list();show();tabs();}
+function list(){let g=null,h="";T.items.forEach((it,i)=>{if(it.group!=g){g=it.group;h+=`<div class="g">${esc(g)}</div>`;}
+  h+=`<div class="it ${i==idx?"on":""} ${isDone(it)?"done":""}" data-i="${i}">${esc(it.title)}</div>`;});
+  $("#list").innerHTML=h;document.querySelectorAll(".it").forEach(e=>e.onclick=()=>{idx=+e.dataset.i;list();show();});
+  const on=$("#list .on");if(on)on.scrollIntoView({block:"nearest"});}
+function blk(b){if(b.type=="image")return `<div class="blk"><div class="l">${esc(b.label)}</div><img src="${b.src}"></div>`;
+  if(b.type=="page")return `<div class="blk"><details ${b.open?"open":""}><summary class="l">${esc(b.label)}</summary><img loading="lazy" src="/page/${b.rid}/${b.page}.png"></details></div>`;
+  return `<div class="blk"><div class="l">${esc(b.label)}</div><pre>${esc(b.text)}</pre></div>`;}
+function show(){const it=T.items[idx];if(!it){$("#item").innerHTML="";return;}
+  const vis=it.blocks.filter(b=>b.type!="text"),txt=it.blocks.filter(b=>b.type=="text");
+  const body=vis.some(b=>b.type=="image"||b.open)?`<div class="cols"><div>${vis.map(blk).join("")}</div><div>${txt.map(blk).join("")}</div></div>`:it.blocks.map(blk).join("");
+  $("#item").innerHTML=`<h2>${idx+1} / ${T.items.length} · ${esc(it.group)} · ${esc(it.title)}</h2>${body}`;$("#main").scrollTop=0;
+  const a=it.answer||{};
+  $("#form").innerHTML=T.fields.map(f=>f.type=="choice"
+    ?`<div class="f"><span>${esc(f.label)}</span>${f.options.map(o=>`<button class="o ${a[f.key]==o?"on":""}" data-k="${f.key}" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`
+    :`<div class="f"><span>${esc(f.label)}</span><input type="text" data-k="${f.key}" value="${esc(a[f.key]||"").replace(/"/g,"&quot;")}"></div>`).join("")
+    +`<div id="nav"><button class="o" id="prev">이전</button><button class="o" id="next">다음 (Enter)</button></div>`;
+  document.querySelectorAll("#form .o[data-k]").forEach(b=>b.onclick=()=>{set(b.dataset.k,b.dataset.v);});
+  document.querySelectorAll("#form input").forEach(i=>i.onchange=()=>set(i.dataset.k,i.value,true));
+  $("#prev").onclick=()=>go(-1);$("#next").onclick=()=>go(1);}
+async function set(k,v,quiet){const it=T.items[idx];it.answer={...(it.answer||{}),[k]:v};delete it.answer.updated_at;
+  const r=await fetch("/api/answer/"+name,{method:"POST",body:JSON.stringify({id:it.id,answer:it.answer})});
+  $("#msg").textContent=r.ok?"저장됨 "+new Date().toLocaleTimeString():"저장 실패";
+  if(!quiet){const y=$("#main").scrollTop;show();$("#main").scrollTop=y;}list();tabs();}
+function go(d){idx=Math.min(T.items.length-1,Math.max(0,idx+d));list();show();}
+document.addEventListener("keydown",e=>{if(e.target.tagName=="INPUT"){if(e.key=="Enter"){e.target.blur();go(1);}return;}
+  if(e.key=="Enter"||e.key=="ArrowRight")go(1);if(e.key=="ArrowLeft")go(-1);
+  const f=T&&T.fields.find(f=>f.type=="choice"),n=+e.key;if(f&&n>=1&&n<=f.options.length)set(f.key,f.options[n-1]);});
+tabs();
+</script></body></html>

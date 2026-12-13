@@ -26,7 +26,7 @@ from kbsum.modules.m1_dataset.figures.describe import PROMPT_VERSION, SCHEMA, SY
 
 log = get_logger("m1.vlm")
 KEYS = {"dataset", "pdf_root", "regions", "out", "crops_dir", "backend", "base_url", "model", "api_key_env",
-        "concurrency", "dpi", "ids", "max_regions", "timeout_s"}
+        "concurrency", "dpi", "ids", "max_regions", "timeout_s", "detail", "kinds"}
 
 
 def user_prompt(reg: dict) -> str:
@@ -125,7 +125,7 @@ async def _run(jobs, vlm, conc: int):
 
 def run_vlm(dataset: Path, pdf_root: Path, regions: Path, out: Path, crops_dir: Path, backend: str, base_url: Optional[str],
             model: str, api_key: Optional[str], conc: int, dpi: int, ids: Optional[list[str]], max_regions: Optional[int],
-            timeout_s: float) -> int:
+            timeout_s: float, dense: bool = False, kinds: Optional[list[str]] = None) -> int:
     import time
     recs = {r["report_id"]: r for r in json.loads(dataset.read_text(encoding="utf-8"))}
     regs = json.loads(regions.read_text(encoding="utf-8"))
@@ -134,6 +134,8 @@ def run_vlm(dataset: Path, pdf_root: Path, regions: Path, out: Path, crops_dir: 
         if ids and rid not in ids:
             continue
         for g in rs:
+            if kinds and g["kind"] not in kinds:
+                continue
             jobs.append((g, crop_region(pdf_root / recs[rid]["pdf_path"], g, crops_dir, dpi)))
     if max_regions:
         jobs = jobs[:max_regions]
@@ -147,7 +149,7 @@ def run_vlm(dataset: Path, pdf_root: Path, regions: Path, out: Path, crops_dir: 
         from kbsum.modules.m1_dataset.figures.describe import _run as claude_run
         from kbsum.modules.m2_eval.llm import ClaudeCLI
         boxes = [({**g, "fig_id": g["region_id"], "type": g["kind"], "label": g.get("caption", "")}, img) for g, img in jobs]
-        res, fails = asyncio.run(claude_run(boxes, ClaudeCLI(model=model, cache_dir=crops_dir / "cache", read_dir=crops_dir), conc))
+        res, fails = asyncio.run(claude_run(boxes, ClaudeCLI(model=model, cache_dir=crops_dir / "cache", read_dir=crops_dir, timeout_s=int(timeout_s)), conc, dense))
     else:
         raise ConfigError("backend 는 openai 또는 claude")
     el = time.time() - t0
@@ -175,4 +177,4 @@ def vlm_from_config(path: Path) -> int:
                    d.get("backend", "openai"), d.get("base_url") or os.getenv("VLM_BASE_URL"),
                    d.get("model", "Qwen/Qwen2.5-VL-7B-Instruct"), os.getenv(d.get("api_key_env", "VLM_API_KEY")),
                    int(d.get("concurrency", 16)), int(d.get("dpi", 200)), None if ids in (None, "all") else [str(x) for x in ids],
-                   d.get("max_regions"), float(d.get("timeout_s", 180)))
+                   d.get("max_regions"), float(d.get("timeout_s", 180)), d.get("detail") == "dense", d.get("kinds"))

@@ -5,5 +5,5 @@ pdf_root: ./kb_reports
 regions: ./kb_dataset/figures/regions_sample30.json
 out: ./kb_dataset/figures/described_sample30.json
 backend: claude
-model: sonnet
+model: opus  
 concurrency: 5

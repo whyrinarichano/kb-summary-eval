@@ -18,8 +18,8 @@
   },
   "summary_type": {
     "periodic_brief": 124,
-    "issue_digest": 41,
-    "issue_insight": 148
+    "issue_digest": 40,
+    "issue_insight": 149
   },
   "summary_type_by_era": {
     "periodic_brief": {
@@ -30,33 +30,33 @@
     },
     "issue_digest": {
       "2015-2018": 8,
-      "2019-2022": 12,
-      "2023-2024": 18,
-      "2025-2026": 3
+      "2019-2022": 13,
+      "2023-2024": 17,
+      "2025-2026": 2
     },
     "issue_insight": {
       "2015-2018": 5,
-      "2019-2022": 23,
-      "2023-2024": 77,
-      "2025-2026": 43
+      "2019-2022": 22,
+      "2023-2024": 78,
+      "2025-2026": 44
     }
   },
   "relation_type": {
     "periodic_brief": {
-      "abstractive": 51,
-      "mixed": 64,
-      "extractive": 8,
+      "abstractive": 52,
+      "mixed": 62,
+      "extractive": 9,
       "unmeasured": 1
     },
     "issue_digest": {
-      "mixed": 11,
-      "abstractive": 14,
-      "extractive": 11,
+      "mixed": 12,
+      "abstractive": 13,
+      "extractive": 10,
       "unmeasured": 5
     },
     "issue_insight": {
-      "abstractive": 50,
-      "mixed": 41,
+      "abstractive": 47,
+      "mixed": 45,
       "extractive": 50,
       "unmeasured": 7
     }
@@ -67,24 +67,24 @@
       "bullet": 18
     },
     "issue_digest": {
-      "bullet": 36,
+      "bullet": 29,
       "prose": 1,
-      "labeled": 4
+      "labeled": 10
     },
     "issue_insight": {
-      "labeled": 21,
-      "bullet": 126,
+      "labeled": 28,
+      "bullet": 120,
       "prose": 1
     }
   },
   "median": {
     "periodic_brief": {
-      "summary_chars": 838.0,
+      "summary_chars": 844.0,
       "summary_pages": 1.0,
-      "compression_ratio": 0.152,
+      "compression_ratio": 0.167,
       "n_top_items": 5.0,
       "label_ratio": 1.0,
-      "num_per_100c": 4.43,
+      "num_per_100c": 4.565,
       "impl_in_tail": 0.0,
       "forecast_terms": 4.0,
       "section_align_ratio": 0.4,
@@ -92,43 +92,43 @@
       "noun_end_ratio": 0.667
     },
     "issue_digest": {
-      "summary_chars": 742,
-      "summary_pages": 1,
-      "compression_ratio": 0.132,
-      "n_top_items": 8,
+      "summary_chars": 775.0,
+      "summary_pages": 1.0,
+      "compression_ratio": 0.14,
+      "n_top_items": 4.0,
       "label_ratio": 0.0,
-      "num_per_100c": 1.1,
-      "impl_in_tail": 0,
-      "forecast_terms": 3,
-      "section_align_ratio": 0.083,
-      "extractive_ratio": 0.284,
-      "noun_end_ratio": 0.389
+      "num_per_100c": 1.525,
+      "impl_in_tail": 0.0,
+      "forecast_terms": 3.5,
+      "section_align_ratio": 0.191,
+      "extractive_ratio": 0.289,
+      "noun_end_ratio": 0.423
     },
     "issue_insight": {
-      "summary_chars": 969.5,
-      "summary_pages": 1.0,
-      "compression_ratio": 0.127,
-      "n_top_items": 9.0,
+      "summary_chars": 971,
+      "summary_pages": 1,
+      "compression_ratio": 0.134,
+      "n_top_items": 7,
       "label_ratio": 0.0,
-      "num_per_100c": 0.62,
-      "impl_in_tail": 3.0,
-      "forecast_terms": 2.0,
-      "section_align_ratio": 0.0,
-      "extractive_ratio": 0.351,
-      "noun_end_ratio": 0.343
+      "num_per_100c": 0.6,
+      "impl_in_tail": 3,
+      "forecast_terms": 2,
+      "section_align_ratio": 0.059,
+      "extractive_ratio": 0.364,
+      "noun_end_ratio": 0.353
     }
   },
   "median_all": {
-    "summary_chars": 897,
+    "summary_chars": 900,
     "summary_pages": 1,
-    "compression_ratio": 0.128,
-    "n_top_items": 6,
-    "label_ratio": 0.143,
-    "num_per_100c": 1.88,
+    "compression_ratio": 0.137,
+    "n_top_items": 5,
+    "label_ratio": 0.3,
+    "num_per_100c": 1.98,
     "impl_in_tail": 1,
     "forecast_terms": 3,
-    "section_align_ratio": 0.077,
-    "extractive_ratio": 0.293,
-    "noun_end_ratio": 0.476
+    "section_align_ratio": 0.143,
+    "extractive_ratio": 0.306,
+    "noun_end_ratio": 0.5
   }
 }

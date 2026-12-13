@@ -4,12 +4,14 @@
 
 **kbsum**: KB금융지주 경영연구소 연구보고서의 요약 품질을 평가하는 3단 모듈 도구
 
-| 모듈 | 명령 | 상태 |
+| 모듈 | 내용 | 문서 |
 |---|---|---|
-| 모듈1 데이터 구축 | `kbsum crawl` | 수집 구현 완료, 419건 수집 |
-| | `kbsum split` | 요약/본문 분리·정제 v0.1, 개발 10건 + 검증 30건 |
-| 모듈2 평가 | `kbsum eval` | 예정 |
-| 모듈3 결과 리포트 | `kbsum report` | 예정 |
+| 모듈 1 정제 | 수집, 요약·본문 분리, 도표 영역 탐지와 해석, 유형 분류 | [kbsum/modules/m1_dataset/README.md](kbsum/modules/m1_dataset/README.md) |
+| 모듈 2 평가 | 정합성, 커버리지, 위치 쏠림, 주제 구역(KG-Neighbor), 핵심 질문 | [kbsum/modules/m2_eval/README.md](kbsum/modules/m2_eval/README.md) |
+| 모듈 3 개선 | 요약 에이전트 루프, 그룹별 에이전트, 균등성 조절 | [kbsum/modules/m2_eval/salience/README.md](kbsum/modules/m2_eval/salience/README.md) |
+| 사람 검수 화면 | 경계, 도표 상자, 유형, 판정 검증, 그래프 해석 등 | [kbsum/modules/m1_dataset/review/README.md](kbsum/modules/m1_dataset/review/README.md) |
+
+설정 파일(`examples/run_*.yaml`)의 모델은 `opus`입니다.
 
 ## 2. 목적
 

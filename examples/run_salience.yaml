@@ -5,8 +5,8 @@ profile: ./kb_dataset/all/profile.csv
 out: ./kb_eval/salience
 summarizer: opus          # 길이 제한 요약, 직접 평정
 question_model: opus      # 질문 생성 (논문: GPT-4o)
-qa_model: sonnet          # 질의응답, 주장 분해 (논문: Llama 3.1 8B)
-nli_model: haiku          # 주장 함의 판정 (논문: MiniCheck)
+qa_model: opus            # 질의응답, 주장 분해 (논문: Llama 3.1 8B)
+nli_model: opus           # 주장 함의 판정 (논문: MiniCheck)
 encoder: nlpai-lab/KURE-v1
 device: mps
 min_cluster_size: 4
