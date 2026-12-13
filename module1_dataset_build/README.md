@@ -42,6 +42,6 @@ kbsum profile --config module1_dataset_build/configs/run_profile_all.yaml
 
 ## 유의
 
-- PDF와 본문 전문은 저장소에 없습니다. ①부터 실행하면 다시 받습니다.
+- 원문 PDF는 저장소에 없습니다. ①부터 실행하면 다시 받습니다. 정제 데이터셋 전체판은 `data_kb_reports/kb_dataset/all/dataset.json`에 있어 ①~②를 건너뛰고 평가부터 실행할 수 있습니다.
 - 사람 검수 결과(경계, 도표 상자)는 본문 일부가 들어 있어 저장소에 없습니다.
 - 도표 탐지는 GPU 서버에서 실행합니다. `remote/gpu_dla.sh`, `remote/colab_dla_all.ipynb`. 경로를 새 폴더 구성에 맞춰 고쳤으나 서버에서 다시 실행해 보지는 않았습니다.

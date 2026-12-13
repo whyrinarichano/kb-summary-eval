@@ -42,6 +42,7 @@ kbsum/
 |---|---|
 | 수집한 보고서 목록 (제목, 분야, 발간일, 첨부 파일) | `data_kb_reports/kb_reports/reports.jsonl` |
 | 받은 PDF의 MD5 (같은 파일인지 확인) | `data_kb_reports/kb_reports/manifest.json` |
+| 정제 데이터셋 418건 (요약 글, 본문 글, 쪽 범위) | `data_kb_reports/kb_dataset/all/dataset.json` |
 | 정제 결과 요약 (건수, 요약 유무, 경계 방식) | `data_kb_reports/kb_dataset/all/stats.json` |
 | 보고서별 요약 특징 29개와 유형 | `data_kb_reports/kb_dataset/all/profile.csv` |
 | 보고서별 요약·본문 쪽 범위 | `data_kb_reports/kb_dataset/all/review.csv` |
@@ -57,7 +58,7 @@ python -c "import json;d=json.load(open('data_kb_reports/kb_dataset/all/stats.js
 python -c "import csv,collections;print(collections.Counter(r['summary_type'] for r in csv.DictReader(open('data_kb_reports/kb_dataset/all/profile.csv',encoding='utf-8-sig'))))"
 ```
 
-**원문과 본문 전문은 저장소에 없습니다.** KB 경영연구소의 저작권 정책(무단 복제·배포 금지)에 따라 PDF, 본문 전문이 든 `dataset.json`, 본문에서 나온 판정 캐시는 올리지 않았습니다. 3장의 순서로 다시 만들 수 있고, 받은 PDF가 같은 파일인지는 `manifest.json`의 MD5로 확인합니다.
+**정제 데이터셋은 `data_kb_reports/kb_dataset/all/dataset.json`에 있습니다** (418건, 요약 글과 본문 글, 쪽 범위, 품질 표시). 원문 PDF와 본문에서 나온 판정 캐시는 올리지 않았습니다. PDF는 3장의 순서로 다시 받을 수 있고, 같은 파일인지는 `manifest.json`의 MD5로 확인합니다.
 
 ## 3. 재실행 방법
 
@@ -177,6 +178,6 @@ python -m kbsum.modules.m2_eval.salience.profile_agents --config module4_loop_en
 
 ## 5. 원문 데이터 취급
 
-- KB 경영연구소 원문 PDF와 본문 전문은 저장소에 올리지 않습니다. `.gitignore`에서 막고 있습니다.
+- KB 경영연구소 원문 PDF는 저장소에 올리지 않습니다. 정제 데이터셋(`dataset.json`)의 요약과 본문은 KB 경영연구소의 저작물이며, 본 과제의 평가 목적으로만 실었습니다.
 - 작성자별 점수는 올리지 않습니다.
 - 수집은 요청 간격을 두고, 접근 거부가 반복되면 멈추며 우회하지 않습니다.

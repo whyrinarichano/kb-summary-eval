@@ -11,7 +11,7 @@ KB 경영연구소 누리집의 연구보고서 게시판(2015-01 ~ 2026-11 발�
 | `kb_reports/manifest.json` | 받은 PDF의 경로, 크기, MD5 | 있음 |
 | `kb_reports/crawl.log` | 수집 로그 | 있음 |
 | `kb_reports/pdf/` | 원문 PDF | 없음 (저작권) |
-| `kb_dataset/all/dataset.json` | 정제 데이터셋 418건 (요약 글, 본문 글, 도표, 쪽 범위) | 없음 (본문 전문) |
+| `kb_dataset/all/dataset.json` | 정제 데이터셋 418건 (요약 글, 본문 글, 도표, 쪽 범위) | 있음 |
 | `kb_dataset/all/stats.json` | 정제 결과 집계 | 있음 |
 | `kb_dataset/all/profile.csv` | 요약 있는 313건의 요약 특징 29개와 유형 | 있음 |
 | `kb_dataset/all/review.csv` | 보고서별 요약·본문 쪽 범위, 글자 수, 품질 표시 | 있음 |
@@ -33,7 +33,7 @@ KB 경영연구소 누리집의 연구보고서 게시판(2015-01 ~ 2026-11 발�
 
 ## dataset.json의 구조
 
-`dataset.json`은 보고서 1건이 한 레코드입니다. 저장소에는 없고 모듈 1을 실행하면 만들어집니다.
+`dataset.json`은 보고서 1건이 한 레코드입니다. 요약과 본문은 KB 경영연구소의 저작물이며 본 과제의 평가 목적으로만 실었습니다.
 
 | 묶음 | 주요 컬럼 |
 |---|---|
@@ -50,6 +50,7 @@ KB 경영연구소 누리집의 연구보고서 게시판(2015-01 ~ 2026-11 발�
 ```bash
 python -c "import json;print(sum(1 for _ in open('data_kb_reports/kb_reports/reports.jsonl')))"          # 수집 건수
 python -c "import json;print(json.load(open('data_kb_reports/kb_dataset/all/stats.json')))"              # 정제 집계
+python -c "import json;d=json.load(open('data_kb_reports/kb_dataset/all/dataset.json'));r=next(x for x in d if x['has_summary']);print(len(d), r['title']);print(r['summary_text'][:300])"   # 데이터셋 1건
 python -c "import csv;r=list(csv.DictReader(open('data_kb_reports/kb_dataset/all/profile.csv',encoding='utf-8-sig')));print(len(r), r[0]['title'], r[0]['summary_type'])"
 ```
 
