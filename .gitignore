@@ -76,3 +76,9 @@ examples/kb_eval/salience*/*
 !examples/kb_eval/salience/salience.md
 !examples/kb_eval/salience/salience.json
 !examples/kb_eval/salience/salience_map.png
+
+!examples/kb_eval/salience/extra.md
+!examples/kb_eval/salience/extra.json
+!examples/kb_eval/salience_agent/agent_loop.json
+# 세부 유형 분석 결과에는 작성자별 점수가 있어 올리지 않는다
+examples/kb_eval/type_analysis/
