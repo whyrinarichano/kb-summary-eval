@@ -24,6 +24,9 @@ gpu = ["doclayout-yolo", "huggingface_hub", "pillow"]
 # kg-neighbor 는 셀렉트스타 공식 구현: pip install -e <github.com/selectstar-ai/KG_Neighbor 를 받은 폴더>
 topic = ["scipy", "scikit-learn", "umap-learn", "sentence-transformers", "matplotlib", "networkx"]
 
+# 모듈4 GEPA 지시문 개선 (공식 패키지)
+loop = ["gepa", "scipy", "numpy", "dspy", "optuna", "openai", "tiktoken", "python-dotenv"]
+
 [project.scripts]
 kbsum = "kbsum.cli:main"
 

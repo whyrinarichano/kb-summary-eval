@@ -1,0 +1,21 @@
+# 루프 엔지니어링 세 방법 비교 (정기 시황, 부동산시장 리뷰). 모든 호출 opus.
+#   pip install -e ".[loop]"; bash module4_loop_engineering/ACE/setup_ace.sh
+#   python -m kbsum.modules.m2_eval.salience.loop3 --config module4_loop_engineering/configs/run_loop3.yaml --stage prep,base,ace,gepa,mipro,final,extra,report
+dataset: ../../data_kb_reports/kb_dataset/all/dataset.json
+salience: ../../module2_evaluation/results/salience
+sets: ../results/profile_agents/sets.json
+claims_from: ../results/gepa_author/A1/claims.json     # 문서별 정답 사실. gepa_author 의 준비 단계에서 만든다 (저장소에는 올리지 않음)
+out: ../results/loop3/_work                           # 요약문과 판정이 들어가므로 저장소에 올리지 않는다
+group: A1
+model: opus
+concurrency: 3
+timeout_s: 900
+train: ["2000161", "2000176", "1003037"]     # 개선용 (피드백, 예시)
+val: ["2000173", "2000105"]                   # 후보 선택용
+test: ["1003243"]                             # 개선 단계에서 보지 않음
+test_extra: ["1003649", "1003807", "2000411"] # 추가 시험 문서 (2018-04 옛 형식, 2019-06 새 형식 초기, 2023-06 최근)
+show_train: "2000161"
+gepa_metric_calls: 24
+mipro: {num_candidates: 3, num_trials: 5, max_bootstrapped_demos: 1, max_labeled_demos: 2}
+ace: {epochs: 2, reflector_rounds: 1, token_budget: 4000}
+ace_src: ../../third_party/ace
