@@ -123,3 +123,5 @@ module4_loop_engineering/results/profile_agents_large/*
 remote_inputs_*.zip
 remote_results_*.zip
 data_kb_reports/kb_dataset/fig_all_*/
+third_party/
+module4_loop_engineering/results/loop3/_work/

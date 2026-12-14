@@ -1,0 +1,102 @@
+--- a/ace/prompts/generator.py
++++ b/ace/prompts/generator.py
+@@ -8,13 +8,11 @@
+ **Instructions:**
+ - Read the playbook carefully and apply relevant strategies, formulas, and insights
+ - Pay attention to common mistakes listed in the playbook and avoid them
+-- Show your reasoning step-by-step
+ - Be concise but thorough in your analysis
+ - If the playbook contains relevant code snippets or formulas, use them appropriately
+ - Double-check your calculations and logic before providing the final answer
+ 
+ Your output should be a json object, which contains the following fields:
+-- reasoning: your chain of thought / reasoning / thinking process, detailed analysis and calculations
+ - bullet_ids: each line in the playbook has a bullet_id. all bulletpoints in the playbook that's relevant, helpful for you to answer this question, you should include their bullet_id in this list
+ - final_answer: your concise final answer
+ 
+@@ -33,7 +31,6 @@
+ 
+ **Answer in this exact JSON format:**
+ {{
+-  "reasoning": "[Your chain of thought / reasoning / thinking process, detailed analysis and calculations]",  
+   "bullet_ids": ["calc-00001", "fin-00002"],  
+   "final_answer": "[Your concise final answer here]"
+ }}
+--- a/ace/prompts/reflector.py
++++ b/ace/prompts/reflector.py
+@@ -16,7 +16,6 @@
+ - You need to analyze these bulletpoints, and give the tag for each bulletpoint, tag can be ['helpful', 'harmful', 'neutral'] (for the generator to generate the correct answer)
+ 
+ Your output should be a json object, which contains the following fields
+-  - reasoning: your chain of thought / reasoning / thinking process, detailed analysis and calculations
+   - error_identification: what specifically went wrong in the reasoning?
+   - root_cause_analysis: why did this error occur? What concept was misunderstood?
+   - correct_approach: what should the model have done instead?
+@@ -46,7 +45,6 @@
+ 
+ **Answer in this exact JSON format:**
+ {{
+-  "reasoning": "[Your chain of thought / reasoning / thinking process, detailed analysis and calculations]",
+   "error_identification": "[What specifically went wrong in the reasoning?]",
+   "root_cause_analysis": "[Why did this error occur? What concept was misunderstood?]",
+   "correct_approach": "[What should the model have done instead?]",
+@@ -73,7 +71,6 @@
+ - You need to analyze these bulletpoints, and give the tag for each bulletpoint, tag can be ['helpful', 'harmful', 'neutral'] (for the generator to generate the correct answer)
+ 
+ Your output should be a json object, which contains the following fields
+-  - reasoning: your chain of thought / reasoning / thinking process, detailed analysis and calculations
+   - error_identification: what specifically went wrong in the reasoning?
+   - root_cause_analysis: why did this error occur? What concept was misunderstood?
+   - correct_approach: what should the model have done instead?
+@@ -100,7 +97,6 @@
+ 
+ **Answer in this exact JSON format:**
+ {{
+-  "reasoning": "[Your chain of thought / reasoning / thinking process, detailed analysis and calculations]",
+   "error_identification": "[What specifically went wrong in the reasoning?]",
+   "root_cause_analysis": "[Why did this error occur? What concept was misunderstood?]",
+   "correct_approach": "[What should the model have done instead?]",
+--- a/ace/prompts/curator.py
++++ b/ace/prompts/curator.py
+@@ -40,7 +40,6 @@
+ 
+ **Your Task:**
+ Output ONLY a valid JSON object with these exact fields:
+-- reasoning: your chain of thought / reasoning / thinking process, detailed analysis and calculations
+ - operations: a list of operations to be performed on the playbook
+   - type: the type of operation to be performed
+   - section: the section to add the bullet to
+@@ -53,7 +52,6 @@
+ 
+ **RESPONSE FORMAT - Output ONLY this JSON structure (no markdown, no code blocks):**
+ {{
+-  "reasoning": "[Your chain of thought / reasoning / thinking process, detailed analysis and calculations here]",
+   "operations": [
+     {{
+       "type": "ADD", 
+@@ -103,7 +101,6 @@
+ 
+ **Your Task:**
+ Output ONLY a valid JSON object with these exact fields:
+-- reasoning: your chain of thought / reasoning / thinking process, detailed analysis and calculations
+ - operations: a list of operations to be performed on the playbook
+   - type: the type of operation to be performed
+   - section: the section to add the bullet to
+@@ -116,7 +113,6 @@
+ 
+ **RESPONSE FORMAT - Output ONLY this JSON structure (no markdown, no code blocks):**
+ {{
+-  "reasoning": "[Your chain of thought / reasoning / thinking process, detailed analysis and calculations here]",
+   "operations": [
+     {{
+       "type": "ADD", 
+--- a/ace/core/curator.py
++++ b/ace/core/curator.py
+@@ -365,6 +365,7 @@
+             raise ValueError("Failed to extract valid JSON from curator response")
+         
+         # Validate required fields
++        operations_info.setdefault("reasoning", "")      # 추론 출력 항목을 프롬프트에서 뺐으므로 빈 값으로 채운다
+         if "reasoning" not in operations_info:
+             raise ValueError("JSON missing required 'reasoning' field")
+         

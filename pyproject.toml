@@ -25,7 +25,7 @@ gpu = ["doclayout-yolo", "huggingface_hub", "pillow"]
 topic = ["scipy", "scikit-learn", "umap-learn", "sentence-transformers", "matplotlib", "networkx"]
 
 # 모듈4 GEPA 지시문 개선 (공식 패키지)
-loop = ["gepa", "scipy", "numpy"]
+loop = ["gepa", "scipy", "numpy", "dspy", "optuna", "openai", "tiktoken", "python-dotenv"]
 
 [project.scripts]
 kbsum = "kbsum.cli:main"

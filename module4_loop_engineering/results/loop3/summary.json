@@ -1,0 +1,49 @@
+{
+ "date": "2026-12-14",
+ "group": "정기 시황 (부동산시장 리뷰)",
+ "n_train": 3,
+ "n_val": 2,
+ "n_test": 4,
+ "n_test_old_format": 2,
+ "n_test_new_format": 2,
+ "model": "Claude Opus",
+ "conditions": {
+  "처음 지시문": {
+   "train_mean": 0.548,
+   "test_mean": 0.575,
+   "test_old_format_mean": 0.522,
+   "test_new_format_mean": 0.629,
+   "test_closeness_mean": 0.776,
+   "test_style_dist_mean": 0.625,
+   "test_over_length": 0
+  },
+  "GEPA": {
+   "train_mean": 0.833,
+   "test_mean": 0.786,
+   "test_old_format_mean": 0.766,
+   "test_new_format_mean": 0.807,
+   "test_closeness_mean": 0.848,
+   "test_style_dist_mean": 0.276,
+   "test_over_length": 3
+  },
+  "MIPROv2": {
+   "train_mean": 0.734,
+   "test_mean": 0.8,
+   "test_old_format_mean": 0.785,
+   "test_new_format_mean": 0.815,
+   "test_closeness_mean": 0.796,
+   "test_style_dist_mean": 0.197,
+   "test_over_length": 3
+  },
+  "ACE": {
+   "train_mean": 0.935,
+   "test_mean": 0.851,
+   "test_old_format_mean": 0.853,
+   "test_new_format_mean": 0.85,
+   "test_closeness_mean": 0.858,
+   "test_style_dist_mean": 0.147,
+   "test_over_length": 3
+  }
+ },
+ "note": "문서별 요약문, 판정, 지시문, 메모장은 KB 보고서의 내용을 담고 있어 올리지 않는다. 시험 4건으로는 통계 판정을 할 수 없다."
+}
