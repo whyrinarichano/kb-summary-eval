@@ -1,49 +1,246 @@
 {
  "date": "2026-12-14",
- "group": "정기 시황 (부동산시장 리뷰)",
- "n_train": 3,
- "n_val": 2,
- "n_test": 4,
- "n_test_old_format": 2,
- "n_test_new_format": 2,
  "model": "Claude Opus",
- "conditions": {
-  "처음 지시문": {
-   "train_mean": 0.548,
-   "test_mean": 0.575,
-   "test_old_format_mean": 0.522,
-   "test_new_format_mean": 0.629,
-   "test_closeness_mean": 0.776,
-   "test_style_dist_mean": 0.625,
-   "test_over_length": 0
+ "score": "(0.5 × 질문별 일치도 + 0.5 × 형식 일치도) × 길이 벌점",
+ "test": "같은 문서끼리 짝지은 Wilcoxon 부호순위 검정(양측), 신뢰구간은 문서 단위 재추출 5,000회",
+ "정기 시황": {
+  "group": "부동산시장 리뷰",
+  "n_train": 3,
+  "n_val": 2,
+  "n_test": 29,
+  "length_limit_words": 270,
+  "n_questions": 11,
+  "conditions": {
+   "처음 지시문": {
+    "train_mean": 0.548,
+    "test_mean": 0.571,
+    "test_min": 0.431,
+    "test_max": 0.692,
+    "test_closeness_mean": 0.755,
+    "test_style_dist_mean": 0.613,
+    "test_over_length": 0
+   },
+   "GEPA": {
+    "train_mean": 0.833,
+    "test_mean": 0.781,
+    "test_min": 0.645,
+    "test_max": 0.875,
+    "test_closeness_mean": 0.827,
+    "test_style_dist_mean": 0.265,
+    "test_over_length": 7
+   },
+   "MIPROv2": {
+    "train_mean": 0.734,
+    "test_mean": 0.782,
+    "test_min": 0.621,
+    "test_max": 0.872,
+    "test_closeness_mean": 0.768,
+    "test_style_dist_mean": 0.2,
+    "test_over_length": 22
+   },
+   "ACE": {
+    "train_mean": 0.935,
+    "test_mean": 0.866,
+    "test_min": 0.688,
+    "test_max": 0.932,
+    "test_closeness_mean": 0.869,
+    "test_style_dist_mean": 0.135,
+    "test_over_length": 14
+   }
   },
-  "GEPA": {
-   "train_mean": 0.833,
-   "test_mean": 0.786,
-   "test_old_format_mean": 0.766,
-   "test_new_format_mean": 0.807,
-   "test_closeness_mean": 0.848,
-   "test_style_dist_mean": 0.276,
-   "test_over_length": 3
+  "by_period": {
+   "2015~2018": {
+    "n": 15,
+    "처음 지시문": 0.554,
+    "GEPA": 0.752,
+    "MIPROv2": 0.787,
+    "ACE": 0.869
+   },
+   "2019~2023": {
+    "n": 13,
+    "처음 지시문": 0.581,
+    "GEPA": 0.823,
+    "MIPROv2": 0.78,
+    "ACE": 0.864
+   },
+   "2025": {
+    "n": 1,
+    "처음 지시문": 0.692,
+    "GEPA": 0.664,
+    "MIPROv2": 0.746,
+    "ACE": 0.847
+   }
   },
-  "MIPROv2": {
-   "train_mean": 0.734,
-   "test_mean": 0.8,
-   "test_old_format_mean": 0.785,
-   "test_new_format_mean": 0.815,
-   "test_closeness_mean": 0.796,
-   "test_style_dist_mean": 0.197,
-   "test_over_length": 3
-  },
-  "ACE": {
-   "train_mean": 0.935,
-   "test_mean": 0.851,
-   "test_old_format_mean": 0.853,
-   "test_new_format_mean": 0.85,
-   "test_closeness_mean": 0.858,
-   "test_style_dist_mean": 0.147,
-   "test_over_length": 3
+  "comparisons": {
+   "GEPA − 처음 지시문": {
+    "mean_diff": 0.21,
+    "ci95": [
+     0.178,
+     0.24
+    ],
+    "n_higher": 28,
+    "n": 29,
+    "p_wilcoxon": 0.0
+   },
+   "MIPROv2 − 처음 지시문": {
+    "mean_diff": 0.211,
+    "ci95": [
+     0.189,
+     0.234
+    ],
+    "n_higher": 29,
+    "n": 29,
+    "p_wilcoxon": 0.0
+   },
+   "ACE − 처음 지시문": {
+    "mean_diff": 0.295,
+    "ci95": [
+     0.268,
+     0.321
+    ],
+    "n_higher": 29,
+    "n": 29,
+    "p_wilcoxon": 0.0
+   },
+   "ACE − GEPA": {
+    "mean_diff": 0.085,
+    "ci95": [
+     0.062,
+     0.11
+    ],
+    "n_higher": 28,
+    "n": 29,
+    "p_wilcoxon": 0.0
+   },
+   "ACE − MIPROv2": {
+    "mean_diff": 0.084,
+    "ci95": [
+     0.062,
+     0.106
+    ],
+    "n_higher": 28,
+    "n": 29,
+    "p_wilcoxon": 0.0
+   },
+   "MIPROv2 − GEPA": {
+    "mean_diff": 0.002,
+    "ci95": [
+     -0.031,
+     0.032
+    ],
+    "n_higher": 18,
+    "n": 29,
+    "p_wilcoxon": 0.5504
+   }
   }
  },
- "note": "문서별 요약문, 판정, 지시문, 메모장은 KB 보고서의 내용을 담고 있어 올리지 않는다. 시험 4건으로는 통계 판정을 할 수 없다."
+ "이슈 보고서": {
+  "group": "이슈 정리형과 제언형을 합친 유형",
+  "n_train": 3,
+  "n_val": 2,
+  "n_test": 14,
+  "length_limit_words": 300,
+  "n_questions": 16,
+  "conditions": {
+   "처음 지시문": {
+    "train_mean": 0.717,
+    "test_mean": 0.712,
+    "test_min": 0.632,
+    "test_max": 0.812,
+    "test_closeness_mean": 0.821,
+    "test_style_dist_mean": 0.396,
+    "test_over_length": 1
+   },
+   "GEPA": {
+    "train_mean": 0.801,
+    "test_mean": 0.771,
+    "test_min": 0.634,
+    "test_max": 0.879,
+    "test_closeness_mean": 0.849,
+    "test_style_dist_mean": 0.306,
+    "test_over_length": 0
+   },
+   "MIPROv2": {
+    "train_mean": 0.687,
+    "test_mean": 0.699,
+    "test_min": 0.621,
+    "test_max": 0.774,
+    "test_closeness_mean": 0.807,
+    "test_style_dist_mean": 0.41,
+    "test_over_length": 0
+   },
+   "ACE": {
+    "train_mean": 0.913,
+    "test_mean": 0.765,
+    "test_min": 0.656,
+    "test_max": 0.872,
+    "test_closeness_mean": 0.819,
+    "test_style_dist_mean": 0.29,
+    "test_over_length": 0
+   }
+  },
+  "comparisons": {
+   "GEPA − 처음 지시문": {
+    "mean_diff": 0.059,
+    "ci95": [
+     -0.0,
+     0.115
+    ],
+    "n_higher": 9,
+    "n": 14,
+    "p_wilcoxon": 0.0494
+   },
+   "MIPROv2 − 처음 지시문": {
+    "mean_diff": -0.014,
+    "ci95": [
+     -0.024,
+     -0.003
+    ],
+    "n_higher": 4,
+    "n": 14,
+    "p_wilcoxon": 0.0494
+   },
+   "ACE − 처음 지시문": {
+    "mean_diff": 0.052,
+    "ci95": [
+     0.027,
+     0.079
+    ],
+    "n_higher": 12,
+    "n": 14,
+    "p_wilcoxon": 0.0023
+   },
+   "ACE − GEPA": {
+    "mean_diff": -0.007,
+    "ci95": [
+     -0.052,
+     0.042
+    ],
+    "n_higher": 5,
+    "n": 14,
+    "p_wilcoxon": 0.6698
+   },
+   "ACE − MIPROv2": {
+    "mean_diff": 0.066,
+    "ci95": [
+     0.045,
+     0.086
+    ],
+    "n_higher": 14,
+    "n": 14,
+    "p_wilcoxon": 0.0001
+   },
+   "MIPROv2 − GEPA": {
+    "mean_diff": -0.073,
+    "ci95": [
+     -0.122,
+     -0.02
+    ],
+    "n_higher": 2,
+    "n": 14,
+    "p_wilcoxon": 0.0203
+   }
+  }
+ },
+ "note": "문서별 요약문, 판정, 지시문, 메모장은 KB 보고서의 내용을 담고 있어 올리지 않는다. 방식마다 한 번씩 실행하였다. 시험 문서는 단계적으로 늘렸고 그동안 지시문, 예시, 메모장은 바꾸지 않았다."
 }

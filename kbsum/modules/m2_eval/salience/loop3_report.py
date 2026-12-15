@@ -45,7 +45,7 @@ def clip(t, a=700, b=350):
 
 
 def write(c):
-    root = c.base; cfg = c.cfg; S = c.load("sets.json"); H = c.load("human.json"); R = c.R
+    root = c.report_dir; root.mkdir(parents=True, exist_ok=True); cfg = c.cfg; S = c.load("sets.json"); H = c.load("human.json"); R = c.R
     qmap = {q["id"]: q["question"] for q in R.Q}
     F = c.load("final.json") if c.has("final.json") else None
     tr, te = cfg["show_train"], S["test"][0]
@@ -139,9 +139,9 @@ def write(c):
     else:
         T += ["아직 실행하지 않았다. 처음 지시문의 점수만 있다.", "", "| 문서 | 구분 | 처음 지시문의 점수 |", "|---|---|---|"] + [f"| {i} | {'개선용 (전문 수록)' if i == tr else '시험'} | {base[i]['score']:.3f} |" for i in (tr, te)]
     if F and c.has("final_extra.json"):
-        E = c.load("final_extra.json"); tids = F["test"] + E["ids"]; Hh = {**F["human"], **E["human"]}
-        T += ["", "## 시험 문서 4건의 결과", "", "개선 단계에서 보지 않은 문서 4건이다. 옛 형식(항목을 한 단계로 나열, 2015~2018년)과 새 형식(2단 구조, 2019년 이후)이 2건씩이다. 개선에 쓴 문서 5건 중 옛 형식은 1건이다.", "",
-              "| 조건 | " + " | ".join(f"{i} ({c.R.recs[i]['pub_date'][:7]}, {'옛' if Hh[i]['style']['n_top_items'] >= 5 else '새'} 형식)" for i in tids) + " | 평균 |", "|---|" + "---|" * (len(tids) + 1)]
+        E = c.load("final_extra.json"); tids = sorted(F["test"] + E["ids"], key=lambda i: c.R.recs[i]["pub_date"]); Hh = {**F["human"], **E["human"]}
+        T += ["", f"## 시험 문서 {len(tids)}건의 결과", "", f"개선 단계에서 보지 않은 문서 {len(tids)}건이다. 옛 형식은 항목을 한 단계로 나열(2015~2018년), 새 형식은 2단 구조(2019년 이후)이다. 개선에 쓴 문서 5건 중 옛 형식은 1건이다. 짝지은 Wilcoxon 검정(양측) 결과는 시사점 아래에 있다.", "",
+              "| 조건 | " + " | ".join(f"{i} ({c.R.recs[i]['pub_date'][:7]}, {'옛' if c.R.recs[i]['pub_date'] < '2019' else '새'} 형식)" for i in tids) + " | 평균 |", "|---|" + "---|" * (len(tids) + 1)]
         for n in F["rows"]:
             sc = {r["id"]: r for r in F["rows"][n] + E["rows"].get(n, [])}; T.append(f"| {n} | " + " | ".join(f"{sc[i]['score']:.3f}" for i in tids) + f" | {sum(sc[i]['score'] for i in tids) / len(tids):.3f} |")
         for key, lab, fmt in (("closeness", "질문별 일치도", "{:.3f}"), ("style_dist", "형식 거리 (낮을수록 가까움)", "{:.3f}"), ("words", "요약 길이 (어절)", "{}")):
