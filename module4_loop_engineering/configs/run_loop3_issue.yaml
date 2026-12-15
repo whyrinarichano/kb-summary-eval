@@ -1,0 +1,25 @@
+# 루프 엔지니어링 세 방법 비교 (이슈 보고서: 이슈 정리형과 제언형을 합친 유형). 모든 호출 opus.
+#   pip install -e ".[loop]"; bash module4_loop_engineering/ACE/setup_ace.sh
+#   python -m kbsum.modules.m2_eval.salience.loop3 --config module4_loop_engineering/configs/run_loop3_issue.yaml --stage prep,base,ace,gepa,mipro,final,extra
+dataset: ../../data_kb_reports/kb_dataset/all/dataset.json
+salience: ../../module2_evaluation/results/salience
+sets: ../results/profile_agents/sets.json
+out: ../results/loop3/_work                           # 요약문과 판정이 들어가므로 저장소에 올리지 않는다
+group: 이슈
+init_group: 정리형                      # 기존 코드의 그룹 이름 (초깃값용). 질문과 길이 상한은 아래 값으로 바꾼다
+questions: ./questions_issue.json       # 정리형 10개 + 제언형 10개에서 겹치는 4쌍을 합친 16개
+W: 300                                  # 길이 상한 (어절)
+genre: 이슈 보고서
+report_dir: ../results/loop3/_work/이슈보고서
+model: opus
+concurrency: 3
+timeout_s: 900
+train: ["2000427", "2000172", "2000128"]     # 개선용 (피드백, 예시)
+val: ["2000424", "2000459"]                   # 후보 선택용
+test: ["2000533", "2000028", "2000357", "2000367"]     # 개선 단계에서 보지 않음
+test_extra: ["2000199", "1003803", "2000547", "2000554", "2001341", "2000502", "2000561", "2000457", "2000525", "2000434"]   # 추가 시험 문서 10건 (분야 5개에서 고르게 무작위 추출)
+show_train: "2000427"
+gepa_metric_calls: 24
+mipro: {num_candidates: 3, num_trials: 5, max_bootstrapped_demos: 1, max_labeled_demos: 2}
+ace: {epochs: 2, reflector_rounds: 1, token_budget: 4000}
+ace_src: ../../third_party/ace

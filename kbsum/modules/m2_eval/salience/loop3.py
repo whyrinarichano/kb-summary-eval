@@ -34,7 +34,13 @@ sha = lambda s: hashlib.sha1(s.encode()).hexdigest()[:10]
 class Ctx:
     def __init__(self, cfg_path):
         p = Path(cfg_path).resolve(); self.cfg = c = yaml.safe_load(p.read_text(encoding="utf-8")); self.base = p.parent
-        self.R = G.Run(c, p.parent, c["group"]); self.out = self.R.out; self.W = self.R.W
+        self.R = G.Run(c, p.parent, c.get("init_group", c["group"]))
+        if c.get("init_group"):      # 새 그룹: 결과 폴더, 질문, 길이 상한을 설정값으로 바꾼다
+            self.R.g = c["group"]; self.R.out = (p.parent / c["out"]).resolve() / c["group"]; self.R.out.mkdir(parents=True, exist_ok=True)
+        if c.get("questions"): self.R.Q = json.loads((p.parent / c["questions"]).read_text(encoding="utf-8"))
+        if c.get("W"): self.R.W = int(c["W"])
+        self.out = self.R.out; self.W = self.R.W; self.genre = c.get("genre") or GENRE[G.QTYPE[c["group"]]]
+        self.report_dir = (p.parent / c.get("report_dir", ".")).resolve()
         self.ids = c["train"] + c["val"] + c["test"]
         self.lock = threading.Lock(); self.calls = {}
 
@@ -77,9 +83,10 @@ class Ctx:
 
     # ── 준비
     def prep(self):
-        c = self.cfg; allc = json.loads((self.base / c["claims_from"]).read_text(encoding="utf-8"))
-        miss = [i for i in self.ids if i not in allc]
-        if miss: raise SystemExit(f"정답 사실이 없는 문서: {miss}")
+        c = self.cfg; allc = json.loads((self.base / c["claims_from"]).read_text(encoding="utf-8")) if c.get("claims_from") else {}
+        if self.has("claims.json"): allc = {**allc, **self.load("claims.json")}
+        for i in self.ids:
+            if i not in allc: allc[i] = self.make_claims(i); print(f"[prep] 문서 {i} 정답 사실 {len(allc[i])}개", flush=True)
         self.save("claims.json", {i: allc[i] for i in self.ids}); self.save("sets.json", {k: c[k] for k in ("train", "val", "test")})
         H = {}
         for i in self.ids:
@@ -108,7 +115,7 @@ class Ctx:
                 return EvaluationBatch(outputs=[r["summary"] for r in rs], scores=[r["score"] for r in rs], trajectories=rs if capture_traces else None)
 
             def make_reflective_dataset(self, candidate, eval_batch, components_to_update):
-                recs = [{"Inputs": {"report_genre": GENRE[G.QTYPE[me.cfg["group"]]]}, "Generated Outputs": r["summary"], "Feedback": me.feedback(r)} for r in eval_batch.trajectories]
+                recs = [{"Inputs": {"report_genre": me.genre}, "Generated Outputs": r["summary"], "Feedback": me.feedback(r)} for r in eval_batch.trajectories]
                 return {c: recs for c in components_to_update}
 
         def reflection_lm(prompt):
@@ -250,11 +257,20 @@ class Ctx:
                 print(f"[ace] {step}/{total} 문서 {i} 점수 {r['score']:.3f}, 추가·수정 {len(ops)}개, 메모장 {len(pb)}자", flush=True)
 
     # ── 같은 문서로 최종 비교
+    def make_claims(self, i):      # 문서 1건의 정답 사실: 질문에 본문으로 답하고, 답을 사실 단위로 나눈다
+        from kbsum.modules.m2_eval.salience.run import S_CLAIM, S_QA, is_non_answer
+        ql = "\n".join(f"[{q['id']}] {q['question']}" for q in self.R.Q); g = self.cfg["group"]
+        ans = self.llm(P.SYSTEM, P.QA_BATCH.format(text=self.R.recs[i]["body_text"], questions=ql) + P.KOREAN, S_QA, f"qa_{g}_{i}" if self.cfg.get("init_group") else f"qa_{i}")
+        items = "\n\n".join(f"[{a['id'].strip('[]')}] {a['answer']}" for a in ans["answers"] if not is_non_answer(a["answer"]))
+        cl = self.llm(P.SYSTEM, P.CLAIM_BATCH.format(items=items) + P.KOREAN, S_CLAIM, f"claim_{g}_{i}" if self.cfg.get("init_group") else f"claim_{i}")
+        return [(x["id"].strip("[]"), f) for x in cl["items"] for f in x["facts"] if f.strip()]
+
     def extra(self):      # 시험 문서를 더 넣어 같은 조건으로 채점한다 (설정의 test_extra)
-        ids = [str(i) for i in self.cfg.get("test_extra", [])]; allc = json.loads((self.base / self.cfg["claims_from"]).read_text(encoding="utf-8"))
+        ids = [str(i) for i in self.cfg.get("test_extra", [])]; allc = json.loads((self.base / self.cfg["claims_from"]).read_text(encoding="utf-8")) if self.cfg.get("claims_from") else {}
         C, H = self.load("claims.json"), self.load("human.json")
         for i in ids:
             if i in H: continue
+            if i not in allc: allc[i] = self.make_claims(i)
             C[i] = allc[i]; summ = self.R.recs[i]["summary_text"]; ctext = "\n".join(f"[{j}] {f}" for j, (_, f) in enumerate(C[i]))
             ent = self.llm(P.SYSTEM, P.ENTAIL_BATCH.format(summary=summ, claims=ctext), S_ENT, f"ent3_h_{i}")
             lab = {int(str(x["id"]).strip("[]")): x["label"] for x in ent["labels"] if str(x["id"]).strip("[]").isdigit()}
